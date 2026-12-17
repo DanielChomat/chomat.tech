@@ -3,93 +3,147 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy Policy — Patrin</title>
+<title>Patrin — Privacy Policy</title>
+<meta name="description" content="Patrin keeps your financial data on your iPhone and sends only anonymous usage statistics. This policy says exactly what is sent, what stays on your iPhone and what Apple handles.">
+<link rel="icon" href="icon.png">
 <style>
+/* Patrin support site. No scripts, no external resources, system fonts only. */
+:root {
+  --surface: #f2f2f7; --card: #ffffff; --ink: #000000; --ink2: #3c3c4399; --ink3: #3c3c434d;
+  --accent: #29527a; --rule: #3c3c4329;
+}
+@media (prefers-color-scheme: dark) {
   :root {
-    --surface: #FAFAF8;
-    --ink: #1C1C1E;
-    --ink-secondary: #6E6E73;
-    --rule: #E3E3E0;
-    --accent: #2E5E4E;
+    --surface: #000000; --card: #1c1c1e; --ink: #ffffff; --ink2: #ebebf599; --ink3: #ebebf54d;
+    --accent: #7fa6cc; --rule: #54545899;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --surface: #131315;
-      --ink: #F2F2F0;
-      --ink-secondary: #98989E;
-      --rule: #2C2C2E;
-      --accent: #7FB8A4;
-    }
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    background: var(--surface);
-    color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-    line-height: 1.65;
-    padding: 3rem 1.25rem 4rem;
-  }
-  main { max-width: 38rem; margin: 0 auto; }
-  .eyebrow {
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-secondary);
-  }
-  h1 {
-    font-family: ui-serif, "New York", Georgia, serif;
-    font-size: 1.9rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    margin: 0.35rem 0 1.75rem;
-  }
-  .statement {
-    font-family: ui-serif, "New York", Georgia, serif;
-    font-size: 1.25rem;
-    line-height: 1.5;
-    border-left: 3px solid var(--accent);
-    padding-left: 1rem;
-    margin-bottom: 2rem;
-  }
-  h2 {
-    font-size: 1.05rem;
-    font-weight: 600;
-    margin: 2rem 0 0.5rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--rule);
-  }
-  p { margin-bottom: 0.9rem; }
-  .muted { color: var(--ink-secondary); font-size: 0.9rem; margin-top: 2.5rem; }
-  a { color: var(--accent); }
-  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--surface); color: var(--ink);
+  font: 17px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+}
+main { max-width: 680px; margin: 0 auto; padding: 32px 20px 64px; }
+header.brand { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+header.brand img { width: 56px; height: 56px; border-radius: 13px; }
+header.brand span { font-weight: 600; letter-spacing: 0.02em; }
+nav.lang { margin: 0 0 32px; font-size: 15px; color: var(--ink2); }
+a { color: var(--accent); }
+h1 {
+  font: 600 34px/1.15 ui-serif, "New York", Georgia, serif; margin: 24px 0 12px;
+  text-wrap: balance;
+}
+h2 {
+  font-size: 13px; font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--ink2); margin: 32px 16px 8px;
+}
+p.lede { font-size: 19px; color: var(--ink2); margin: 0 0 8px; }
+.card { background: var(--card); border-radius: 12px; padding: 4px 16px; }
+.card > div { padding: 12px 0; border-top: 1px solid var(--rule); }
+.card > div:first-child { border-top: 0; }
+.card h3 { font-size: 17px; font-weight: 600; margin: 0 0 4px; }
+.card p { margin: 0; color: var(--ink2); }
+.card p + p { margin-top: 8px; }
+section[lang] { padding-top: 8px; }
+section[lang] + section[lang] { margin-top: 56px; border-top: 1px solid var(--rule); }
+footer { margin-top: 40px; font-size: 13px; color: var(--ink2); }
 </style>
 </head>
 <body>
 <main>
-  <p class="eyebrow">Patrin</p>
-  <h1>Privacy Policy</h1>
+<header class="brand"><img src="icon.png" alt=""><span>Patrin</span></header>
+<nav class="lang"><a href="#en">English</a> · <a href="#cs">Česky</a> · <a href="support.html">Support</a></nav>
 
-  <p class="statement">Patrin does not collect, transmit, or share any data. Everything you enter stays on your device.</p>
+<section lang="en" id="en">
+<h1>Privacy policy</h1>
+<p class="lede">Your financial data never leaves your device. Effective 2026-12-17.</p>
 
-  <h2>No networking code</h2>
-  <p>The app contains no networking code: no analytics, no tracking, no advertising, no crash reporting, no accounts, no servers. It cannot send data anywhere, because the capability does not exist in the app. Currency conversion uses exchange-rate tables bundled inside the app itself.</p>
+<h2>The short version</h2>
+<div class="card">
+<div><h3>Your financial data never leaves your device</h3><p>Everything you enter stays on your iPhone. The only thing Patrin sends is anonymous usage statistics: which features are used and how many assets of each type you have. They are on by default and you can turn them off in Settings, under Network. Patrin has no account, no advertising, no crash reporting and no third-party software in the app.</p></div>
+</div>
 
-  <h2>Your data, your device</h2>
-  <p>All assets, liabilities, and value history you enter are stored only on your device, protected by iOS encryption and the app's biometric lock. The developer has no access to your data and no technical means of obtaining it.</p>
+<h2>Anonymous usage statistics</h2>
+<div class="card">
+<div><h3>Who receives them</h3><p>PostHog Inc., acting as our processor, on its EU Cloud in Frankfurt, Germany. The app sends them with its own small network client; PostHog's software is not built into the app.</p></div>
+<div><h3>What is sent</h3><p>Which screen you open (for example the dashboard, Settings or the paywall), the steps of the introduction you view and finish, that you added, updated, archived or deleted an asset and its category (for example &ldquo;real estate&rdquo;), that you exported or restored a backup, that you bought Patrin Complete, and that the app was opened. Once a day the app also sends how many active assets you have in each category, and the total. Each message carries the app version, the app language, whether you use the free version or Patrin Complete, and whether it is a TestFlight or App Store build.</p></div>
+<div><h3>What is never sent</h3><p>Amounts, values or prices; names of assets or debts; notes or descriptions; currencies; your net worth; your IP address (it is not stored, and location lookup is switched off); your name, email or Apple Account; device identifiers such as the vendor ID; the advertising ID. Nothing is sent to build a profile of you, and PostHog person profiles are not used.</p></div>
+<div><h3>The random ID</h3><p>Messages carry a random ID that the app makes up. It is not derived from your device, your Apple Account or your data, and it is not used to follow you across apps or websites. It changes every month, and it is replaced at once when you switch the statistics off. We therefore cannot follow you for longer than a month, and we cannot tell who you are.</p></div>
+<div><h3>When it starts</h3><p>Nothing is sent until you have finished the introduction when you first open the app. The first screen of the introduction tells you that statistics are sent and that you can turn them off.</p></div>
+<div><h3>How to turn it off</h3><p>Open Settings in Patrin, then Network, and switch off Anonymous usage statistics. Waiting messages are discarded, nothing more is sent, and the random ID is replaced. The switch Allow network access above it stops all network access by the app at once. Both switches are stored only on your iPhone.</p></div>
+<div><h3>Legal basis, and what we do not do</h3><p>We rely on our legitimate interest in knowing which features are used so that we can improve the app (Article 6(1)(f) GDPR). Because the statistics are anonymous and you can switch them off at any time, you stay in control. We do not sell the data, do not use it for advertising, and do not track you across other companies' apps or websites.</p></div>
+</div>
 
-  <h2>Backups</h2>
-  <p>The only way data leaves your device is the encrypted backup file you create yourself. Backups are encrypted with a passphrase that only you know. Nobody — including the developer — can read a backup or recover a lost passphrase.</p>
+<h2>What is stored, and where</h2>
+<div class="card">
+<div><h3>Your entries</h3><p>Names, categories, currencies, values, dates, notes and settings are stored in the app's own storage on your iPhone. iOS Data Protection encrypts that file while the phone is locked. The file is excluded from iCloud and computer backups.</p></div>
+<div><h3>Face ID and Touch ID</h3><p>If you turn on the lock, iOS checks your face, fingerprint or passcode. Patrin is told only whether the check succeeded. It never sees biometric data.</p></div>
+<div><h3>Deleting your data</h3><p>Delete the app. Everything it stored is removed with it. There is no copy anywhere else for us to delete.</p></div>
+</div>
 
-  <h2>Purchases</h2>
-  <p>The one-time purchase is processed entirely by Apple through the App Store. The app receives only Apple's confirmation that the purchase was made; no payment or identity information reaches the app or the developer.</p>
+<h2>What Apple handles</h2>
+<div class="card">
+<div><h3>The purchase</h3><p>Patrin Complete is bought through Apple's App Store. Apple processes the payment under its own privacy policy. The app learns from iOS only whether the purchase exists; we do not receive your name, email or payment details.</p></div>
+<div><h3>App Store statistics</h3><p>Apple shows developers totals such as downloads and sales per country. These contain nothing that identifies you.</p></div>
+</div>
 
-  <h2>Changes to this policy</h2>
-  <p>If a future version of the app ever changes any of the above, this policy will be updated before that version is released, and the change will be stated plainly in the app's release notes.</p>
+<h2>If you contact us</h2>
+<div class="card">
+<div><h3>Email</h3><p>If you write to <a href="mailto:patrinapp@protonmail.com">patrinapp@protonmail.com</a>, we receive your address and what you write. We use it only to answer you and delete the correspondence when it is no longer needed. Ask at the same address to have it deleted sooner.</p></div>
+<div><h3>This website</h3><p>These pages have no scripts, cookies or analytics. The company that hosts them, Netlify, may keep standard server logs with IP addresses.</p></div>
+</div>
 
-  <h2>Contact</h2>
-  <p>Questions about this policy: <a href="mailto:patrinapp@protonmail.com">patrinapp@protonmail.com</a></p>
+<h2>Who is responsible</h2>
+<div class="card">
+<div><p>Daniel Chomat, <a href="mailto:patrinapp@protonmail.com">patrinapp@protonmail.com</a>. If a later version changes what is sent or adds a feature that uses the network, this policy will change before that version is released and the change will be dated here.</p></div>
+</div>
+</section>
 
-  <p class="muted">Last updated: July 2026</p>
+<section lang="cs" id="cs">
+<h1>Zásady ochrany osobních údajů</h1>
+<p class="lede">Vaše finanční data nikdy neopustí zařízení. Platí od 2026-12-17.</p>
+
+<h2>Stručně</h2>
+<div class="card">
+<div><h3>Vaše finanční data nikdy neopustí zařízení</h3><p>Vše, co zadáte, zůstává ve vašem iPhonu. Jediné, co Patrin odesílá, jsou anonymní statistiky používání: které funkce se používají a kolik aktiv jednotlivých typů máte. Ve výchozím stavu jsou zapnuté a můžete je vypnout v Nastavení, v části Síť. Patrin nemá účet, reklamu, hlášení pádů ani software třetích stran v aplikaci.</p></div>
+</div>
+
+<h2>Anonymní statistiky používání</h2>
+<div class="card">
+<div><h3>Kdo je přijímá</h3><p>Společnost PostHog Inc. jako náš zpracovatel, na svém EU Cloudu ve Frankfurtu nad Mohanem v Německu. Aplikace je odesílá vlastním malým síťovým klientem; software PostHog v aplikaci zabudovaný není.</p></div>
+<div><h3>Co se odesílá</h3><p>Které obrazovky otevřete (například přehled, Nastavení nebo platební stránku), které kroky úvodu zobrazíte a dokončíte, že jste přidali, upravili, archivovali nebo smazali aktivum a jeho kategorii (například „nemovitosti“), že jste exportovali nebo obnovili zálohu, že jste koupili Patrin Complete a že byla aplikace otevřena. Jednou denně aplikace odešle také počet aktivních aktiv v každé kategorii a jejich celkový počet. Každá zpráva obsahuje verzi aplikace, jazyk aplikace, zda používáte bezplatnou verzi, nebo Patrin Complete, a zda jde o sestavení z TestFlightu, nebo z App Storu.</p></div>
+<div><h3>Co se neodesílá nikdy</h3><p>Částky, hodnoty ani ceny; názvy aktiv nebo závazků; poznámky či popisy; měny; vaše čisté jmění; vaše IP adresa (neukládá se a vyhledávání polohy je vypnuté); vaše jméno, e-mail ani účet Apple; identifikátory zařízení, například identifikátor dodavatele (vendor ID); reklamní identifikátor. Nic se neodesílá za účelem vytvoření vašeho profilu a profily osob v PostHogu se nepoužívají.</p></div>
+<div><h3>Náhodné ID</h3><p>Zprávy nesou náhodné ID, které si aplikace vymyslí. Není odvozeno od vašeho zařízení, účtu Apple ani vašich dat a nepoužívá se ke sledování napříč aplikacemi či weby. Mění se každý měsíc a při vypnutí statistik se okamžitě nahradí. Proto vás nemůžeme sledovat déle než měsíc a nemůžeme zjistit, kdo jste.</p></div>
+<div><h3>Kdy to začíná</h3><p>Nic se neodesílá, dokud při prvním spuštění aplikace nedokončíte úvod. První obrazovka úvodu vám sdělí, že se statistiky odesílají a že je můžete vypnout.</p></div>
+<div><h3>Jak je vypnout</h3><p>Otevřete v Patrinu Nastavení, pak Síť a vypněte Anonymní statistiky používání. Čekající zprávy se zahodí, nic dalšího se neodešle a náhodné ID se nahradí. Přepínač Povolit přístup k síti nad ním okamžitě zastaví veškerý přístup aplikace k síti. Oba přepínače jsou uloženy jen ve vašem iPhonu.</p></div>
+<div><h3>Právní základ a co neděláme</h3><p>Opíráme se o náš oprávněný zájem vědět, které funkce se používají, abychom mohli aplikaci zlepšovat (čl. 6 odst. 1 písm. f) GDPR). Protože jsou statistiky anonymní a můžete je kdykoli vypnout, zůstáváte pod kontrolou. Data neprodáváme, nepoužíváme je k reklamě a nesledujeme vás napříč aplikacemi ani weby jiných společností.</p></div>
+</div>
+
+<h2>Co se ukládá a kde</h2>
+<div class="card">
+<div><h3>Vaše záznamy</h3><p>Názvy, kategorie, měny, hodnoty, data, poznámky a nastavení se ukládají do vlastního úložiště aplikace ve vašem iPhonu. Při zamčeném telefonu soubor šifruje ochrana dat iOS. Soubor není součástí záloh na iCloudu ani v počítači.</p></div>
+<div><h3>Face ID a Touch ID</h3><p>Když zapnete zámek, váš obličej, otisk nebo kód ověřuje iOS. Patrin se dozví jen to, zda ověření proběhlo. K biometrickým údajům nemá přístup.</p></div>
+<div><h3>Smazání dat</h3><p>Smažte aplikaci. Vše, co uložila, zmizí s ní. Žádná jiná kopie, kterou bychom mohli smazat, neexistuje.</p></div>
+</div>
+
+<h2>Co zajišťuje Apple</h2>
+<div class="card">
+<div><h3>Nákup</h3><p>Patrin Complete se kupuje přes App Store společnosti Apple. Platbu zpracovává Apple podle vlastních zásad. Aplikace se od iOS dozví jen to, zda nákup existuje; vaše jméno, e-mail ani platební údaje nedostáváme.</p></div>
+<div><h3>Statistiky App Storu</h3><p>Apple vývojářům ukazuje souhrny, například počty stažení a prodejů podle zemí. Neobsahují nic, co by vás identifikovalo.</p></div>
+</div>
+
+<h2>Když nám napíšete</h2>
+<div class="card">
+<div><h3>E-mail</h3><p>Pokud napíšete na <a href="mailto:patrinapp@protonmail.com">patrinapp@protonmail.com</a>, získáme vaši adresu a obsah zprávy. Použijeme je jen k odpovědi a korespondenci smažeme, jakmile už není potřeba. O dřívější smazání můžete požádat na stejné adrese.</p></div>
+<div><h3>Tento web</h3><p>Tyto stránky nemají skripty, cookies ani analytiku. Poskytovatel hostingu, Netlify, může uchovávat běžné serverové záznamy s IP adresami.</p></div>
+</div>
+
+<h2>Kdo za zpracování odpovídá</h2>
+<div class="card">
+<div><p>Daniel Chomat, <a href="mailto:patrinapp@protonmail.com">patrinapp@protonmail.com</a>. Pokud některá další verze změní, co se odesílá, nebo přidá funkci využívající síť, tyto zásady se změní před jejím vydáním a změna zde bude uvedena s datem.</p></div>
+</div>
+</section>
 </main>
 </body>
 </html>

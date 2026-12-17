@@ -3,88 +3,109 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Support — Patrin</title>
+<title>Patrin — Support</title>
+<meta name="description" content="Support for Patrin, the net worth tracker that keeps your financial data on your device.">
+<link rel="icon" href="icon.png">
 <style>
+/* Patrin support site. No scripts, no external resources, system fonts only. */
+:root {
+  --surface: #f2f2f7; --card: #ffffff; --ink: #000000; --ink2: #3c3c4399; --ink3: #3c3c434d;
+  --accent: #29527a; --rule: #3c3c4329;
+}
+@media (prefers-color-scheme: dark) {
   :root {
-    --surface: #FAFAF8;
-    --ink: #1C1C1E;
-    --ink-secondary: #6E6E73;
-    --rule: #E3E3E0;
-    --accent: #2E5E4E;
+    --surface: #000000; --card: #1c1c1e; --ink: #ffffff; --ink2: #ebebf599; --ink3: #ebebf54d;
+    --accent: #7fa6cc; --rule: #54545899;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --surface: #131315;
-      --ink: #F2F2F0;
-      --ink-secondary: #98989E;
-      --rule: #2C2C2E;
-      --accent: #7FB8A4;
-    }
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    background: var(--surface);
-    color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-    line-height: 1.65;
-    padding: 3rem 1.25rem 4rem;
-  }
-  main { max-width: 38rem; margin: 0 auto; }
-  .eyebrow {
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-secondary);
-  }
-  h1 {
-    font-family: ui-serif, "New York", Georgia, serif;
-    font-size: 1.9rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    margin: 0.35rem 0 1.5rem;
-  }
-  h2 {
-    font-size: 1.05rem;
-    font-weight: 600;
-    margin: 2rem 0 0.5rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--rule);
-  }
-  p { margin-bottom: 0.9rem; }
-  a { color: var(--accent); }
-  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-  .contact {
-    border: 1px solid var(--rule);
-    border-radius: 12px;
-    padding: 1.1rem 1.25rem;
-    margin: 1.5rem 0 0.5rem;
-  }
-  .contact strong { display: block; margin-bottom: 0.25rem; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--surface); color: var(--ink);
+  font: 17px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+}
+main { max-width: 680px; margin: 0 auto; padding: 32px 20px 64px; }
+header.brand { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+header.brand img { width: 56px; height: 56px; border-radius: 13px; }
+header.brand span { font-weight: 600; letter-spacing: 0.02em; }
+nav.lang { margin: 0 0 32px; font-size: 15px; color: var(--ink2); }
+a { color: var(--accent); }
+h1 {
+  font: 600 34px/1.15 ui-serif, "New York", Georgia, serif; margin: 24px 0 12px;
+  text-wrap: balance;
+}
+h2 {
+  font-size: 13px; font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--ink2); margin: 32px 16px 8px;
+}
+p.lede { font-size: 19px; color: var(--ink2); margin: 0 0 8px; }
+.card { background: var(--card); border-radius: 12px; padding: 4px 16px; }
+.card > div { padding: 12px 0; border-top: 1px solid var(--rule); }
+.card > div:first-child { border-top: 0; }
+.card h3 { font-size: 17px; font-weight: 600; margin: 0 0 4px; }
+.card p { margin: 0; color: var(--ink2); }
+.card p + p { margin-top: 8px; }
+section[lang] { padding-top: 8px; }
+section[lang] + section[lang] { margin-top: 56px; border-top: 1px solid var(--rule); }
+footer { margin-top: 40px; font-size: 13px; color: var(--ink2); }
 </style>
 </head>
 <body>
 <main>
-  <p class="eyebrow">Patrin</p>
-  <h1>Support</h1>
+<header class="brand"><img src="icon.png" alt=""><span>Patrin</span></header>
+<nav class="lang"><a href="#en">English</a> · <a href="#cs">Česky</a></nav>
 
-  <p>Patrin keeps all your data on your device, so there is no account to recover and no server-side help needed — but if something isn't working, or you have a question or an idea, get in touch.</p>
+<section lang="en" id="en">
+<h1>Your entire net worth. On your device. Nowhere else.</h1>
+<p class="lede">Patrin is a net worth tracker for iPhone. Your financial data never leaves your device. You type in what you own and what you owe; it shows one number and keeps it on your phone.</p>
 
-  <div class="contact">
-    <strong>Email</strong>
-    <a href="mailto:patrinapp@protonmail.com">patrinapp@protonmail.com</a>
-  </div>
+<h2>Contact</h2>
+<div class="card"><div>
+<h3>Write to us</h3>
+<p><a href="mailto:patrinapp@protonmail.com">patrinapp@protonmail.com</a>. The app never sends your data or any diagnostics, so please say which iPhone and iOS version you use, and the app version from Settings → About.</p>
+</div></div>
 
-  <h2>I forgot my backup passphrase</h2>
-  <p>Backup passphrases cannot be recovered — by design. Nobody, including the developer, can decrypt a backup without its passphrase. If your data is still on your device, create a new backup with a new passphrase and store it in your password manager.</p>
+<h2>Questions</h2>
+<div class="card">
+<div><h3>Where is my data?</h3><p>Only on your iPhone, inside the app. There is no account, and your entries are never sent anywhere. The only thing the app sends is anonymous usage statistics, which you can turn off in Settings, under Network. iOS encrypts the file while the phone is locked.</p></div>
+<div><h3>Is my data in my iCloud or computer backup?</h3><p>No. Patrin keeps its data out of device backups on purpose, and this version has no export. If you erase the phone, delete the app or lose the device, the data is gone and nobody can restore it, including us.</p></div>
+<div><h3>Why do I have to type every value?</h3><p>Because the app never fetches your balances. It does not download prices and never asks for a bank login. A value is what you last typed, with the date you typed it.</p></div>
+<div><h3>Where do exchange rates come from?</h3><p>From a rate table that ships inside the app. Its date is shown next to the currency menu. It changes only when you update the app.</p></div>
+<div><h3>What is free, and what is Patrin Complete?</h3><p>Free: no entry limit, current values and one month of history. Patrin Complete is a one-time purchase with no subscription; it adds longer history, Allocation, the category filter and the checkup day. History is recorded from the first day, so the charts are already filled when you buy.</p></div>
+<div><h3>I bought Patrin Complete and it is locked again.</h3><p>Open Settings in Patrin and tap Restore purchases, signed in with the Apple Account you bought it with. Restoring needs an internet connection, because the App Store checks the purchase.</p></div>
+<div><h3>How do I change the language?</h3><p>Patrin is in English and Czech. Settings → Language opens the iOS setting for this app.</p></div>
+<div><h3>How do I remove an asset?</h3><p>Archive it. It leaves the totals and keeps its history; you can bring it back from Settings → Archived assets.</p></div>
+<div><h3>Is this financial advice?</h3><p>No. Patrin adds up the numbers you enter. It gives no financial, tax or investment advice.</p></div>
+</div>
 
-  <h2>I got a new phone</h2>
-  <p>Patrin's data does not travel through iCloud or device transfers — that is the privacy promise working as intended. Create an encrypted backup on your old device (Settings → Export), move the file to the new device, and import it there.</p>
+<footer><a href="privacy.html#en">Privacy policy</a> · © Daniel Chomat</footer>
+</section>
 
-  <h2>Restoring a purchase</h2>
-  <p>If you've already bought the one-time unlock, open Settings → Restore Purchase on any device signed into the same Apple Account.</p>
+<section lang="cs" id="cs">
+<h1>Celé vaše čisté jmění. Ve vašem zařízení. Nikde jinde.</h1>
+<p class="lede">Patrin je přehled majetku pro iPhone. Vaše finanční data nikdy neopustí zařízení. Zapíšete, co vlastníte a co dlužíte, a aplikace ukáže jedno číslo, které zůstává ve vašem telefonu.</p>
 
-  <h2>What happened to my values after an update?</h2>
-  <p>Nothing leaves or changes without you: the app only ever shows values you entered. If a number looks wrong, check the asset's event timeline on its detail screen — every recorded value is listed there and can be edited.</p>
+<h2>Kontakt</h2>
+<div class="card"><div>
+<h3>Napište nám</h3>
+<p><a href="mailto:patrinapp@protonmail.com">patrinapp@protonmail.com</a>. Patrin sám žádné e-maily ani hlášení neodesílá, proto prosím uveďte model iPhonu, verzi iOS a verzi aplikace z Nastavení → O aplikaci.</p>
+</div></div>
+
+<h2>Otázky</h2>
+<div class="card">
+<div><h3>Kde jsou moje data?</h3><p>Jen ve vašem iPhonu, uvnitř aplikace. Žádný účet neexistuje a vaše záznamy se nikam neodesílají. Aplikace odesílá jen anonymní statistiky používání, které můžete vypnout v Nastavení, v části Síť. Při zamčeném telefonu soubor šifruje iOS.</p></div>
+<div><h3>Jsou data v záloze na iCloudu nebo v počítači?</h3><p>Nejsou. Patrin svá data ze záloh zařízení záměrně vynechává a tato verze neumí export. Když telefon vymažete, aplikaci smažete nebo zařízení ztratíte, data zmizí a nikdo je neobnoví, ani my.</p></div>
+<div><h3>Proč musím každou hodnotu zadávat ručně?</h3><p>Protože aplikace nestahuje ceny a nechce přihlašovací údaje do banky. Hodnota je to, co jste naposledy zadali, s datem zápisu.</p></div>
+<div><h3>Odkud jsou kurzy měn?</h3><p>Z kurzovní tabulky, která je součástí aplikace. Její datum najdete u nabídky měn. Mění se jen s aktualizací aplikace.</p></div>
+<div><h3>Co je zdarma a co je Patrin Complete?</h3><p>Zdarma: až 5 položek majetku nebo závazků s aktuálními hodnotami. Patrin Complete je jednorázový nákup bez předplatného; přidá neomezený počet položek a grafy historie. Historie se zaznamenává od prvního dne, takže grafy jsou po nákupu hned vyplněné.</p></div>
+<div><h3>Koupil jsem Patrin Complete a je zase zamčený.</h3><p>V Nastavení aplikace klepněte na Obnovit nákupy. Musíte být přihlášeni účtem Apple, kterým jste nakupovali. Obnovení potřebuje připojení k internetu a probíhá přes App Store.</p></div>
+<div><h3>Jak změním jazyk?</h3><p>Patrin je česky a anglicky. Nastavení → Jazyk otevře nastavení iOS pro tuto aplikaci.</p></div>
+<div><h3>Jak odstraním položku?</h3><p>Archivujte ji. Zmizí ze součtů a historie zůstane; vrátíte ji v Nastavení → Archivovaná aktiva.</p></div>
+<div><h3>Je to finanční poradenství?</h3><p>Není. Patrin sčítá čísla, která zadáte. Neposkytuje finanční, daňové ani investiční poradenství.</p></div>
+</div>
+
+<footer><a href="privacy.html#cs">Zásady ochrany osobních údajů</a> · © Daniel Chomat</footer>
+</section>
 </main>
 </body>
 </html>
