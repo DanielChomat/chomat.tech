@@ -15,10 +15,6 @@ const description = "Your entire net worth. On your device. Nowhere else.";
         <main>
             <h1>{title}</h1>
             <p class="tagline">{description}</p>
-            <div class="ledger-line" aria-hidden="true">
-                <span>Network requests, all time</span>
-                <strong>0</strong>
-            </div>
             <nav aria-label="Patrin pages">
                 <a href="/patrin/privacy.html">Privacy policy</a>
                 <a href="/patrin/support.html">Support</a>
@@ -84,26 +80,12 @@ const description = "Your entire net worth. On your device. Nowhere else.";
         font-size: 1.05rem;
     }
 
-    .ledger-line {
-        display: flex;
-        justify-content: space-between;
-        margin: 2rem 0;
-        padding-top: 1rem;
-        border-top: 1px solid var(--rule);
-        color: var(--ink-secondary);
-        font-variant-numeric: tabular-nums;
-        font-size: 0.9rem;
-    }
-
-    .ledger-line strong {
-        color: var(--accent);
-        font-weight: 600;
-    }
-
     nav {
         display: flex;
         gap: 1.5rem;
-        margin-top: 1.5rem;
+        margin-top: 2rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--rule);
     }
 
     a {
