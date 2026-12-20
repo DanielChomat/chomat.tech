@@ -1,107 +1,168 @@
 ---
-const title = "Patrin";
-const description = "Your entire net worth. On your device. Nowhere else.";
+import WaitlistCta from "../components/patrin/WaitlistCta.astro";
+import { PATRIN } from "../data/patrin.ts";
+import PatrinLayout from "../layouts/PatrinLayout.astro";
+
+const { name, hero, cta, benefits, plans, faq, footer, email } = PATRIN;
 ---
 
-<!doctype html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="description" content={description} />
-        <title>{title}</title>
-    </head>
-    <body>
-        <main>
-            <h1>{title}</h1>
-            <p class="tagline">{description}</p>
-            <nav aria-label="Patrin pages">
-                <a href="/patrin/privacy.html">Privacy policy</a>
-                <a href="/patrin/support.html">Support</a>
-            </nav>
-        </main>
-    </body>
-</html>
+<PatrinLayout>
+    <main>
+        <header class="hero">
+            <p class="brand">
+                <img src="/patrin/icon.png" alt="" width="64" height="64" />
+                <span>{name}</span>
+            </p>
+            <h1>{hero.headline}</h1>
+            <p class="lede">{hero.lede}</p>
+            <WaitlistCta idPrefix="hero" />
+        </header>
 
-<style is:global>
-    :root {
-        --surface: #fafaf8;
-        --ink: #1c1c1e;
-        --ink-secondary: #6e6e73;
-        --rule: #e3e3e0;
-        --accent: #2e5e4e;
+        <section aria-labelledby="benefits-title">
+            <h2 id="benefits-title">{benefits.title}</h2>
+            <ul class="benefits">
+                {
+                    benefits.items.map((item) => (
+                        <li>
+                            <h3>{item.title}</h3>
+                            <p>{item.body}</p>
+                        </li>
+                    ))
+                }
+            </ul>
+        </section>
+
+        <section aria-labelledby="plans-title">
+            <h2 id="plans-title">{plans.title}</h2>
+            <div class="plans">
+                <div>
+                    <h3>{plans.free.title}</h3>
+                    <ul>
+                        {plans.free.items.map((item) => <li>{item}</li>)}
+                    </ul>
+                </div>
+                <div>
+                    <h3>{plans.complete.title}</h3>
+                    <p>{plans.complete.intro}</p>
+                    <ul>
+                        {plans.complete.items.map((item) => <li>{item}</li>)}
+                    </ul>
+                    <p>{plans.complete.note}</p>
+                </div>
+            </div>
+        </section>
+
+        <section aria-labelledby="faq-title">
+            <h2 id="faq-title">{faq.title}</h2>
+            {
+                faq.items.map((item) => (
+                    <>
+                        <h3>{item.title}</h3>
+                        <p>{item.body}</p>
+                    </>
+                ))
+            }
+        </section>
+
+        <section aria-labelledby="end-title">
+            <h2 id="end-title">{cta.endTitle}</h2>
+            <WaitlistCta idPrefix="end" />
+        </section>
+    </main>
+
+    <footer>
+        <nav aria-label={footer.label}>
+            <a href="/patrin/support.html">{footer.support}</a>
+            <a href="/patrin/privacy.html">{footer.privacy}</a>
+            <a href={`mailto:${email}`}>{email}</a>
+        </nav>
+    </footer>
+</PatrinLayout>
+
+<style>
+    main,
+    footer {
+        max-width: 40rem;
+        margin-inline: auto;
     }
 
-    @media (prefers-color-scheme: dark) {
-        :root {
-            --surface: #131315;
-            --ink: #f2f2f0;
-            --ink-secondary: #98989e;
-            --rule: #2c2c2e;
-            --accent: #7fb8a4;
+    .hero {
+        padding-block: 2.5rem 3rem;
+
+        @media (max-width: 45rem) {
+            padding-block: 1.25rem 2rem;
         }
     }
 
-    * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-    }
-
-    body {
+    .brand {
         display: flex;
-        min-height: 100svh;
         align-items: center;
-        justify-content: center;
-        padding: 2rem 1.25rem;
-        background: var(--surface);
-        color: var(--ink);
-        font-family:
-            -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Roboto",
-            sans-serif;
-        line-height: 1.6;
-    }
+        gap: 0.75rem;
+        font-weight: 600;
 
-    main {
-        width: 100%;
-        max-width: 34rem;
+        & img {
+            border-radius: 0.875rem;
+        }
     }
 
     h1 {
-        font-family: ui-serif, "New York", "Georgia", serif;
-        font-size: 2.4rem;
-        font-weight: 600;
-        letter-spacing: 0;
+        margin-top: 1rem;
+        font-size: clamp(2rem, 7vw, 3rem);
     }
 
-    .tagline {
-        margin-top: 0.5rem;
+    h2 {
+        margin-bottom: 1rem;
+        font-size: 1.5rem;
+    }
+
+    h3 {
+        font-size: 1.0625rem;
+    }
+
+    .lede {
+        margin-top: 0.75rem;
         color: var(--ink-secondary);
-        font-size: 1.05rem;
+        font-size: 1.0625rem;
     }
 
-    nav {
-        display: flex;
-        gap: 1.5rem;
-        margin-top: 2rem;
-        padding-top: 1rem;
+    section {
+        padding-block: 2.5rem;
         border-top: 1px solid var(--rule);
+
+        & > h3 {
+            margin-top: 1.5rem;
+        }
     }
 
-    a {
-        color: var(--accent);
-        font-weight: 500;
-        text-decoration: none;
+    .benefits {
+        display: grid;
+        gap: 1.5rem;
+        list-style: none;
     }
 
-    a:hover,
-    a:focus-visible {
-        text-decoration: underline;
+    .plans {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+
+        @media (max-width: 45rem) {
+            grid-template-columns: 1fr;
+        }
+
+        & ul {
+            margin-block: 0.5rem;
+            padding-left: 1.25rem;
+        }
     }
 
-    a:focus-visible {
-        border-radius: 0.125rem;
-        outline: 0.125rem solid var(--accent);
-        outline-offset: 0.1875rem;
+    footer {
+        padding-block: 1.5rem 2.5rem;
+        border-top: 1px solid var(--rule);
+
+        & nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.5rem;
+        }
     }
 </style>
