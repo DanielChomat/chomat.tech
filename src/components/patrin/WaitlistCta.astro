@@ -1,0 +1,99 @@
+---
+import { PATRIN, waitlistAction } from "../../data/patrin.ts";
+
+type Props = {
+    /** Keeps ids unique when the CTA appears more than once on a page. */
+    idPrefix: string;
+};
+
+const { idPrefix } = Astro.props;
+const { cta, email } = PATRIN;
+const inputId = `${idPrefix}-email`;
+const noteId = `${idPrefix}-note`;
+---
+
+<div class="cta">
+    {
+        waitlistAction ? (
+            <form method="post" action={waitlistAction}>
+                <label for={inputId}>{cta.emailLabel}</label>
+                <div class="row">
+                    <input
+                        id={inputId}
+                        type="email"
+                        name="fields[email]"
+                        autocomplete="email"
+                        aria-describedby={noteId}
+                        required
+                    />
+                    <button type="submit">{cta.submit}</button>
+                </div>
+                <p id={noteId} class="small">{cta.note}</p>
+            </form>
+        ) : (
+            <>
+                <p class="soon">{cta.comingSoon}</p>
+                <p class="small">
+                    {cta.supportLead} <a href={`mailto:${email}`}>{email}</a>
+                </p>
+            </>
+        )
+    }
+</div>
+
+<style>
+    .cta {
+        margin-top: 1.25rem;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 0.25rem;
+        font-weight: 500;
+    }
+
+    .row {
+        display: flex;
+        gap: 0.5rem;
+
+        @media (max-width: 45rem) {
+            flex-direction: column;
+        }
+    }
+
+    input,
+    button {
+        min-height: 2.75rem;
+        border-radius: 0.5rem;
+        font: inherit;
+    }
+
+    input {
+        flex: 1;
+        min-width: 0;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid var(--ink-secondary);
+        background: var(--surface);
+        color: var(--ink);
+    }
+
+    button {
+        padding: 0.5rem 1.25rem;
+        border: 0;
+        background: var(--accent);
+        color: var(--surface);
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .soon {
+        font-size: 1.125rem;
+        font-weight: 600;
+    }
+
+    .small {
+        margin-top: 0.5rem;
+        color: var(--ink-secondary);
+        font-size: 0.875rem;
+    }
+</style>
