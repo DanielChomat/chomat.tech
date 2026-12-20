@@ -46,6 +46,7 @@ src/
 ├── content.config.ts      Zod schemas for projects/experience/companies/about (Astro 6 location)
 ├── data/
 │   ├── site.ts            ALL site-level prose (hero, section headers, contact, footer, notFound)
+│   ├── patrin.ts          all prose and the waitlist setting for the standalone /patrin page
 │   └── format.ts          display helpers (formatIntervals, bentoCol, stickerClass, tintClass, initials)
 ├── layouts/
 │   └── BaseLayout.astro   <html>, <head>, theme-color metas, viewport, fonts

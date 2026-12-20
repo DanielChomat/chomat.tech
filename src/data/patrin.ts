@@ -58,7 +58,7 @@ export const PATRIN: Patrin = {
         items: [
             {
                 title: "Your financial data never leaves your device",
-                body: "No account, no bank login, no cloud.",
+                body: "No account, no bank login, no cloud. No backup or export in this version: a lost phone means lost data.",
             },
             {
                 title: "Every asset, debts subtracted",
