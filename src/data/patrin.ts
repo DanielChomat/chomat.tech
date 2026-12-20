@@ -3,6 +3,8 @@
 
 type Item = { title: string; body: string };
 
+export type PatrinShot = "dashboard" | "holdings" | "history";
+
 type Patrin = {
     meta: { title: string; description: string; ogAlt: string };
     name: string;
@@ -16,6 +18,11 @@ type Patrin = {
         endTitle: string;
     };
     benefits: { title: string; items: Item[] };
+    screenshots: {
+        title: string;
+        items: { shot: PatrinShot; caption: string; alt: string }[];
+        footnote: string;
+    };
     plans: {
         title: string;
         free: { title: string; items: string[] };
@@ -62,6 +69,28 @@ export const PATRIN: Patrin = {
                 body: "Each value you record is kept with its date. History is recorded from day one.",
             },
         ],
+    },
+    screenshots: {
+        title: "What it looks like",
+        items: [
+            {
+                shot: "dashboard",
+                caption: "Your net worth, and how it changed.",
+                alt: "Patrin dashboard with sample data: a net worth of €736,072.78, a one-year chart, and assets grouped into real estate, ETFs and stocks.",
+            },
+            {
+                shot: "holdings",
+                caption: "Debts come off the total.",
+                alt: "Patrin asset list with sample data: cash, vehicles, crypto and collectibles by category, then a mortgage and a car loan under liabilities.",
+            },
+            {
+                shot: "history",
+                caption: "Each value is kept with its date.",
+                alt: "Patrin page for a sample apartment: its current value of €560,000.00, a chart of all its history, and six dated values.",
+            },
+        ],
+        footnote:
+            "Shown with Patrin Complete. History beyond one month comes with Patrin Complete.",
     },
     plans: {
         title: "What is free, and what is Patrin Complete",

@@ -1,9 +1,10 @@
 ---
+import PatrinScreenshots from "../components/patrin/PatrinScreenshots.astro";
 import WaitlistCta from "../components/patrin/WaitlistCta.astro";
 import { PATRIN } from "../data/patrin.ts";
 import PatrinLayout from "../layouts/PatrinLayout.astro";
 
-const { name, hero, cta, benefits, plans, faq, footer, email } = PATRIN;
+const { name, hero, cta, benefits, screenshots, plans, faq, footer, email } = PATRIN;
 ---
 
 <PatrinLayout>
@@ -30,6 +31,11 @@ const { name, hero, cta, benefits, plans, faq, footer, email } = PATRIN;
                     ))
                 }
             </ul>
+        </section>
+
+        <section aria-labelledby="screenshots-title">
+            <h2 id="screenshots-title">{screenshots.title}</h2>
+            <PatrinScreenshots />
         </section>
 
         <section aria-labelledby="plans-title">
