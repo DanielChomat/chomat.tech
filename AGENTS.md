@@ -36,6 +36,7 @@ The canonical product spec lives in `TECHNICAL_ROADMAP.md`; this file is the
 src/
 ├── components/
 │   ├── homepage/          one component per section (Hero, Now, Experience, …)
+│   ├── vatnow/            VatNowPage, the whole standalone VAT Now page (both languages)
 │   ├── nav/               NavCapsule, MobileMenu, SoundToggle, ThemeToggle
 │   └── primitives/        small reusable bits (Pill, HandArrow, LogoMark, Placeholder, …)
 ├── content/
@@ -47,6 +48,7 @@ src/
 ├── data/
 │   ├── site.ts            ALL site-level prose (hero, section headers, contact, footer, notFound)
 │   ├── patrin.ts          all prose and the waitlist setting for the standalone /patrin page
+│   ├── vatnow.ts          cs + en prose for the standalone /vatnow and /vatnow/en app pages
 │   └── format.ts          display helpers (formatIntervals, bentoCol, stickerClass, tintClass, initials)
 ├── layouts/
 │   └── BaseLayout.astro   <html>, <head>, theme-color metas, viewport, fonts
@@ -214,8 +216,8 @@ Decorative SVGs get `aria-hidden="true"` and `focusable="false"`.
 ### Commits
 - Imperative subject (`fix: …`, `refactor(css): …`, `feat: …`).
 - Body explains *why* over *what* — the diff already shows the what.
-- Include `Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>` when an
-  agent did the work.
+- Include a `Co-Authored-By:` line naming the model that did the work when
+  an agent did it.
 
 ### Build & verify
 - `yarn check:astro` — Astro type/diagnostic check.

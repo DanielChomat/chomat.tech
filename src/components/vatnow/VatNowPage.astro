@@ -1,0 +1,352 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import badgeCs from "../../assets/vatnow/badge-cs.svg";
+import badgeEn from "../../assets/vatnow/badge-en.svg";
+import icon from "../../assets/vatnow/icon.png";
+import { VATNOW, VATNOW_APP_ID, VATNOW_STORE_URL, type VatNowLang } from "../../data/vatnow";
+
+interface Props {
+    lang: VatNowLang;
+}
+
+const { lang } = Astro.props;
+const t = VATNOW[lang];
+// Apple's official artwork: don't edit the files, and keep one badge on the page.
+const badge = lang === "cs" ? badgeCs : badgeEn;
+const shots = import.meta.glob<{ default: ImageMetadata }>("../../assets/vatnow/*.png", {
+    eager: true,
+});
+const shot = (name: string): ImageMetadata =>
+    shots[`../../assets/vatnow/${lang}-${name}.png`].default;
+const site = Astro.site ?? Astro.url;
+const url = (path: string): string => new URL(path, site).href;
+---
+
+<!doctype html>
+<html lang={lang}>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{t.title}</title>
+        <meta name="description" content={t.description} />
+        <meta name="apple-itunes-app" content={`app-id=${VATNOW_APP_ID}`} />
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5fb" />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131215" />
+        <link rel="canonical" href={url(t.path)} />
+        <link rel="alternate" hreflang="cs" href={url(VATNOW.cs.path)} />
+        <link rel="alternate" hreflang="en" href={url(VATNOW.en.path)} />
+        <link rel="alternate" hreflang="x-default" href={url(VATNOW.en.path)} />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={t.title} />
+        <meta property="og:description" content={t.description} />
+        <meta property="og:url" content={url(t.path)} />
+        <meta property="og:image" content={url(`/vatnow/og-${lang}.png`)} />
+        <meta name="twitter:card" content="summary_large_image" />
+    </head>
+    <body>
+        <header class="bar">
+            <span>{t.name}</span>
+            <a href={t.other.href} lang={t.other.lang}>{t.other.label}</a>
+        </header>
+        <main>
+            <section class="hero">
+                <div>
+                    <Image src={icon} alt="" width={96} height={96} class="icon" />
+                    <h1>{t.headline}</h1>
+                    <p class="lead">{t.lead}</p>
+                    <ul class="chips">
+                        {t.facts.map((fact) => <li>{fact}</li>)}
+                    </ul>
+                    <a class="badge" href={VATNOW_STORE_URL}>
+                        <img src={badge.src} alt={t.store} width="144" height="48" />
+                    </a>
+                    <p class="small">{t.requires}</p>
+                </div>
+                <Image
+                    src={shot("hero")}
+                    alt={t.heroAlt}
+                    widths={[320, 480, 720]}
+                    sizes="(max-width: 45rem) 80vw, 20rem"
+                    loading="eager"
+                    fetchpriority="high"
+                    class="shot"
+                />
+            </section>
+
+            <section class="mistake">
+                <h2>{t.mistake.heading}</h2>
+                <p>{t.mistake.body}</p>
+                <dl>
+                    <div class="wrong">
+                        <dt>{t.mistake.wrongLabel}</dt>
+                        <dd><s>{t.mistake.wrong}</s></dd>
+                    </div>
+                    <div>
+                        <dt>{t.mistake.rightLabel}</dt>
+                        <dd>{t.mistake.right}</dd>
+                    </div>
+                </dl>
+            </section>
+
+            <section>
+                <h2>{t.featuresHeading}</h2>
+                <ul class="features">
+                    {
+                        t.features.map((feature) => (
+                            <li>
+                                <Image
+                                    src={shot(feature.image)}
+                                    alt={feature.alt}
+                                    widths={[320, 480, 640]}
+                                    sizes="(max-width: 45rem) 80vw, 18rem"
+                                    class="shot"
+                                />
+                                <h3>{feature.title}</h3>
+                                <p>{feature.body}</p>
+                            </li>
+                        ))
+                    }
+                </ul>
+            </section>
+
+            <section>
+                <h2>{t.countriesHeading}</h2>
+                <ul class="chips">
+                    {t.countries.map((country) => <li>{country}</li>)}
+                </ul>
+                <p class="small">{t.countriesNote}</p>
+            </section>
+
+            <section>
+                <h2>{t.privacyHeading}</h2>
+                <p>{t.privacy}</p>
+                <p class="store"><a href={VATNOW_STORE_URL}>{t.store}</a></p>
+            </section>
+        </main>
+        <footer>
+            <p class="small">{t.disclaimer}</p>
+            <p class="small">{t.trademarks}</p>
+            <nav aria-label={t.name}>
+                <a href={`/vatnow/support${lang === "en" ? "#en" : ""}`}>
+                    {t.support}
+                </a>
+                <a href={`/vatnow/privacy${lang === "en" ? "#en" : ""}`}>
+                    {t.privacyLink}
+                </a>
+                <a href="/">chomat.tech</a>
+            </nav>
+        </footer>
+    </body>
+</html>
+
+<style is:global>
+    :root {
+        --surface: #f7f5fb;
+        --card: #ffffff;
+        --ink: #1c1c1e;
+        --ink-secondary: #5f5f66;
+        --rule: #e2deea;
+        --accent: #4f43d6;
+        --block: #6155f5;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --surface: #131215;
+            --card: #1c1b20;
+            --ink: #f2f2f0;
+            --ink-secondary: #a5a5ad;
+            --rule: #2c2a30;
+            --accent: #a5a3ff;
+        }
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        background: var(--surface);
+        color: var(--ink);
+        font-family:
+            -apple-system, "BlinkMacSystemFont", "SF Pro Text", "Segoe UI", "Roboto",
+            sans-serif;
+        line-height: 1.55;
+    }
+
+    .bar,
+    main,
+    footer {
+        width: min(100% - 2.5rem, 62rem);
+        margin-inline: auto;
+    }
+
+    .bar {
+        display: flex;
+        justify-content: space-between;
+        padding-block: 1.25rem;
+        font-weight: 600;
+    }
+
+    section {
+        padding-block: 3rem;
+        border-top: 1px solid var(--rule);
+    }
+
+    .hero {
+        display: grid;
+        grid-template-columns: 1fr 20rem;
+        gap: 3rem;
+        align-items: center;
+        border-top: 0;
+        padding-top: 1rem;
+
+        @media (max-width: 45rem) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .icon {
+        border-radius: 22%;
+    }
+
+    h1 {
+        margin-top: 1.25rem;
+        font-size: clamp(2.25rem, 6vw, 3.75rem);
+        line-height: 1.08;
+        text-wrap: balance;
+    }
+
+    h2 {
+        margin-bottom: 1rem;
+        font-size: clamp(1.6rem, 4vw, 2.25rem);
+        line-height: 1.2;
+    }
+
+    h3 {
+        margin-top: 1rem;
+        font-size: 1.15rem;
+    }
+
+    .lead {
+        margin-top: 1rem;
+        font-size: 1.2rem;
+        color: var(--ink-secondary);
+    }
+
+    .small {
+        margin-top: 0.75rem;
+        font-size: 0.875rem;
+        color: var(--ink-secondary);
+    }
+
+    .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1.25rem;
+        list-style: none;
+    }
+
+    .chips li {
+        padding: 0.3rem 0.85rem;
+        border: 1px solid var(--rule);
+        border-radius: 9999rem;
+        background: var(--card);
+        font-size: 0.95rem;
+    }
+
+    .badge {
+        display: inline-block;
+        margin-top: 1.75rem;
+
+        & img {
+            display: block;
+            width: auto;
+            height: 3rem;
+        }
+    }
+
+    .store {
+        margin-top: 1.25rem;
+    }
+
+    .shot {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 1.25rem;
+    }
+
+    .hero .shot,
+    .features .shot {
+        @media (max-width: 45rem) {
+            max-width: 20rem;
+            margin-inline: auto;
+        }
+    }
+
+    .mistake dl {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 1.5rem;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .mistake dl div {
+        flex: 1 1 16rem;
+        padding: 1.25rem 1.5rem;
+        border-radius: 1.25rem;
+        background: var(--block);
+        color: #ffffff;
+    }
+
+    .mistake dl div.wrong {
+        background: var(--card);
+        color: var(--ink-secondary);
+    }
+
+    .mistake dd {
+        font-size: clamp(1.75rem, 5vw, 2.5rem);
+        font-weight: 700;
+    }
+
+    .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+        gap: 2.5rem 1.5rem;
+        margin-top: 1.5rem;
+        list-style: none;
+    }
+
+    .features p {
+        color: var(--ink-secondary);
+    }
+
+    footer {
+        padding-block: 2rem 3rem;
+        border-top: 1px solid var(--rule);
+    }
+
+    footer nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        margin-top: 1rem;
+    }
+
+    a {
+        color: var(--accent);
+        font-weight: 500;
+    }
+
+    a:focus-visible {
+        outline: 0.125rem solid var(--accent);
+        outline-offset: 0.1875rem;
+    }
+</style>
