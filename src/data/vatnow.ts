@@ -20,7 +20,8 @@ export const VATNOW = {
         facts: ["Zdarma", "Bez reklam", "Funguje offline", "Nesbírá žádná data"],
         store: "Stáhnout v\u00a0App Storu",
         requires: "iPhone s\u00a0iOS 26 nebo novějším",
-        heroAlt: "DPH Hned s\u00a0částkou 850\u00a0000\u00a0Kč: nahoře cena bez DPH, dole cena s\u00a0DPH",
+        heroAlt:
+            "DPH Hned s\u00a0částkou 850\u00a0000\u00a0Kč: nahoře cena bez DPH, dole cena s\u00a0DPH",
         mistake: {
             heading: "Odečíst 21\u00a0% je špatně",
             body: "Z\u00a0ceny s\u00a0DPH se základ nepočítá odečtením procent, ale dělením. U\u00a0850\u00a0000\u00a0Kč je rozdíl přes 30\u00a0000\u00a0Kč.",
