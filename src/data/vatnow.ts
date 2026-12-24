@@ -1,0 +1,165 @@
+// Prose for the VAT Now marketing page, /vatnow (Czech) and /vatnow/en.
+// Claims follow the app repo's marketing/README.md. Rates shown here come from
+// the app's bundled rate files; don't add one from memory.
+
+export type VatNowLang = "cs" | "en";
+
+export const VATNOW_APP_ID = "6829173244";
+export const VATNOW_STORE_URL = `https://apps.apple.com/app/id${VATNOW_APP_ID}`;
+
+export const VATNOW = {
+    cs: {
+        path: "/vatnow/",
+        other: { href: "/vatnow/en/", label: "English", lang: "en" },
+        name: "DPH Hned",
+        title: "DPH Hned – kalkulačka DPH pro iPhone",
+        description:
+            "Napíšete cenu a hned vidíte částku bez DPH i s DPH. Zdarma, bez reklam, funguje offline.",
+        headline: "Bez DPH i s DPH. Hned.",
+        lead: "Napíšete cenu a obě odpovědi vidíte najednou. Žádné přepínání režimů.",
+        facts: ["Zdarma", "Bez reklam", "Funguje offline", "Nesbírá žádná data"],
+        store: "Stáhnout v App Storu",
+        requires: "iPhone s iOS 26 nebo novějším",
+        heroAlt: "DPH Hned s částkou 850\u00a0000\u00a0Kč: nahoře cena bez DPH, dole cena s DPH",
+        mistake: {
+            heading: "Odečíst 21\u00a0% je špatně",
+            body: "Z ceny s DPH se základ nepočítá odečtením procent, ale dělením. U 850\u00a0000\u00a0Kč je rozdíl přes 30\u00a0000\u00a0Kč.",
+            wrongLabel: "Minus 21\u00a0%",
+            wrong: "671\u00a0500\u00a0Kč",
+            rightLabel: "Děleno 1,21",
+            right: "702\u00a0479,34\u00a0Kč",
+        },
+        featuresHeading: "Co umí",
+        features: [
+            {
+                image: "dark",
+                title: "Obě částky najednou",
+                body: "Cenu bez DPH i s DPH přepočítává při psaní. Klepnutím ji zkopírujete.",
+                alt: "DPH Hned v tmavém vzhledu s oběma výsledky",
+            },
+            {
+                image: "guide",
+                title: "Která sazba platí?",
+                body: "Přehled běžných položek se sazbami. Jen pro orientaci.",
+                alt: "Seznam položek s jejich sazbami DPH",
+            },
+            {
+                image: "spotlight",
+                title: "Bez otevření aplikace",
+                body: "Zadáte částku ve Spotlightu a výsledek se ukáže rovnou tam.",
+                alt: "Výsledek výpočtu DPH ve Spotlightu",
+            },
+            {
+                image: "widgets",
+                title: "Widgety",
+                body: "Poslední výpočet na ploše, s přepnutím sazby přímo ve widgetu.",
+                alt: "Dva widgety DPH Hned na ploše iPhonu",
+            },
+            {
+                image: "shortcuts",
+                title: "Zkratky",
+                body: "Akce pro výpočet DPH vrací čísla, se kterými můžete dál pracovat.",
+                alt: "Akce DPH Hned v aplikaci Zkratky",
+            },
+        ],
+        countriesHeading: "Dvanáct zemí",
+        countries: [
+            "Česko",
+            "Slovensko",
+            "Německo",
+            "Rakousko",
+            "Maďarsko",
+            "Polsko",
+            "Irsko",
+            "Nizozemsko",
+            "Francie (pevninská)",
+            "Itálie",
+            "Belgie",
+            "Španělsko (pevnina a Baleáry)",
+        ],
+        countriesNote: "Nebo si nastavte vlastní sazbu.",
+        privacyHeading: "Soukromí",
+        privacy:
+            "Aplikace nemá vlastní síťový kód, reklamy ani analytiku. Vše se počítá ve vašem iPhonu.",
+        disclaimer: "Orientační výpočet. Nejedná se o daňové poradenství.",
+        support: "Podpora",
+        privacyLink: "Ochrana soukromí",
+    },
+    en: {
+        path: "/vatnow/en/",
+        other: { href: "/vatnow/", label: "Česky", lang: "cs" },
+        name: "VAT Now",
+        title: "VAT Now – VAT calculator for iPhone",
+        description:
+            "Type a price and see it without and with VAT at once. Free, no ads, works offline.",
+        headline: "Without VAT and with it. At once.",
+        lead: "Type a price and both answers are there. No mode to pick.",
+        facts: ["Free", "No ads", "Works offline", "Collects no data"],
+        store: "Download on the App Store",
+        requires: "iPhone with iOS 26 or later",
+        heroAlt: "VAT Now with 850,000 CZK: the price without VAT above, with VAT below",
+        mistake: {
+            heading: "Subtracting the rate is wrong",
+            body: "To take VAT off a price, you divide; you don't subtract the percentage. On CZK\u00a0850,000 at 21% the gap is over CZK\u00a030,000.",
+            wrongLabel: "Minus 21%",
+            wrong: "CZK\u00a0671,500",
+            rightLabel: "Divided by 1.21",
+            right: "CZK\u00a0702,479.34",
+        },
+        featuresHeading: "What it does",
+        features: [
+            {
+                image: "dark",
+                title: "Both amounts at once",
+                body: "The price without and with VAT updates as you type. Tap to copy.",
+                alt: "VAT Now in dark appearance with both results",
+            },
+            {
+                image: "guide",
+                title: "Which rate applies?",
+                body: "Everyday items and their rates, for orientation only.",
+                alt: "A list of items with their VAT rates",
+            },
+            {
+                image: "spotlight",
+                title: "Without opening the app",
+                body: "Enter an amount in Spotlight and the answer appears right there.",
+                alt: "A VAT result shown in Spotlight",
+            },
+            {
+                image: "widgets",
+                title: "Widgets",
+                body: "Your last calculation on the Home Screen, with the rate switchable in the widget.",
+                alt: "Two VAT Now widgets on an iPhone Home Screen",
+            },
+            {
+                image: "shortcuts",
+                title: "Shortcuts",
+                body: "The Calculate VAT action returns numbers you can use in the next step.",
+                alt: "VAT Now actions in the Shortcuts app",
+            },
+        ],
+        countriesHeading: "Twelve countries",
+        countries: [
+            "Czechia",
+            "Slovakia",
+            "Germany",
+            "Austria",
+            "Hungary",
+            "Poland",
+            "Ireland",
+            "Netherlands",
+            "France (mainland)",
+            "Italy",
+            "Belgium",
+            "Spain (mainland and Balearics)",
+        ],
+        countriesNote: "Or set your own rate.",
+        privacyHeading: "Privacy",
+        privacy:
+            "The app has no network code of its own, no ads and no analytics. Everything is calculated on your iPhone.",
+        disclaimer: "For guidance only. Not tax advice.",
+        support: "Support",
+        privacyLink: "Privacy policy",
+    },
+} as const;
