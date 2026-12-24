@@ -1,6 +1,8 @@
 ---
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
+import badgeCs from "../../assets/vatnow/badge-cs.svg";
+import badgeEn from "../../assets/vatnow/badge-en.svg";
 import icon from "../../assets/vatnow/icon.png";
 import { VATNOW, VATNOW_APP_ID, VATNOW_STORE_URL, type VatNowLang } from "../../data/vatnow";
 
@@ -10,6 +12,8 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = VATNOW[lang];
+// Apple's official artwork: don't edit the files, and keep one badge on the page.
+const badge = lang === "cs" ? badgeCs : badgeEn;
 const shots = import.meta.glob<{ default: ImageMetadata }>("../../assets/vatnow/*.png", {
     eager: true,
 });
@@ -55,7 +59,9 @@ const url = (path: string): string => new URL(path, site).href;
                     <ul class="chips">
                         {t.facts.map((fact) => <li>{fact}</li>)}
                     </ul>
-                    <a class="button" href={VATNOW_STORE_URL}>{t.store}</a>
+                    <a class="badge" href={VATNOW_STORE_URL}>
+                        <img src={badge.src} alt={t.store} width="144" height="48" />
+                    </a>
                     <p class="small">{t.requires}</p>
                 </div>
                 <Image
@@ -116,11 +122,12 @@ const url = (path: string): string => new URL(path, site).href;
             <section>
                 <h2>{t.privacyHeading}</h2>
                 <p>{t.privacy}</p>
-                <a class="button" href={VATNOW_STORE_URL}>{t.store}</a>
+                <p class="store"><a href={VATNOW_STORE_URL}>{t.store}</a></p>
             </section>
         </main>
         <footer>
             <p class="small">{t.disclaimer}</p>
+            <p class="small">{t.trademarks}</p>
             <nav aria-label={t.name}>
                 <a href={`/vatnow/support${lang === "en" ? "#en" : ""}`}>
                     {t.support}
@@ -253,15 +260,19 @@ const url = (path: string): string => new URL(path, site).href;
         font-size: 0.95rem;
     }
 
-    .button {
+    .badge {
         display: inline-block;
         margin-top: 1.75rem;
-        padding: 0.85rem 1.6rem;
-        border-radius: 9999rem;
-        background: var(--block);
-        color: #ffffff;
-        font-weight: 600;
-        text-decoration: none;
+
+        & img {
+            display: block;
+            width: auto;
+            height: 3rem;
+        }
+    }
+
+    .store {
+        margin-top: 1.25rem;
     }
 
     .shot {

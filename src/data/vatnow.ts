@@ -85,6 +85,8 @@ export const VATNOW = {
         disclaimer: "Orientační výpočet. Nejedná se o\u00a0daňové poradenství.",
         support: "Podpora",
         privacyLink: "Ochrana soukromí",
+        trademarks:
+            "Apple, logo Apple a\u00a0iPhone jsou ochranné známky společnosti Apple Inc., registrované v\u00a0USA a\u00a0dalších zemích. App Store je servisní značka společnosti Apple Inc.",
     },
     en: {
         path: "/vatnow/en/",
@@ -130,7 +132,7 @@ export const VATNOW = {
             {
                 image: "widgets",
                 title: "Widgets",
-                body: "Your last calculation on the Home Screen, with the rate switchable in the widget.",
+                body: "Your last calculation on the Home Screen, with the rate switchable in the widget. Shown here with German rates.",
                 alt: "Two VAT Now widgets on an iPhone Home Screen",
             },
             {
@@ -162,5 +164,7 @@ export const VATNOW = {
         disclaimer: "For guidance only. Not tax advice.",
         support: "Support",
         privacyLink: "Privacy policy",
+        trademarks:
+            "Apple, the Apple logo and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.",
     },
 } as const;

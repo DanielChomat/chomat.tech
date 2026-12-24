@@ -216,8 +216,8 @@ Decorative SVGs get `aria-hidden="true"` and `focusable="false"`.
 ### Commits
 - Imperative subject (`fix: …`, `refactor(css): …`, `feat: …`).
 - Body explains *why* over *what* — the diff already shows the what.
-- Include `Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>` when an
-  agent did the work.
+- Include a `Co-Authored-By:` line naming the model that did the work when
+  an agent did it.
 
 ### Build & verify
 - `yarn check:astro` — Astro type/diagnostic check.
