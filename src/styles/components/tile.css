@@ -1,0 +1,81 @@
+/* Tiles, the 12-column tile grid and pastel fills. Loaded into @layer components. */
+
+@layer components {
+    .wf {
+        & .tile-grid {
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            gap: 1.25rem;
+
+            @media (max-width: 45rem) {
+                gap: 0.75rem;
+            }
+        }
+
+        & .span-3 { grid-column: span 3; }
+        & .span-4 { grid-column: span 4; }
+        & .span-5 { grid-column: span 5; }
+        & .span-6 { grid-column: span 6; }
+        & .span-7 { grid-column: span 7; }
+        & .span-12 { grid-column: span 12; }
+
+        & :is(.span-3, .span-4, .span-5, .span-6, .span-7) {
+            /* 66rem is the redesign's one approved extra breakpoint: hero stacks,
+               nav links move to the menu and the tile grid goes two-up. */
+            @media (max-width: 66rem) {
+                grid-column: span 6;
+            }
+            @media (max-width: 45rem) {
+                grid-column: span 12;
+            }
+        }
+
+        & .tile {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            padding: 1.75rem;
+            overflow: hidden;
+            border-radius: 1.5rem;
+            background: var(--surface);
+
+            @media (max-width: 45rem) {
+                padding: 1.375rem;
+            }
+        }
+        & .tile-title {
+            margin: 0;
+            font-size: 1.75rem;
+            font-weight: 600;
+            line-height: 1.15;
+            text-wrap: balance;
+
+            @media (max-width: 45rem) {
+                font-size: 1.625rem;
+            }
+        }
+        & .tile-text {
+            margin: 0;
+            color: var(--muted);
+            text-wrap: pretty;
+        }
+        /* Pushes an element (and what follows) to the bottom of its tile. */
+        & .tile-end { margin-top: auto; }
+
+        /* Pastel fills work on any element. They stay after .tile so they win
+           over its background, and re-point --text/--muted to dark ink for
+           everything inside, in both themes. */
+        & :is(.fill-butter, .fill-mint, .fill-apricot, .fill-pink, .fill-lilac, .fill-lead, .fill-second) {
+            --text: var(--tile-ink);
+            --muted: var(--tile-muted);
+            color: var(--tile-ink);
+        }
+        & .fill-butter { background-color: var(--p-butter); }
+        & .fill-mint { background-color: var(--p-mint); }
+        & .fill-apricot { background-color: var(--p-apricot); }
+        & .fill-pink { background-color: var(--p-pink); }
+        & .fill-lilac { background-color: var(--p-lilac); }
+        & .fill-lead { background-color: var(--lead); }
+        & .fill-second { background-color: var(--second); }
+    }
+}

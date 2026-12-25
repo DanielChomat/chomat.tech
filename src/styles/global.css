@@ -2,7 +2,7 @@
    chomat.tech — design system entry point (manifest)
    ----------------------------------------------------------
    Type:    Geist Sans
-   Color:   warm off-white / near-black + 1 teal accent
+   Color:   OKLCH "Daylight" / "Night shift" (tokens.css)
    Sizing:  rem-first (1rem = 16px). 1px hairlines stay px.
    Cascade: @layer reset → base → components → utilities.
    Each partial declares its own @layer membership; this file
@@ -25,4 +25,9 @@
 @import "./components/controls.css";    /* @layer components */
 @import "./components/nav.css";         /* @layer components */
 @import "./components/layout.css";      /* @layer components */
+@import "./components/tile.css";        /* @layer components */
+@import "./components/button.css";      /* @layer components */
+@import "./components/shell.css";       /* @layer components */
+@import "./components/phone.css";       /* @layer components */
+@import "./components/transitions.css"; /* @layer components */
 @import "./utilities.css";              /* @layer utilities  */

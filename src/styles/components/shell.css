@@ -1,0 +1,31 @@
+/* Page layout: wrap, section spacing, section head. Loaded into @layer components. */
+
+@layer components {
+    .wf {
+        & .wrap {
+            --gutter: clamp(1rem, 4vw, 3rem);
+            position: relative;
+            max-width: 77.5rem;
+            margin-inline: auto;
+            padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+            padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+        }
+        & .section {
+            padding-top: clamp(4.5rem, 9vw, 8rem);
+
+            @media (max-width: 45rem) {
+                padding-top: 4.75rem;
+            }
+        }
+        & .section-head {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 2.5rem;
+
+            @media (max-width: 45rem) {
+                margin-bottom: 1.5rem;
+            }
+        }
+    }
+}

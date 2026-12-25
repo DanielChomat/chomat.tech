@@ -1,9 +1,50 @@
-/* Type scale + v3 overrides + color helpers.
+/* Type scale + v3 overrides + color helpers. The .t-* classes belong to the old
+   components; new pages use .display / .heading-1 / .heading-2 / .lede.
    Everything sits under a single .wf block via native nesting.
    Loaded into @layer base. */
 
 @layer base {
     .wf {
+        /* Hero name and other poster-size words. --display-size overrides. */
+        & .display {
+            margin: 0;
+            font-size: var(--display-size, clamp(4rem, 10.4vw, 9.25rem));
+            font-weight: 700;
+            line-height: 0.95;
+
+            @media (max-width: 45rem) {
+                font-size: var(--display-size, clamp(3.5rem, 21.5vw, 5.25rem));
+            }
+        }
+        /* Page title on subpages. */
+        & .heading-1 {
+            margin: 0;
+            font-size: clamp(3rem, 7.4vw, 6.5rem);
+            font-weight: 700;
+            line-height: 1;
+            text-wrap: balance;
+        }
+        /* Section title. */
+        & .heading-2 {
+            margin: 0;
+            font-size: clamp(2.5rem, 4.6vw, 4rem);
+            font-weight: 600;
+            line-height: 1.05;
+            text-wrap: balance;
+        }
+        & .lede {
+            margin: 0;
+            max-width: 42ch;
+            color: var(--muted);
+            font-size: 1.25rem;
+            text-wrap: pretty;
+
+            @media (max-width: 45rem) {
+                font-size: 1.125rem;
+            }
+        }
+        & .num { font-variant-numeric: tabular-nums; }
+
         & .t-heading {
             font-size: clamp(1.5rem, 4vw, 1.75rem);
             line-height: 1.1;

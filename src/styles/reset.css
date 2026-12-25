@@ -14,18 +14,9 @@
     body {
         margin: 0;
         padding: 0;
-        background: #f3efe4;
+        background: var(--bg);
         font-family: "Geist Variable", system-ui, sans-serif;
-        color: #16140f;
-    }
-
-    /* Pre-token paint colors for dark mode — applied before .wf tokens
-       resolve so the page never flashes light. The inline theme script
-       in BaseLayout sets [data-theme] before first paint. */
-    html[data-theme="dark"],
-    html[data-theme="dark"] body {
-        background: #0e0d0a;
-        color: #ece8de;
+        color: var(--text);
     }
 
     @media (prefers-reduced-motion: no-preference) {
