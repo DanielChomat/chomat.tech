@@ -1,0 +1,67 @@
+---
+// One case-study chapter: heading and prose beside a figure, with room below
+// for wider content such as screenshots or an FAQ.
+type Props = {
+    title: string;
+    id?: string;
+};
+
+const { title, id } = Astro.props;
+---
+
+<section class="chapter" id={id}>
+    <div class="chapter-grid">
+        <div class="chapter-text">
+            <h2>{title}</h2>
+            <slot />
+        </div>
+        <slot name="figure" />
+    </div>
+    {Astro.slots.has("extra") && (
+        <div class="chapter-extra">
+            <slot name="extra" />
+        </div>
+    )}
+</section>
+
+<style>
+    .chapter {
+        padding-top: clamp(3.5rem, 7vw, 6.5rem);
+    }
+
+    .chapter-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+        gap: clamp(1.5rem, 6vw, 6rem);
+        align-items: center;
+    }
+
+    .chapter-text {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+
+        & h2 {
+            margin: 0;
+            font-size: clamp(1.875rem, 3.2vw, 2.75rem);
+            font-weight: 600;
+            line-height: 1.1;
+            text-wrap: balance;
+        }
+        /* Direct children only, so nested landing content keeps its own style. */
+        & > :global(p) {
+            max-width: 44ch;
+            margin: 0;
+            font-size: 1.1875rem;
+            text-wrap: pretty;
+
+            @media (max-width: 45rem) {
+                font-size: 1.0625rem;
+            }
+        }
+    }
+
+    .chapter-extra {
+        margin-top: 2.5rem;
+    }
+</style>

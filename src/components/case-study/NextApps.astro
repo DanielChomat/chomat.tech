@@ -1,0 +1,35 @@
+---
+// Links to the next case study and the app list, at the end of a case study.
+type Props = {
+    /** Accessible name of the nav landmark. */
+    label: string;
+    links: readonly { href: string; label: string }[];
+};
+
+const { label, links } = Astro.props;
+---
+
+<nav class="next-apps" aria-label={label}>
+    <ul>
+        {links.map((link) => (
+            <li>
+                <a class="text-link" href={link.href}>{link.label}</a>
+            </li>
+        ))}
+    </ul>
+</nav>
+
+<style>
+    .next-apps {
+        padding-top: clamp(3.5rem, 7vw, 6.5rem);
+
+        & ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem 2rem;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+    }
+</style>
