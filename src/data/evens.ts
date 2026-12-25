@@ -1,0 +1,79 @@
+// Prose for the /evens case study, from the Evens artboard. Name, one-liner,
+// platform and status come from apps.ts.
+
+import { APPS } from "./apps.ts";
+import type { TileTint } from "./format.ts";
+
+type Chapter = {
+    title: string;
+    paragraphs: readonly string[];
+    figure: {
+        tint?: TileTint;
+        rows?: readonly { label: string; value: string }[];
+        items?: readonly string[];
+        qr?: boolean;
+    };
+};
+
+const CHAPTERS: readonly Chapter[] = [
+    {
+        title: "Paying back is the point",
+        paragraphs: [
+            "Evens works out the fewest payments that settle the group. For each one it shows a QR code your banking app can scan.",
+            "Czech accounts get the SPAYD format and euro accounts get EPC.",
+        ],
+        figure: { tint: "mint", qr: true },
+    },
+    {
+        title: "Crowns and euros on one trip",
+        paragraphs: [
+            "Each expense stays in the currency it was paid in. The European Central Bank rate is saved with it, so balances don’t shift later.",
+        ],
+        figure: {
+            rows: [
+                { label: "Fuel", value: "1\u00a0450\u00a0Kč" },
+                { label: "Groceries", value: "€38.20" },
+            ],
+        },
+    },
+    {
+        title: "Join with a link",
+        paragraphs: [
+            "There is no sign-up. You open an invite link or scan its QR code, and you’re on the trip.",
+            "Everyone’s phone stays in sync, and changes made offline are sent once you’re back online.",
+        ],
+        figure: {
+            tint: "mint",
+            items: ["Open the invite", "Add expenses", "See who owes", "Scan and pay"],
+        },
+    },
+    {
+        title: "What’s left before release",
+        paragraphs: [
+            "The main flow works from creating a trip to marking a payment as paid. Next comes store polish, then one real trip settled from start to finish in the app.",
+        ],
+        figure: {
+            rows: [
+                { label: "Works today", value: "Create to paid" },
+                { label: "Next", value: "One real trip" },
+            ],
+        },
+    },
+];
+
+const nextApp = APPS.filter(({ id }) => id === "patrin").map(({ name, href }) => ({
+    label: `Next, ${name}`,
+    href,
+}));
+
+export const EVENS = {
+    meta: {
+        title: "Evens — Daniel Chomat",
+        description: "Split trip expenses, then settle up with a bank QR payment.",
+    },
+    chapters: CHAPTERS,
+    next: {
+        label: "More apps",
+        links: [...nextApp, { label: "All apps", href: "/apps" }],
+    },
+};

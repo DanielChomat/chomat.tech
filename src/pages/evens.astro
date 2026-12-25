@@ -1,0 +1,32 @@
+---
+import Chapter from "../components/case-study/Chapter.astro";
+import Cover from "../components/case-study/Cover.astro";
+import Figure from "../components/case-study/Figure.astro";
+import NextApps from "../components/case-study/NextApps.astro";
+import ContactSection from "../components/shell/ContactSection.astro";
+import Footer from "../components/shell/Footer.astro";
+import SiteNav from "../components/shell/SiteNav.astro";
+import { APPS } from "../data/apps.ts";
+import { EVENS } from "../data/evens.ts";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const app = APPS.find(({ id }) => id === "evens")!;
+---
+
+<BaseLayout title={EVENS.meta.title} description={EVENS.meta.description}>
+    <SiteNav slot="header" />
+    <main id="main" class="wrap">
+        <Cover app={app.id} title={app.name} lede={app.oneLiner} state={`${app.platform}. ${app.statusLabel}.`} />
+        {
+            EVENS.chapters.map(({ title, paragraphs, figure }) => (
+                <Chapter title={title}>
+                    {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+                    <Figure slot="figure" {...figure} />
+                </Chapter>
+            ))
+        }
+        <NextApps label={EVENS.next.label} links={EVENS.next.links} />
+    </main>
+    <ContactSection />
+    <Footer />
+</BaseLayout>
