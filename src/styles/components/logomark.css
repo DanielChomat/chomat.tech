@@ -16,13 +16,10 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            border: 1px solid var(--line);
             border-radius: var(--radius-sm);
             background: var(--surface-2);
-            font-family: var(--font-mono);
             font-weight: 500;
             font-size: calc(var(--logo-size) * 0.36);
-            letter-spacing: -0.02em;
             color: var(--text);
 
             &.tint-butter { background: var(--tint-butter); }

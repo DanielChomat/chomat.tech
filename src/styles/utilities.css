@@ -51,11 +51,6 @@
         & .row-baseline { align-items: baseline; }
 
         & .pull-bottom { margin-top: auto; }
-        & .section-divider {
-            height: 1px;
-            background: var(--line);
-            margin-top: 1rem;
-        }
         & .divider {
             height: 1px;
             background: var(--line);

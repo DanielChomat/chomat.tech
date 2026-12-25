@@ -44,27 +44,6 @@
         & .bento-pad-top {
             margin-top: 1.375rem;
         }
-        & .section-mark {
-            position: absolute;
-            left: -2.375rem;
-            top: 0.875rem;
-            color: var(--accent);
-
-            @media (max-width: 45rem) {
-                display: none;
-            }
-        }
-
-        & .wormhole-list {
-            display: flex;
-            gap: 0.875rem;
-            margin: 1.125rem 0 0;
-            padding: 0;
-            list-style: none;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
         /* Hero — name/bio column stack; the status card is a bento peer.
            The 2-up split + mobile collapse come from the .bento / .col-*
            utilities the hero section now uses. */
@@ -131,7 +110,6 @@
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 1.125rem;
-            margin-top: 0.5rem;
 
             @media (max-width: 45rem) {
                 grid-template-columns: 1fr;

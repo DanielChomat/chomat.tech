@@ -1,10 +1,14 @@
 ---
 import { getEntry, render } from "astro:content";
 import { SITE } from "../../data/site.ts";
-import Kicker from "../primitives/Kicker.astro";
-import Pill from "../primitives/Pill.astro";
 
 const { tech } = SITE;
+
+const groups = [
+    { label: tech.groupLabels.now, items: tech.techNow },
+    { label: tech.groupLabels.production, items: tech.techProduction },
+    { label: tech.groupLabels.curious, items: tech.techCurious },
+];
 
 const aboutEntry = await getEntry("about", "index");
 if (!aboutEntry) throw new Error("Tech: missing src/content/about/index.mdx");
@@ -12,88 +16,30 @@ const { Content: AboutContent } = await render(aboutEntry);
 ---
 
 <section id="tech">
-    <div class="section-mark">
-        <span class="lineno">{tech.number}</span>
-    </div>
-    <header>
-        <div class="row row-between row-baseline">
-            <Kicker>{tech.kicker}</Kicker>
-            <span class="t-mono muted">{tech.snapshotDate}</span>
-        </div>
-        <h2 class="t-heading section-heading">
-            {tech.headingMain} <span class="muted">{tech.headingMuted}</span>
-        </h2>
-        <div class="section-divider"></div>
-    </header>
+    <h2 class="t-heading">{tech.heading}</h2>
 
     <div class="bento bento-pad-top">
         <div class="col-8">
-            <div class="card">
-                <div class="card-head">
-                    <Kicker>Stack</Kicker>
-                    <span class="t-mono muted">{tech.listingNote}</span>
-                </div>
+            <div class="card stack-card">
                 <div class="tech-stack-grid">
-                    <div>
-                        <div class="t-mono accent stack-group-label">
-                            {tech.groupLabels.now}
-                        </div>
-                        <ul class="row-tight">
-                            {tech.techNow.map((t) => (
-                                <li>
-                                    <Pill kind="accent">{t}</Pill>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                    <div>
-                        <div class="t-mono stack-group-label">
-                            {tech.groupLabels.production}
-                        </div>
-                        <ul class="row-tight">
-                            {tech.techProduction.map((t) => (
-                                <li>
-                                    <Pill>{t}</Pill>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                    <div>
-                        <div class="t-mono muted stack-group-label">
-                            {tech.groupLabels.curious}
-                        </div>
-                        <ul class="row-tight">
-                            {tech.techCurious.map((t) => (
-                                <li>
-                                    <Pill kind="ghost">{t}</Pill>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                </div>
-                <div class="divider stack-bottom-divider"></div>
-                <div class="t-mono muted stack-footnote">
-                    <span class="accent" aria-hidden="true">→</span>&nbsp;&nbsp; {tech.footnote.lead}<strong class="footnote-tool">{tech.footnote.tool}</strong>
-                    {tech.footnote.trail}
+                    {
+                        groups.map((g) => (
+                            <div>
+                                <h3 class="t-title stack-group-label">{g.label}</h3>
+                                <p class="t-body muted">{g.items.join(", ")}</p>
+                            </div>
+                        ))
+                    }
                 </div>
             </div>
         </div>
 
         <div class="col-4">
             <div class="card tint-rose about-card">
-                <Kicker>{tech.aboutKicker}</Kicker>
+                <h3 class="t-title">{tech.aboutTitle}</h3>
                 <div class="t-body">
                     <AboutContent />
                 </div>
-                <ul class="row-tight pull-bottom">
-                    {
-                        aboutEntry.data.languages.map((lang) => (
-                            <li>
-                                <Pill>{lang.code}</Pill>
-                            </li>
-                        ))
-                    }
-                </ul>
             </div>
         </div>
     </div>
@@ -103,12 +49,7 @@ const { Content: AboutContent } = await render(aboutEntry);
     .stack-group-label {
         margin-bottom: 0.5rem;
     }
-    .stack-bottom-divider {
-        margin-top: 0.875rem;
-    }
-    .footnote-tool {
-        color: var(--text);
-    }
+    .stack-card,
     .about-card {
         height: 100%;
     }

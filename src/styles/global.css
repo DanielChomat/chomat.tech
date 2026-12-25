@@ -1,7 +1,7 @@
 /* ─────────────────────────────────────────────────────────
    chomat.tech — design system entry point (manifest)
    ----------------------------------------------------------
-   Type:    Geist Sans + Geist Mono
+   Type:    Geist Sans
    Color:   warm off-white / near-black + 1 teal accent
    Sizing:  rem-first (1rem = 16px). 1px hairlines stay px.
    Cascade: @layer reset → base → components → utilities.
@@ -14,7 +14,6 @@
 
 /* Fonts — self-hosted via @fontsource-variable. */
 @import "@fontsource-variable/geist/wght.css";
-@import "@fontsource-variable/geist-mono/wght.css";
 
 /* Layered partials. */
 @import "./reset.css";                  /* @layer reset      */
@@ -22,9 +21,8 @@
 @import "./type.css";                   /* @layer base       */
 @import "./components/card.css";        /* @layer components */
 @import "./components/logomark.css";    /* @layer components */
-@import "./components/pill.css";        /* @layer components */
+@import "./components/sticker.css";     /* @layer components */
 @import "./components/controls.css";    /* @layer components */
 @import "./components/nav.css";         /* @layer components */
 @import "./components/layout.css";      /* @layer components */
-@import "./components/decorations.css"; /* @layer components */
 @import "./utilities.css";              /* @layer utilities  */

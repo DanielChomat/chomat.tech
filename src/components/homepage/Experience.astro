@@ -2,8 +2,6 @@
 import { getCollection } from "astro:content";
 import { SITE } from "../../data/site.ts";
 import ExperienceCard from "../primitives/ExperienceCard.astro";
-import HandArrow from "../primitives/HandArrow.astro";
-import Kicker from "../primitives/Kicker.astro";
 
 const { experience: copy } = SITE;
 
@@ -11,30 +9,21 @@ const entries = (await getCollection("experience")).sort((a, b) => a.data.order 
 ---
 
 <section id="experience">
-    <div class="section-mark">
-        <span class="lineno">{copy.number}</span>
-    </div>
     <header>
         <div class="row row-between row-baseline">
-            <Kicker>{copy.kicker}</Kicker>
-            <a class="t-mono accent" href={copy.link.href}>
-                {copy.link.label} <HandArrow size={12} />
-            </a>
+            <h2 class="t-heading">{copy.heading}</h2>
+            <a class="experience-link accent" href={copy.link.href}>{copy.link.label}</a>
         </div>
-        <h2 class="t-heading section-heading">
-            <span>{copy.headingMain}</span><span class="muted">{copy.headingMuted}</span>
-        </h2>
         <p class="t-body muted experience-intro">
             {copy.intro}
         </p>
-        <div class="section-divider"></div>
     </header>
 
     <div class="bento bento-pad-top">
         {
-            entries.map((entry, i) => (
+            entries.map((entry) => (
                 <div class="col-4">
-                    <ExperienceCard entry={entry} index={i} currentLabel={copy.currentLabel} />
+                    <ExperienceCard entry={entry} currentLabel={copy.currentLabel} />
                 </div>
             ))
         }
@@ -45,5 +34,8 @@ const entries = (await getCollection("experience")).sort((a, b) => a.data.order 
     .experience-intro {
         margin-top: 0.375rem;
         max-width: 36.25rem;
+    }
+    .experience-link {
+        font-size: 0.875rem;
     }
 </style>

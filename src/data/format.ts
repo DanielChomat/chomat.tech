@@ -11,7 +11,7 @@ export const formatInterval = (iv: Interval): string => {
 };
 
 export const formatIntervals = (intervals: readonly Interval[]): string =>
-    intervals.map(formatInterval).join(" · ");
+    intervals.map(formatInterval).join(", ");
 
 export const isCurrent = (intervals: readonly Interval[]): boolean =>
     intervals.some((iv) => iv.end === "present");
