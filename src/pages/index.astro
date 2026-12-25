@@ -23,12 +23,3 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     </main>
     <Footer />
 </BaseLayout>
-
-<style>
-    /* The "ahoj" bubble pops up into the nav. With the menu closed the nav needs
-       no stacking level, so the later hero paints over it; open, it keeps its
-       z-index and the menu covers the hero. */
-    :global(.site-nav:not(:has([aria-expanded="true"]))) {
-        z-index: auto;
-    }
-</style>

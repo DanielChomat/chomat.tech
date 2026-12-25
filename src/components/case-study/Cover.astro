@@ -21,7 +21,7 @@ const entry = APPS.find(({ id }) => id === app)!;
 
 <header
     class:list={["cover", fillClass(entry.tint)]}
-    style={`--cover-transition-name: ${transitionName ?? entry.transitionName};`}
+    style={`--vt-name: ${transitionName ?? entry.transitionName};`}
 >
     <div class="cover-text">
         <h1 class="heading-1">{title}</h1>

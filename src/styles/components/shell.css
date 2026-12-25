@@ -30,7 +30,6 @@
         }
 
         & .site-nav {
-            z-index: 10;
             display: flex;
             align-items: center;
             gap: 1.5rem;
@@ -44,6 +43,12 @@
             }
             @media (scripting: none) {
                 flex-wrap: wrap;
+            }
+            /* A stacking level only while the menu is open, so it covers the
+               page. Closed, later content such as the hero's "ahoj" bubble
+               paints over the nav. */
+            &:has([aria-expanded="true"]) {
+                z-index: 10;
             }
         }
         & .site-logo {

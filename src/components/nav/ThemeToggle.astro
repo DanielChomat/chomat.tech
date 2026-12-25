@@ -70,7 +70,7 @@ const { toDarkLabel = SITE.shell.themeToDark, toLightLabel = SITE.shell.themeToL
 
         syncButton(root.dataset.theme === "dark" ? "dark" : "light");
 
-        button.addEventListener("click", () => {
+        const switchTheme = (): void => {
             const next = root.dataset.theme === "dark" ? "light" : "dark";
             root.dataset.theme = next;
             try {
@@ -80,6 +80,39 @@ const { toDarkLabel = SITE.shell.themeToDark, toLightLabel = SITE.shell.themeToL
             }
             syncButton(next);
             applyThemeColor(next, true);
+        };
+
+        // The new theme grows as a circle from the button (transitions.css).
+        let latest: ViewTransition | undefined;
+        button.addEventListener("click", () => {
+            if (
+                !document.startViewTransition ||
+                window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ) {
+                switchTheme();
+                return;
+            }
+            const { left, top, width, height } = button.getBoundingClientRect();
+            const x = left + width / 2;
+            const y = top + height / 2;
+            // Far enough to reach the farthest corner of the viewport.
+            const radius = Math.hypot(
+                Math.max(x, window.innerWidth - x),
+                Math.max(y, window.innerHeight - y)
+            );
+            root.style.setProperty("--reveal-x", `${x}px`);
+            root.style.setProperty("--reveal-y", `${y}px`);
+            root.style.setProperty("--reveal-radius", `${radius}px`);
+            root.setAttribute("data-theme-switching", "");
+
+            const transition = document.startViewTransition(switchTheme);
+            latest = transition;
+            // Rejects when skipped; the theme has still switched.
+            transition.ready.catch(() => {});
+            void transition.finished.finally(() => {
+                // A second click skips the first transition, which finishes early.
+                if (latest === transition) root.removeAttribute("data-theme-switching");
+            });
         });
 
         // Track OS preference changes while no explicit choice is stored.
