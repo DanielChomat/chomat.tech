@@ -1,0 +1,369 @@
+---
+// Homepage hero: the name (hover or tap for "ahoj") and a phone that shows one
+// app at a time. All screens are rendered; DPH Hned is the no-JS default.
+import { APPS, type AppId } from "../../data/apps.ts";
+import { fillClass } from "../../data/format.ts";
+import { SITE } from "../../data/site.ts";
+import AppIcon from "../apps/AppIcon.astro";
+import AppScreen from "../apps/AppScreen.astro";
+import PhoneFrame from "../apps/PhoneFrame.astro";
+
+const { name, bubble, headline, lead, primaryCta, secondaryCta, showAppPrefix, showAppSuffix } =
+    SITE.homeHero;
+
+const defaultId: AppId = "dph-hned";
+const defaultTint = APPS.find(({ id }) => id === defaultId)!.tint;
+
+// One line per word; `index` runs on across lines to stagger the wave.
+let letterCount = 0;
+const lines = name
+    .split(" ")
+    .map((word) => Array.from(word, (char) => ({ char, index: letterCount++ })));
+---
+
+<section class="home-hero wrap" id="top" data-hero-stage>
+    <div>
+        <h1 class="display">
+            <button
+                type="button"
+                class="name-button"
+                aria-label={name}
+                aria-describedby="hero-bubble"
+                aria-pressed="false"
+                data-hero-name
+            >
+                {lines.map((letters) => (
+                    <span class="name-line" aria-hidden="true">
+                        {letters.map(({ char, index }) => (
+                            <span class="letter" style={`--i: ${index}`}>{char}</span>
+                        ))}
+                    </span>
+                ))}
+                <span class="bubble fill-second" id="hero-bubble" aria-hidden="true">{bubble}</span>
+            </button>
+        </h1>
+        <p class="headline">{headline}</p>
+        <p class="lede hero-lead">{lead}</p>
+        <div class="actions">
+            <a class="button" href={primaryCta.href}>{primaryCta.label}</a>
+            <a class="button button-soft secondary" href={secondaryCta.href}>{secondaryCta.label}</a>
+        </div>
+    </div>
+
+    <div class="stage">
+        <span class:list={["disc", fillClass(defaultTint)]} aria-hidden="true" data-hero-disc></span>
+        <div class="phone">
+            <PhoneFrame size="stage" animated>
+                {APPS.map(({ id }) => <AppScreen app={id} hidden={id !== defaultId} />)}
+            </PhoneFrame>
+        </div>
+        <p class="caption">
+            {APPS.map((app) => (
+                <span data-app={app.id} hidden={app.id !== defaultId}>
+                    <strong>{app.name}</strong>: {app.statusLabel}
+                </span>
+            ))}
+        </p>
+        {/* Disabled until the script below runs: without JS they could do nothing. */}
+        {APPS.map((app, index) => (
+            <button
+                type="button"
+                class="pick"
+                style={`--i: ${index}`}
+                aria-label={`${showAppPrefix} ${app.name} ${showAppSuffix}`}
+                aria-pressed={app.id === defaultId ? "true" : "false"}
+                data-app={app.id}
+                data-fill={fillClass(app.tint)}
+                disabled
+            >
+                <AppIcon app={app.id} />
+            </button>
+        ))}
+    </div>
+</section>
+
+<script is:inline>
+    // Runs before paint, so the random app never flashes in over the default.
+    // hero-stage.ts reuses showApp for taps and rotation.
+    (() => {
+        const hero = document.querySelector("[data-hero-stage]");
+        const disc = hero.querySelector("[data-hero-disc]");
+        const picks = Array.from(hero.querySelectorAll("button[data-app]"));
+
+        hero.showApp = (id) => {
+            for (const el of hero.querySelectorAll("[data-app]")) {
+                const active = el.dataset.app === id;
+                if (el.tagName !== "BUTTON") {
+                    el.hidden = !active;
+                    continue;
+                }
+                el.setAttribute("aria-pressed", String(active));
+                if (!active) continue;
+                for (const other of picks) disc.classList.remove(other.dataset.fill);
+                disc.classList.add(el.dataset.fill);
+            }
+        };
+
+        for (const pick of picks) pick.disabled = false;
+        hero.showApp(picks[Math.floor(Math.random() * picks.length)].dataset.app);
+    })();
+</script>
+
+<script>
+    import "../../scripts/hero-stage.ts";
+</script>
+
+<style>
+    .home-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+        align-items: center;
+        gap: 2.5rem;
+        padding-block: 2rem 1.5rem;
+
+        @media (max-width: 66rem) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        @media (max-width: 45rem) {
+            gap: 2rem;
+            padding-top: 1.375rem;
+        }
+    }
+
+    .name-button {
+        all: unset;
+        position: relative;
+        display: block;
+        cursor: pointer;
+
+        &:focus-visible {
+            outline: 0.125rem solid var(--text);
+            outline-offset: 0.5rem;
+            border-radius: 0.75rem;
+        }
+    }
+    .name-line {
+        display: block;
+        white-space: nowrap;
+    }
+    .letter {
+        display: inline-block;
+    }
+    .bubble {
+        position: absolute;
+        top: -2.125rem;
+        right: 4%;
+        padding: 0.5625rem 0.875rem;
+        border-radius: 0.75rem 0.75rem 0.75rem 0.25rem;
+        font-size: 1.0625rem;
+        font-weight: 600;
+        line-height: 1.2;
+        white-space: nowrap;
+        opacity: 0;
+        transform: scale(0.5) rotate(-10deg);
+        transform-origin: bottom left;
+        pointer-events: none;
+        transition:
+            transform 500ms var(--spring),
+            opacity 200ms;
+
+        @media (prefers-reduced-motion: reduce) {
+            transform: rotate(4deg);
+            transition: opacity 150ms;
+        }
+    }
+
+    .headline {
+        margin: 1.75rem 0 0;
+        font-size: clamp(1.625rem, 2.8vw, 2.25rem);
+        font-weight: 500;
+        line-height: 1.2;
+        text-wrap: balance;
+
+        @media (max-width: 45rem) {
+            margin-top: 1.375rem;
+        }
+    }
+    .hero-lead {
+        max-width: 36ch;
+        margin-top: 0.75rem;
+    }
+    .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 2rem;
+    }
+    .secondary {
+        @media (max-width: 45rem) {
+            display: none;
+        }
+    }
+
+    .stage {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 100%;
+        max-width: 34rem;
+        height: 42.5rem;
+        margin-inline: auto;
+
+        @media (max-width: 45rem) {
+            align-items: start;
+            height: 33.75rem;
+        }
+    }
+    .disc {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        translate: -50% -52%;
+        width: 30rem;
+        height: 30rem;
+        border-radius: 50%;
+        transition: background-color 600ms var(--ease-out);
+
+        @media (max-width: 45rem) {
+            top: 3.75rem;
+            translate: -50% 0;
+            width: 21.25rem;
+            height: 21.25rem;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
+    }
+    .phone {
+        position: relative;
+
+        @media (max-width: 45rem) {
+            margin-top: 0.625rem;
+        }
+    }
+    .caption {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        translate: -50% 0;
+        margin: 0;
+        color: var(--muted);
+        white-space: nowrap;
+
+        @media (max-width: 45rem) {
+            bottom: 0.5rem;
+        }
+
+        & strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+    }
+
+    .pick {
+        all: unset;
+        position: absolute;
+        cursor: pointer;
+        /* Read here: the icon's fill class re-points --text to dark ink. */
+        --ring: var(--text);
+
+        &:nth-of-type(1) {
+            top: 3.75rem;
+            left: 0;
+        }
+        &:nth-of-type(2) {
+            top: 15.625rem;
+            right: 0;
+        }
+        &:nth-of-type(3) {
+            bottom: 6.875rem;
+            left: 1.25rem;
+        }
+        &:disabled {
+            cursor: default;
+        }
+        @media (max-width: 45rem) {
+            --app-icon-size: 4rem;
+
+            &:nth-of-type(1) {
+                top: 2.5rem;
+            }
+            &:nth-of-type(2) {
+                top: 11.875rem;
+            }
+            &:nth-of-type(3) {
+                top: 20.625rem;
+                bottom: auto;
+                left: 0;
+            }
+        }
+
+        & :global(.app-icon) {
+            outline: 0.1875rem solid transparent;
+            outline-offset: 0.25rem;
+            transition: outline-color 300ms;
+
+            @media (prefers-reduced-motion: reduce) {
+                transition: none;
+            }
+        }
+        &:is(:focus-visible, [aria-pressed="true"]) :global(.app-icon) {
+            outline-color: var(--ring);
+        }
+        /* The ring alone already marks the pressed one, so focus needs its own cue. */
+        &:focus-visible :global(.app-icon) {
+            outline-style: dashed;
+        }
+    }
+
+    /* The easter egg: tap or Enter toggles .is-egg, a real pointer also hovers. */
+    .home-hero.is-egg .bubble {
+        opacity: 1;
+        transform: scale(1) rotate(4deg);
+    }
+    @media (hover: hover) {
+        .name-button:hover .bubble {
+            opacity: 1;
+            transform: scale(1) rotate(4deg);
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .home-hero.is-egg {
+            & .letter {
+                animation: hero-wave 600ms var(--spring) both;
+                animation-delay: calc(var(--i) * 40ms);
+            }
+            & .pick :global(.app-icon) {
+                animation: hero-jiggle 280ms ease-in-out infinite alternate;
+                animation-delay: calc(var(--i) * -90ms);
+            }
+        }
+    }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        .home-hero:has(.name-button:hover) {
+            & .letter {
+                animation: hero-wave 600ms var(--spring) both;
+                animation-delay: calc(var(--i) * 40ms);
+            }
+            & .pick :global(.app-icon) {
+                animation: hero-jiggle 280ms ease-in-out infinite alternate;
+                animation-delay: calc(var(--i) * -90ms);
+            }
+        }
+    }
+
+    @keyframes hero-wave {
+        35% {
+            transform: translateY(-0.12em) rotate(-4deg);
+        }
+    }
+    @keyframes hero-jiggle {
+        from {
+            transform: rotate(-3deg);
+        }
+        to {
+            transform: rotate(3deg);
+        }
+    }
+</style>
