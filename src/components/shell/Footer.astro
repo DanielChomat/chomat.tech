@@ -1,0 +1,39 @@
+---
+import { SITE } from "../../data/site.ts";
+
+type Link = { label: string; href: string };
+
+type Props = {
+    copyright?: string;
+    /** null hides it. */
+    notFoundLink?: Link | null;
+    languagesLabel?: string;
+    languages?: readonly string[];
+    backToTop?: string;
+};
+
+const {
+    copyright = SITE.siteFooter.copyright,
+    notFoundLink = SITE.siteFooter.notFoundLink,
+    languagesLabel = SITE.siteFooter.languagesLabel,
+    languages = SITE.siteFooter.languages,
+    backToTop = SITE.siteFooter.backToTop,
+} = Astro.props;
+---
+
+<footer class="wrap site-foot">
+    <span>{copyright}</span>
+    <div class="site-foot-end">
+        {
+            notFoundLink && (
+                <a class="text-link site-foot-lost" href={notFoundLink.href}>
+                    {notFoundLink.label}
+                </a>
+            )
+        }
+        <ul class="site-foot-languages" aria-label={languagesLabel}>
+            {languages.map((language) => <li>{language}</li>)}
+        </ul>
+        <a class="text-link" href="#top">{backToTop}</a>
+    </div>
+</footer>

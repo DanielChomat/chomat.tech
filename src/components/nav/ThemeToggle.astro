@@ -3,54 +3,34 @@
 // localStorage('theme'), and updates <meta name="theme-color"> so iOS
 // Safari's chrome band matches. Initial state is set before paint by
 // the inline script in BaseLayout, so this button only handles the
-// click and the post-render sync of its own aria-pressed/title.
+// click and the post-render sync of its own label. The icon (CSS driven)
+// and the label both name the theme you would switch to.
+import { SITE } from "../../data/site.ts";
+
+type Props = {
+    toDarkLabel?: string;
+    toLightLabel?: string;
+};
+
+const { toDarkLabel = SITE.shell.themeToDark, toLightLabel = SITE.shell.themeToLight } =
+    Astro.props;
 ---
 
 <button
     type="button"
-    class="theme-toggle"
-    aria-pressed="false"
-    aria-label="Switch to dark mode"
-    title="Light"
+    class="theme-button"
+    aria-label={toDarkLabel}
     data-theme-toggle
+    data-to-dark={toDarkLabel}
+    data-to-light={toLightLabel}
 >
-    <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">
-        <svg
-            viewBox="0 0 24 24"
-            width="14"
-            height="14"
-            fill="none"
-            aria-hidden="true"
-            focusable="false"
-        >
-            <circle cx="12" cy="12" r="4" fill="currentcolor"></circle>
-            <g stroke="currentcolor" stroke-width="1.6" stroke-linecap="round">
-                <path d="M12 2v3"></path>
-                <path d="M12 19v3"></path>
-                <path d="M2 12h3"></path>
-                <path d="M19 12h3"></path>
-                <path d="M4.5 4.5l2.1 2.1"></path>
-                <path d="M17.4 17.4l2.1 2.1"></path>
-                <path d="M4.5 19.5l2.1-2.1"></path>
-                <path d="M17.4 6.6l2.1-2.1"></path>
-            </g>
-        </svg>
-    </span>
-    <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">
-        <svg
-            viewBox="0 0 24 24"
-            width="14"
-            height="14"
-            fill="none"
-            aria-hidden="true"
-            focusable="false"
-        >
-            <path
-                d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"
-                fill="currentcolor"
-            ></path>
-        </svg>
-    </span>
+    <svg class="theme-button__moon" viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true" focusable="false">
+        <path d="M16.5 12.3A7 7 0 0 1 7.7 3.5a7 7 0 1 0 8.8 8.8Z" stroke="currentcolor" stroke-width="1.8" stroke-linejoin="round"></path>
+    </svg>
+    <svg class="theme-button__sun" viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true" focusable="false">
+        <circle cx="10" cy="10" r="4" stroke="currentcolor" stroke-width="1.8"></circle>
+        <path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6 16 16M4 16l1.4-1.4M14.6 5.4 16 4" stroke="currentcolor" stroke-width="1.8" stroke-linecap="round"></path>
+    </svg>
 </button>
 
 <script>
@@ -84,13 +64,8 @@
         };
 
         const syncButton = (theme: "light" | "dark") => {
-            const isDark = theme === "dark";
-            button.setAttribute("aria-pressed", isDark ? "true" : "false");
-            button.setAttribute(
-                "aria-label",
-                isDark ? "Switch to light mode" : "Switch to dark mode"
-            );
-            button.setAttribute("title", isDark ? "Dark" : "Light");
+            const label = theme === "dark" ? button.dataset.toLight : button.dataset.toDark;
+            button.setAttribute("aria-label", label ?? "");
         };
 
         syncButton(root.dataset.theme === "dark" ? "dark" : "light");

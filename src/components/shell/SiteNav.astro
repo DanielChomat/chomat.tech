@@ -1,0 +1,98 @@
+---
+import { SITE } from "../../data/site.ts";
+import ThemeToggle from "../nav/ThemeToggle.astro";
+
+type Link = { label: string; href: string };
+
+type Props = {
+    items?: readonly Link[];
+    navAriaLabel?: string;
+    /** href of the item for the current page. */
+    current?: string;
+    /** null hides it, for pages without a contact section. */
+    cta?: Link | null;
+    brand?: string;
+    brandAriaLabel?: string;
+    brandHref?: string;
+    menuLabel?: string;
+    themeToDarkLabel?: string;
+    themeToLightLabel?: string;
+};
+
+const {
+    items = SITE.shell.pageNav,
+    navAriaLabel = SITE.shell.pageNavAriaLabel,
+    current,
+    cta = SITE.shell.cta,
+    brand = SITE.shell.brand,
+    brandAriaLabel = SITE.shell.brandAriaLabel,
+    brandHref = "/",
+    menuLabel = SITE.shell.menuLabel,
+    themeToDarkLabel,
+    themeToLightLabel,
+} = Astro.props;
+---
+
+<header class="wrap site-nav">
+    <a class="site-logo" href={brandHref} aria-label={brandAriaLabel}>{brand}</a>
+    <nav class="site-menu" aria-label={navAriaLabel} data-site-menu>
+        <button
+            type="button"
+            class="site-menu-button"
+            aria-label={menuLabel}
+            aria-expanded="false"
+            aria-controls="site-menu-list"
+        >
+            <svg viewBox="0 0 18 18" width="18" height="18" fill="none" aria-hidden="true" focusable="false">
+                <path d="M3 6h12M3 12h12" stroke="currentcolor" stroke-width="1.9" stroke-linecap="round"></path>
+            </svg>
+        </button>
+        <ul class="site-links" id="site-menu-list">
+            {
+                items.map(({ label, href }) => (
+                    <li>
+                        <a href={href} aria-current={href === current ? "page" : undefined}>
+                            {label}
+                        </a>
+                    </li>
+                ))
+            }
+        </ul>
+    </nav>
+    <ThemeToggle toDarkLabel={themeToDarkLabel} toLightLabel={themeToLightLabel} />
+    {cta && <a class="button button-small site-nav-cta" href={cta.href}>{cta.label}</a>}
+</header>
+
+<script>
+    const menu = document.querySelector<HTMLElement>("[data-site-menu]");
+    const button = menu?.querySelector<HTMLButtonElement>("button");
+
+    if (menu && button) {
+        const isOpen = (): boolean => button.getAttribute("aria-expanded") === "true";
+        const setOpen = (open: boolean): void => {
+            button.setAttribute("aria-expanded", String(open));
+        };
+
+        button.addEventListener("click", () => setOpen(!isOpen()));
+
+        // A link click or a click outside the menu closes it.
+        document.addEventListener("click", (event) => {
+            const target = event.target;
+            if (!(target instanceof Element)) return;
+            if (!menu.contains(target) || target.closest("a")) setOpen(false);
+        });
+
+        // Tabbing out closes it. A null relatedTarget is left to the click
+        // handler: Safari doesn't focus a link on click.
+        menu.addEventListener("focusout", (event) => {
+            const next = event.relatedTarget;
+            if (next instanceof Node && !menu.contains(next)) setOpen(false);
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key !== "Escape" || !isOpen()) return;
+            setOpen(false);
+            button.focus();
+        });
+    }
+</script>
