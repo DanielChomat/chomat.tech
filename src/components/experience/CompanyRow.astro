@@ -1,0 +1,72 @@
+---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import { SITE } from "../../data/site.ts";
+
+const companies = (await getCollection("companies")).sort((a, b) => a.data.order - b.data.order);
+
+// A logo file shared by two companies is shown once; the later one is text only.
+const logos = companies.map((company) => company.data.logo);
+const items = companies.map(({ data }, index) => ({
+    name: data.name,
+    logo: logos.indexOf(data.logo) === index ? data.logo : undefined,
+}));
+---
+
+<section class="section" aria-labelledby="companies-label">
+    <h2 class="companies-label" id="companies-label">{SITE.experienceStory.companiesLabel}</h2>
+    <ul class="companies-list">
+        {
+            items.map(({ name, logo }) => (
+                <li>
+                    {logo && (
+                        <span class="companies-logo">
+                            <Image src={logo} alt="" width={28} height={28} />
+                        </span>
+                    )}
+                    {name}
+                </li>
+            ))
+        }
+    </ul>
+</section>
+
+<style>
+    .companies-label {
+        margin: 0 0 1.25rem;
+        color: var(--muted);
+        font-size: 1rem;
+        font-weight: 400;
+    }
+    .companies-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem 2rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-weight: 600;
+
+        & li {
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+            min-height: 2.75rem;
+        }
+    }
+    /* The logos have black fills, so they sit on a light chip in both themes. */
+    .companies-logo {
+        display: grid;
+        place-items: center;
+        width: 2.75rem;
+        aspect-ratio: 1;
+        border-radius: 0.75rem;
+        background: var(--screen);
+
+        & img {
+            width: 1.75rem;
+            height: 1.75rem;
+            object-fit: contain;
+        }
+    }
+</style>

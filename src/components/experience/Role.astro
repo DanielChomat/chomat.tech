@@ -1,0 +1,76 @@
+---
+import { type CollectionEntry, render } from "astro:content";
+import { fillClass, formatList, formatShortInterval } from "../../data/format.ts";
+import { SITE } from "../../data/site.ts";
+
+type Props = { entry: CollectionEntry<"experience"> };
+
+const { entry } = Astro.props;
+const { company, heading, intervals, roleLine, lead, tile, tech } = entry.data;
+const { Content } = await render(entry);
+---
+
+<article class="role" id={entry.id}>
+    <div class:list={["tile", fillClass(tile)]}>
+        <h2 class="role-title">{heading ?? company}</h2>
+        <p class="tile-text tile-end">
+            {intervals.map(formatShortInterval).join(", ")}, {roleLine}
+        </p>
+    </div>
+    <div class="role-text">
+        <p class="role-lead">{lead}</p>
+        <Content />
+        {
+            tech.length > 0 && (
+                <p class="role-tech">
+                    {SITE.experienceStory.builtWithLead} {formatList(tech)}.
+                </p>
+            )
+        }
+    </div>
+</article>
+
+<style>
+    .role {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+        gap: clamp(1.5rem, 5vw, 4.5rem);
+        scroll-margin-top: 1.5rem;
+    }
+    .role-title {
+        margin: 0;
+        font-size: 2.25rem;
+        font-weight: 600;
+        line-height: 1.1;
+        text-wrap: balance;
+    }
+    .role-text {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        padding-top: 0.25rem;
+
+        & :global(p) {
+            margin: 0;
+            max-width: 58ch;
+            text-wrap: pretty;
+        }
+    }
+    .role-text .role-lead {
+        font-size: 1.5rem;
+        font-weight: 500;
+        line-height: 1.35;
+    }
+    .role-text .role-tech {
+        color: var(--muted);
+    }
+
+    @media (max-width: 45rem) {
+        .role-title {
+            font-size: 1.875rem;
+        }
+        .role-text .role-lead {
+            font-size: 1.3125rem;
+        }
+    }
+</style>

@@ -1,304 +1,49 @@
 ---
-import { getCollection, render } from "astro:content";
-import SiteFooter from "../components/homepage/SiteFooter.astro";
-import MobileMenu from "../components/nav/MobileMenu.astro";
-import NavCapsule from "../components/nav/NavCapsule.astro";
-import { formatIntervals, isCurrent } from "../data/format.ts";
+import { getCollection } from "astro:content";
+import CompanyRow from "../components/experience/CompanyRow.astro";
+import EarlierWork from "../components/experience/EarlierWork.astro";
+import Role from "../components/experience/Role.astro";
+import ContactSection from "../components/shell/ContactSection.astro";
+import Footer from "../components/shell/Footer.astro";
+import SiteNav from "../components/shell/SiteNav.astro";
 import { SITE } from "../data/site.ts";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const copy = SITE.experiencePage;
+const copy = SITE.experienceStory;
 
-const entries = (await getCollection("experience")).sort((a, b) => a.data.order - b.data.order);
-
-const rendered = await Promise.all(
-    entries.map(async (entry) => {
-        const { Content } = await render(entry);
-        return {
-            entry,
-            Content,
-            current: isCurrent(entry.data.intervals),
-            slug: entry.id,
-            firstYear: entry.data.intervals[0].start.getFullYear(),
-        };
-    })
-);
+const roles = (await getCollection("experience")).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<BaseLayout
-    title="Experience — Daniel Chomat"
-    description="Six years across one agency, one bank (twice), and one freelance umbrella in between. The long version."
->
-    <NavCapsule items={copy.nav} active={copy.navActiveIndex} topHref="#main" />
-    <MobileMenu items={copy.nav} active={copy.navActiveIndex} />
-    <div class="page">
-        <main id="main" class="page-body experience-page">
-                <nav class="exp-crumbs" aria-label="Breadcrumb">
-                    <a
-                        class="t-small exp-crumb-home"
-                        href="/"
-                    >{copy.homeCrumb}</a>
-                    {/* Resume link parked until /resume.pdf ships — restore with the nav links. */}
-                    {/* <a class="t-small" href="/resume.pdf">{copy.resumeLink}</a> */}
-                </nav>
-
-                <header class="exp-header">
-                    <h1 class="t-mega exp-title">{copy.heading}</h1>
-                    <p class="t-body muted exp-intro">{copy.intro}</p>
-                </header>
-
-                <section class="exp-about">
-                    <p class="card tint-teal exp-about-card">{copy.about}</p>
-                </section>
-
-                <section class="exp-summary" aria-label="Snapshot">
-                    {
-                        copy.summary.map((c) => (
-                            <article class:list={["card", c.tint, "exp-summary-card"]}>
-                                <h2 class="t-title exp-summary-title">{c.title}</h2>
-                                <p class="t-body">{c.blurb}</p>
-                            </article>
-                        ))
-                    }
-                </section>
-
-                <section class="exp-timeline" aria-label="Timeline">
-                    <nav class="exp-jumpnav" aria-label="Jump to chapter">
-                        <div class="card tight exp-jumpnav-card">
-                            <ul class="exp-jumpnav-list" role="list">
-                                {
-                                    rendered.map(({ entry, current, slug, firstYear }) => (
-                                        <li>
-                                            <a
-                                                href={`#${slug}`}
-                                                class:list={[
-                                                    "exp-jumpnav-link",
-                                                    { current },
-                                                ]}
-                                                aria-current={current ? "true" : undefined}
-                                            >
-                                                {entry.data.company}, {firstYear}
-                                            </a>
-                                        </li>
-                                    ))
-                                }
-                            </ul>
-                        </div>
-                    </nav>
-                    <ol class="exp-entries" role="list">
-                        {
-                            rendered.map(({ entry, Content, current, slug }) => (
-                                <li id={slug} class="exp-entry">
-                                    <article
-                                        class:list={[
-                                            "card",
-                                            "exp-entry-card",
-                                            { "tint-teal": current },
-                                        ]}
-                                    >
-                                        <header class="exp-entry-head">
-                                            <div class="exp-entry-meta">
-                                                <div class="t-small">
-                                                    {formatIntervals(entry.data.intervals)}
-                                                </div>
-                                                <h2 class="t-heading exp-entry-org">
-                                                    {entry.data.company}
-                                                </h2>
-                                                <p class="t-body muted">
-                                                    {[entry.data.title, entry.data.location]
-                                                        .filter(Boolean)
-                                                        .join(", ")}
-                                                </p>
-                                            </div>
-                                            {current && (
-                                                <span class="t-small">{copy.currentLabel}</span>
-                                            )}
-                                        </header>
-                                        <p class="t-body exp-entry-summary">
-                                            {entry.data.summary}
-                                        </p>
-                                        <div class="t-body exp-entry-body">
-                                            <Content />
-                                        </div>
-                                        {entry.data.tech.length > 0 && (
-                                            <p class="t-body muted exp-entry-body">
-                                                {entry.data.tech.join(", ")}
-                                            </p>
-                                        )}
-                                    </article>
-                                </li>
-                            ))
-                        }
-                    </ol>
-                </section>
-        <SiteFooter backToTopHref="#main" />
-        </main>
-    </div>
+<BaseLayout title={copy.meta.title} description={copy.meta.description}>
+    <SiteNav slot="header" items={SITE.shell.pageNav} current="/experience" />
+    <main id="main" class="wrap">
+        <header class="intro">
+            <h1 class="heading-1">{copy.heading}</h1>
+            <p class="lede intro-lede">{copy.intro}</p>
+        </header>
+        <div class="roles">
+            {roles.map((entry) => <Role entry={entry} />)}
+        </div>
+        <EarlierWork />
+        <CompanyRow />
+    </main>
+    <ContactSection />
+    <Footer />
 </BaseLayout>
 
 <style>
-    .experience-page {
+    .intro {
         display: flex;
         flex-direction: column;
-        gap: 0;
+        gap: 1.25rem;
+        padding-block: clamp(2.5rem, 6vw, 5.5rem) clamp(2.5rem, 5vw, 4.5rem);
     }
-    .exp-crumbs {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        margin-bottom: 1.375rem;
+    .intro .intro-lede {
+        max-width: 46ch;
+        font-size: clamp(1.125rem, 1.7vw, 1.375rem);
     }
-    .exp-crumb-home {
-        text-decoration: none;
-        color: inherit;
-    }
-    .exp-header {
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-    }
-    .exp-title {
-        margin-top: 0.5rem;
-    }
-    .exp-intro {
-        max-width: 36.25rem;
-        font-size: 1rem;
-        margin-top: 0.5rem;
-    }
-    .exp-about {
-        margin-top: 1.75rem;
-    }
-    .exp-about-card {
-        display: block;
-        margin: 0;
-        padding: 1.375rem;
-        font-size: 1.375rem;
-        line-height: 1.35;
-    }
-    .exp-summary {
+    .roles {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 0.75rem;
-        margin-top: 1.75rem;
-    }
-    .exp-summary-card {
-        padding: 1rem;
-        gap: 0.375rem;
-    }
-    .exp-summary-title {
-        font-size: 1.125rem;
-    }
-    .exp-timeline {
-        display: grid;
-        grid-template-columns: 11.25rem 1fr;
-        gap: 2.5rem;
-        margin-top: 3.5rem;
-    }
-    .exp-jumpnav {
-        position: sticky;
-        top: 5.625rem;
-        align-self: start;
-    }
-    .exp-jumpnav-card {
-        padding: 1rem;
-        gap: 0.375rem;
-    }
-    .exp-jumpnav-list {
-        list-style: none;
-        padding: 0;
-        margin: 0.25rem 0 0;
-        display: flex;
-        flex-direction: column;
-    }
-    .exp-jumpnav-link {
-        display: flex;
-        align-items: center;
-        gap: 0.375rem;
-        padding: 0.5rem 0;
-        color: var(--muted);
-        text-decoration: none;
-        transition: color 150ms ease;
-    }
-    .exp-jumpnav-link:hover,
-    .exp-jumpnav-link:focus-visible {
-        color: var(--text);
-    }
-    .exp-jumpnav-link.current {
-        color: var(--text);
-    }
-    .exp-entries {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-    }
-    .exp-entry {
-        scroll-margin-top: 5rem;
-    }
-    .exp-entry-card {
-        position: relative;
-        padding: 1.5rem;
-        gap: 0.75rem;
-    }
-    .exp-entry-head {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: 1rem;
-    }
-    .exp-entry-meta {
-        display: flex;
-        flex-direction: column;
-        gap: 0.25rem;
-    }
-    .exp-entry-org {
-        margin-top: 0.25rem;
-    }
-    .exp-entry-summary {
-        max-width: 40rem;
-    }
-    .exp-entry-body {
-        max-width: 40rem;
-    }
-
-    @media (max-width: 45rem) {
-        .exp-summary {
-            grid-template-columns: 1fr 1fr;
-        }
-        .exp-timeline {
-            grid-template-columns: 1fr;
-            gap: 1.75rem;
-            margin-top: 2.5rem;
-        }
-        .exp-jumpnav {
-            position: static;
-        }
-        /* Mobile: "Jump to" becomes a plain row of links that wraps. */
-        .exp-jumpnav-card {
-            background: transparent;
-            box-shadow: none;
-            padding: 0;
-        }
-        .exp-jumpnav-list {
-            flex-direction: row;
-            flex-wrap: wrap;
-            gap: 0 1.25rem;
-            margin-top: 0;
-        }
-        .exp-entry-head {
-            flex-direction: column;
-            gap: 0.625rem;
-        }
-        .exp-intro {
-            font-size: 0.9375rem;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .exp-jumpnav-link {
-            transition: none;
-        }
+        gap: clamp(3rem, 6vw, 5rem);
     }
 </style>
