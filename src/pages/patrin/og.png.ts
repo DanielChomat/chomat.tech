@@ -18,11 +18,11 @@ const [geistMedium, geistRegular, icon] = await Promise.all([
 ]);
 const iconSrc = `data:image/png;base64,${icon.toString("base64")}`;
 
-// Light palette of PatrinLayout.
-const SURFACE = "#fafaf8";
-const INK = "#1c1c1e";
-const MUTED = "#6e6e73";
-const ACCENT = "#2e5e4e";
+// Light --bg, --text, --muted and --lead-text from tokens.css, as hex for Satori.
+const BG = "#f7f9fd";
+const INK = "#1a1e2e";
+const MUTED = "#5e6372";
+const ACCENT = "#535bc3";
 
 const WIDTH = 1200;
 const HEIGHT = 630;
@@ -40,7 +40,7 @@ export const GET: APIRoute = async () => {
                     flexDirection: "column",
                     justifyContent: "space-between",
                     padding: "80px",
-                    background: SURFACE,
+                    background: BG,
                     color: INK,
                     fontFamily: "Geist",
                 },

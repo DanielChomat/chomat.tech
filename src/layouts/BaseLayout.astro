@@ -1,8 +1,4 @@
 ---
-// SoundToggle is built but parked: there's no audio feature yet, so it's not
-// rendered (see body). Re-enable the import + the element together.
-// import SoundToggle from "../components/nav/SoundToggle.astro";
-import ThemeToggle from "../components/nav/ThemeToggle.astro";
 import { SITE } from "../data/site.ts";
 import "../styles/global.css";
 
@@ -152,9 +148,6 @@ const personSchema = {
         <div class="wf v3">
             <a class="skip-link" href="#main">{skipLabel}</a>
             <slot name="header" />
-            {/* Fallback for pages that don't pass their own header (with its own toggle). */}
-            {!Astro.slots.has("header") && <ThemeToggle />}
-            {/* SoundToggle parked until an audio feature exists — see import. */}
             <slot />
         </div>
     </body>
@@ -170,7 +163,7 @@ const personSchema = {
         background: var(--text);
         color: var(--bg);
         text-decoration: none;
-        border-radius: var(--radius-sm);
+        border-radius: 0.5rem;
         font-family: var(--font-sans);
         font-size: 0.875rem;
         font-weight: 500;
@@ -180,7 +173,7 @@ const personSchema = {
     }
     .skip-link:focus-visible {
         transform: translateY(0);
-        outline: 0.125rem solid var(--accent);
+        outline: 0.125rem solid var(--lead-text);
         outline-offset: 0.125rem;
     }
     @media (prefers-reduced-motion: reduce) {

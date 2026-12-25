@@ -129,5 +129,22 @@ const { toDarkLabel = SITE.shell.themeToDark, toLightLabel = SITE.shell.themeToL
             applyThemeColor(next, false);
         };
         mq.addEventListener("change", onChange);
+
+        // A page restored from the back/forward cache misses later theme
+        // changes: resolve again, as BaseLayout does on load.
+        window.addEventListener("pageshow", (event) => {
+            if (!event.persisted) return;
+            let stored: string | null;
+            try {
+                stored = localStorage.getItem("theme");
+            } catch {
+                return; // storage disabled — nothing to re-read
+            }
+            const choice = stored === "dark" || stored === "light" ? stored : null;
+            const theme = choice ?? (mq.matches ? "dark" : "light");
+            root.dataset.theme = theme;
+            syncButton(theme);
+            applyThemeColor(theme, choice !== null && (choice === "dark") !== mq.matches);
+        });
     }
 </script>

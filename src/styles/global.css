@@ -19,12 +19,6 @@
 @import "./reset.css";                  /* @layer reset      */
 @import "./tokens.css";                 /* @layer base       */
 @import "./type.css";                   /* @layer base       */
-@import "./components/card.css";        /* @layer components */
-@import "./components/logomark.css";    /* @layer components */
-@import "./components/sticker.css";     /* @layer components */
-@import "./components/controls.css";    /* @layer components */
-@import "./components/nav.css";         /* @layer components */
-@import "./components/layout.css";      /* @layer components */
 @import "./components/tile.css";        /* @layer components */
 @import "./components/button.css";      /* @layer components */
 @import "./components/shell.css";       /* @layer components */
