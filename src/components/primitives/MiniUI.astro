@@ -40,19 +40,18 @@ const { kind } = Astro.props;
 {
     kind === "pregnancy" && (
         <div class="miniui miniui-pregnancy">
-            <div class="t-mono">Week 24 / 40</div>
+            <div class="t-small">Week 24 / 40</div>
             <div class="miniui-progress">
                 <div class="miniui-progress-fill" />
             </div>
-            <div class="t-mono muted">112 days to go</div>
+            <div class="t-small">112 days to go</div>
         </div>
     )
 }
 
 <style>
     .miniui {
-        font-family: var(--font-mono);
-        font-size: 0.6875rem;
+        font-size: 0.8125rem;
     }
     .miniui-igic,
     .miniui-pregnancy {

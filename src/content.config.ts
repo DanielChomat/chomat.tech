@@ -89,11 +89,6 @@ const about = defineCollection({
     loader: glob({ base: "./src/content/about", pattern: "**/*.{md,mdx}" }),
     schema: z.object({
         location: z.string(),
-        languages: z.array(
-            z.object({
-                code: z.string(),
-            })
-        ),
     }),
 });
 

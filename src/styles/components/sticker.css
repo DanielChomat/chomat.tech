@@ -1,0 +1,22 @@
+/* Project sticker label. Loaded into @layer components. */
+
+@layer components {
+    .wf {
+        & .sticker {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.25rem 0.5625rem;
+            background: var(--accent);
+            color: var(--accent-ink);
+            font-size: 0.75rem;
+            border-radius: 0.25rem;
+
+            &.s-butter { background: var(--tint-butter); color: var(--text); }
+            &.s-sage   { background: var(--tint-sage);   color: var(--text); }
+            &.s-rose   { background: var(--tint-rose);   color: var(--text); }
+            &.s-sky    { background: var(--tint-sky);    color: var(--text); }
+            &.s-lav    { background: var(--tint-lavender); color: var(--text); }
+        }
+    }
+}

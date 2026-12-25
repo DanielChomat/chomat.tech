@@ -25,38 +25,6 @@ const [geistMedium, geistRegular] = await Promise.all([
 const BG = "#f8f5ec";
 const TEXT = "#16140f";
 const MUTED = "#74706a";
-const ACCENT = "#0f6b66";
-
-// Roman-numeral year for the masthead stamp. Derived from the build date
-// (this route renders at build time) so it tracks each release instead of
-// going stale as a hardcoded literal.
-const toRomanYear = (year: number): string => {
-    const numerals: [number, string][] = [
-        [1000, "M"],
-        [900, "CM"],
-        [500, "D"],
-        [400, "CD"],
-        [100, "C"],
-        [90, "XC"],
-        [50, "L"],
-        [40, "XL"],
-        [10, "X"],
-        [9, "IX"],
-        [5, "V"],
-        [4, "IV"],
-        [1, "I"],
-    ];
-    let remaining = year;
-    let out = "";
-    for (const [value, symbol] of numerals) {
-        while (remaining >= value) {
-            out += symbol;
-            remaining -= value;
-        }
-    }
-    return out;
-};
-const ogYear = toRomanYear(new Date().getFullYear());
 
 export const GET: APIRoute = async () => {
     const svg = await satori(
@@ -78,19 +46,6 @@ export const GET: APIRoute = async () => {
                     {
                         type: "div",
                         props: {
-                            style: {
-                                fontSize: 22,
-                                color: MUTED,
-                                letterSpacing: "0.08em",
-                                textTransform: "uppercase",
-                                fontWeight: 400,
-                            },
-                            children: `${SITE.meta.siglum} · ${ogYear}`,
-                        },
-                    },
-                    {
-                        type: "div",
-                        props: {
                             style: { display: "flex", flexDirection: "column", gap: "24px" },
                             children: [
                                 {
@@ -100,19 +55,8 @@ export const GET: APIRoute = async () => {
                                             fontSize: 140,
                                             fontWeight: 500,
                                             lineHeight: 0.95,
-                                            letterSpacing: "-0.045em",
-                                            display: "flex",
                                         },
-                                        children: [
-                                            SITE.hero.name,
-                                            {
-                                                type: "span",
-                                                props: {
-                                                    style: { color: ACCENT },
-                                                    children: "*",
-                                                },
-                                            },
-                                        ],
+                                        children: SITE.hero.name,
                                     },
                                 },
                                 {
@@ -149,10 +93,6 @@ export const GET: APIRoute = async () => {
                                 {
                                     type: "div",
                                     props: {
-                                        style: {
-                                            letterSpacing: "0.04em",
-                                            textTransform: "uppercase",
-                                        },
                                         children: SITE.meta.ogLocale,
                                     },
                                 },

@@ -1,4 +1,4 @@
-/* Type scale + v3 overrides + color helpers + lineno.
+/* Type scale + v3 overrides + color helpers.
    Everything sits under a single .wf block via native nesting.
    Loaded into @layer base. */
 
@@ -7,7 +7,6 @@
         & .t-heading {
             font-size: clamp(1.5rem, 4vw, 1.75rem);
             line-height: 1.1;
-            letter-spacing: -0.02em;
             font-weight: 500;
             margin: 0;
             overflow-wrap: break-word;
@@ -16,7 +15,6 @@
         & .t-title {
             font-size: 1.0625rem;
             line-height: 1.2;
-            letter-spacing: -0.01em;
             font-weight: 500;
             margin: 0;
             overflow-wrap: break-word;
@@ -36,25 +34,14 @@
                 margin-top: 0.75em;
             }
         }
-        & .t-mono {
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            letter-spacing: 0;
-            text-transform: uppercase;
+        & .t-small {
+            font-size: 0.8125rem;
             color: var(--muted);
             /* Year ranges, interval counters, and the Companies strip date/count
-               all render through .t-mono — keep their digits fixed-width so the
+               all render through .t-small — keep their digits fixed-width so the
                columns don't jiggle as glyphs change. */
             font-variant-numeric: tabular-nums;
         }
-        & .kicker {
-            font-family: var(--font-mono);
-            font-size: 0.6875rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--muted);
-        }
-
         /* V3 type overrides */
         &.v3 {
             & .t-mega {
@@ -67,15 +54,10 @@
                    stays put for /experience and /404. */
                 font-size: clamp(2rem, 14vw, var(--t-mega-max, 8.25rem));
                 line-height: 0.86;
-                letter-spacing: -0.045em;
                 font-weight: 500;
                 margin: 0;
                 overflow-wrap: break-word;
                 text-wrap: balance;
-            }
-            & .kicker {
-                font-size: 0.75rem;
-                letter-spacing: 0.1em;
             }
         }
 
@@ -83,13 +65,5 @@
         & .muted { color: var(--muted); }
         & .faint { color: var(--faint); }
         & .accent { color: var(--accent); }
-
-        /* Line-numbered tag ("§01 →") */
-        & .lineno {
-            font-family: var(--font-mono);
-            font-size: 0.6875rem;
-            color: var(--faint);
-            letter-spacing: 0;
-        }
     }
 }

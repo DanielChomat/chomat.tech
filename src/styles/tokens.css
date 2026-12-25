@@ -13,7 +13,7 @@
         --surface: #fdfbf6;
         --surface-2: #efece4;
         --text: #16140f;
-        --muted: #74706a;
+        --muted: #625e57;
         --faint: #b8b2a8;
         --line: rgba(20, 18, 12, 0.1);
         --line-2: rgba(20, 18, 12, 0.06);
@@ -26,7 +26,6 @@
         --radius-sm: 0.5rem;
 
         --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
-        --font-mono: "Geist Mono Variable", ui-monospace, "JetBrains Mono", "Menlo", monospace;
 
         font-family: var(--font-sans);
         color: var(--text);
@@ -35,7 +34,6 @@
         min-height: 100%;
         font-size: 0.875rem;
         line-height: 1.45;
-        letter-spacing: -0.005em;
         position: relative;
 
         &.pal-newsprint {
@@ -68,16 +66,6 @@
             --tint-coral: oklch(88% 0.09 22);
             --tint-peach: oklch(91% 0.08 60);
             --tint-lime: oklch(93% 0.1 120);
-        }
-
-        /* Warm wash — two low-contrast pastel blobs anchored to opposite
-           corners of the full-height root. Light mode only: the dark-token
-           selector below resets background to a flat var(--bg). */
-        html:not([data-theme="dark"]) &.pal-spritz {
-            background:
-                radial-gradient(75rem 56.25rem at 8% 0%, oklch(95% 0.07 80 / 0.55), transparent 60%),
-                radial-gradient(62.5rem 50rem at 100% 100%, oklch(94% 0.07 290 / 0.4), transparent 60%),
-                var(--bg);
         }
 
         &.v3 {

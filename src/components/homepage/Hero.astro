@@ -1,8 +1,6 @@
 ---
 import { getCollection } from "astro:content";
 import { SITE } from "../../data/site.ts";
-import HandArrow from "../primitives/HandArrow.astro";
-import Kicker from "../primitives/Kicker.astro";
 
 const { hero } = SITE;
 const { status } = hero;
@@ -15,41 +13,25 @@ const hasBuilding =
 
 <section id="hero" class="bento hero-bento">
     <div class="col-8 hero-stack">
-        <Kicker>{hero.kicker}</Kicker>
-        <h1 class="t-mega">
-            {hero.name}<span class="accent">*</span>
-        </h1>
-        <p class="t-body hero-bio">
-            <span class="t-mono muted">{hero.identityMono}</span>{hero.bioBefore}<span
-                class="marker">{hero.bioMark}</span
-            >{hero.bioMid}<span
-                class="marker-sage">{hero.bioMarkAlt}</span
-            >{hero.bioAfter}
-        </p>
+        <h1 class="t-mega">{hero.name}</h1>
+        <p class="t-body hero-bio">{hero.bio}</p>
     </div>
 
     <aside class="col-4 card hero-status-card" aria-label={status.ariaLabel}>
-        <div class="row row-between">
-            <Kicker>{status.kicker}</Kicker>
-            <span class="status-dot pulse hero-status-dot"></span>
-        </div>
-
         {/* Status statements live in a complementary aside (named via its
             aria-label) and sit directly under the page-level h1. They're
             sentences, not outline sections, so they render as paragraphs —
             promoting them to headings would skip the h2 level. */}
         <div class="hero-status-block">
             <p class="hero-status-text">
-                {status.roleLead}<strong>{status.roleBold}</strong>{status.roleTrail}
+                {status.roleLead}<strong>{status.roleBold}</strong>
             </p>
             <p class="t-body muted hero-status-sub">{status.roleBody}</p>
         </div>
 
-        <div class="divider"></div>
-
         <div class="hero-status-block">
             <p class="hero-status-text">
-                {status.buildingLead}<strong>{status.buildingBold}</strong>{status.buildingTrail}
+                {status.buildingLead}<strong>{status.buildingBold}</strong>
             </p>
             <p class="t-body hero-status-body">{status.buildingBody}</p>
         </div>
@@ -60,7 +42,7 @@ const hasBuilding =
             hasBuilding && (
                 <div class="row-tight hero-status-cta">
                     <a class="btn accent" href={status.ctaPrimaryHref}>
-                        {status.ctaPrimary} <HandArrow />
+                        {status.ctaPrimary}
                     </a>
                     {/* Resume CTA parked until /resume.pdf ships — restore with the nav links.
                         When restored, lift it out of the hasBuilding guard so it shows regardless. */}
@@ -87,13 +69,10 @@ const hasBuilding =
        tall mega-name column it sits beside. */
     .hero-status-card {
         align-self: start;
-    }
-    .hero-status-dot {
-        width: 0.625rem;
-        height: 0.625rem;
+        gap: 1.25rem;
     }
     /* Group each block so its lead line and caption hug (0.25rem), while the
-       card's own 0.75rem flex gap spaces the blocks, divider, and CTAs. */
+       card's own flex gap spaces the blocks and CTAs. */
     .hero-status-block {
         display: grid;
         gap: 0.25rem;
@@ -104,7 +83,6 @@ const hasBuilding =
     .hero-status-text {
         font-size: 1.0625rem;
         line-height: 1.2;
-        letter-spacing: -0.01em;
         font-weight: 500;
         margin: 0;
         overflow-wrap: break-word;
