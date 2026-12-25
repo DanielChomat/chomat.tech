@@ -1,0 +1,167 @@
+---
+import AppIcon from "../components/apps/AppIcon.astro";
+import ContactSection from "../components/shell/ContactSection.astro";
+import Footer from "../components/shell/Footer.astro";
+import SiteNav from "../components/shell/SiteNav.astro";
+import { APPS, EARLY_APPS } from "../data/apps.ts";
+import { SITE } from "../data/site.ts";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const copy = SITE.appsPage;
+---
+
+<BaseLayout title={copy.meta.title} description={copy.meta.description}>
+    <SiteNav slot="header" items={SITE.shell.pageNav} current="/apps" />
+    <main id="main" class="wrap">
+        <div class="apps-intro">
+            <h1 class="heading-1">{copy.heading}</h1>
+            <p class="lede">{copy.intro}</p>
+        </div>
+        <ul class="apps-list">
+            {
+                APPS.map((app) => (
+                    <li>
+                        <article class="apps-item" style={`--vt-name: ${app.transitionName};`}>
+                            <AppIcon app={app.id} />
+                            <div>
+                                <h2 class="apps-name" id={`apps-${app.id}`}>{app.name}</h2>
+                                <p class="apps-say">{app.oneLiner}</p>
+                                <p>{`${app.platform}. ${app.statusLabel}.`}</p>
+                            </div>
+                            <a
+                                class="text-link apps-link"
+                                href={app.href}
+                                id={`apps-${app.id}-link`}
+                                aria-labelledby={`apps-${app.id}-link apps-${app.id}`}
+                            >
+                                {copy.caseStudyLabel}
+                            </a>
+                        </article>
+                    </li>
+                ))
+            }
+            <li>
+                <article class="apps-item">
+                    <AppIcon app="partners-bank" />
+                    <div>
+                        <h2 class="apps-name" id="apps-bank">{copy.bank.title}</h2>
+                        <p class="apps-say">{copy.bank.body}</p>
+                        <p>{copy.bank.meta}</p>
+                    </div>
+                    <a
+                        class="text-link apps-link"
+                        href={copy.bank.link.href}
+                        id="apps-bank-link"
+                        aria-labelledby="apps-bank-link apps-bank"
+                    >
+                        {copy.bank.link.label}
+                    </a>
+                </article>
+            </li>
+        </ul>
+        <section class="section" aria-labelledby="apps-early">
+            <div class="section-head">
+                <h2 class="heading-2" id="apps-early">{copy.earlyHeading}</h2>
+            </div>
+            <ul class="apps-early">
+                {
+                    EARLY_APPS.map(({ name, oneLiner }) => (
+                        <li>
+                            <article>
+                                <h3>{name}</h3>
+                                <p>{oneLiner}</p>
+                            </article>
+                        </li>
+                    ))
+                }
+            </ul>
+        </section>
+    </main>
+    <ContactSection />
+    <Footer />
+</BaseLayout>
+
+<style>
+    .apps-intro {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+        padding-block: clamp(2.5rem, 6vw, 5.5rem) clamp(2.5rem, 5vw, 4.5rem);
+
+        & .lede {
+            max-width: 46ch;
+            font-size: clamp(1.125rem, 1.7vw, 1.375rem);
+        }
+    }
+
+    .apps-list,
+    .apps-early {
+        display: grid;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .apps-list {
+        gap: 2.75rem;
+    }
+
+    .apps-item {
+        display: grid;
+        grid-template-columns: 5.25rem minmax(0, 1fr) auto;
+        gap: 1.75rem;
+        align-items: center;
+
+        & p {
+            margin: 0.25rem 0 0;
+            max-width: 56ch;
+            color: var(--muted);
+            text-wrap: pretty;
+        }
+
+        & .apps-say {
+            color: var(--text);
+        }
+
+        @media (max-width: 45rem) {
+            --app-icon-size: 4rem;
+
+            grid-template-columns: 4rem minmax(0, 1fr);
+            gap: 0.25rem 1.125rem;
+            align-items: start;
+
+            & .apps-link {
+                grid-column: 2;
+                justify-self: start;
+            }
+        }
+    }
+
+    .apps-name {
+        margin: 0;
+        font-size: 2rem;
+        font-weight: 600;
+        line-height: 1.2;
+
+        @media (max-width: 45rem) {
+            font-size: 1.625rem;
+        }
+    }
+
+    .apps-early {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+        gap: 2.5rem 2rem;
+
+        & h3 {
+            margin: 0 0 0.25rem;
+            font-size: 1.375rem;
+            font-weight: 600;
+        }
+
+        & p {
+            margin: 0;
+            color: var(--muted);
+            text-wrap: pretty;
+        }
+    }
+</style>
