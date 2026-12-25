@@ -10,11 +10,30 @@ export const formatInterval = (iv: Interval): string => {
     return `${startY}–${year(iv.end)}`;
 };
 
+const shortEnd = (end: Date | "present"): string =>
+    end === "present" ? "now" : String(year(end) % 100).padStart(2, "0");
+
+/** "2019–21", "2025–now". */
+export const formatShortInterval = (iv: Interval): string =>
+    `${year(iv.start)}–${shortEnd(iv.end)}`;
+
 export const formatIntervals = (intervals: readonly Interval[]): string =>
     intervals.map(formatInterval).join(", ");
 
+const listFormat = new Intl.ListFormat("en-GB");
+
+/** "A, B and C". */
+export const formatList = (items: readonly string[]): string => listFormat.format(items);
+
 export const isCurrent = (intervals: readonly Interval[]): boolean =>
     intervals.some((iv) => iv.end === "present");
+
+// Pastel tile tokens of the home-screen design (`--p-*`).
+export const TILE_TINTS = ["butter", "mint", "apricot", "pink", "lilac"] as const;
+
+export type TileTint = (typeof TILE_TINTS)[number];
+
+export const fillClass = (tint: TileTint): string => `fill-${tint}`;
 
 const BENTO_TO_COL: Record<string, string> = {
     sm: "col-4",
