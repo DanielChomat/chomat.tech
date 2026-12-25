@@ -7,7 +7,7 @@ type Props = {
 };
 
 const { idPrefix } = Astro.props;
-const { cta, email } = PATRIN;
+const { cta } = PATRIN;
 const inputId = `${idPrefix}-email`;
 const noteId = `${idPrefix}-note`;
 ---
@@ -17,7 +17,7 @@ const noteId = `${idPrefix}-note`;
         waitlistAction ? (
             <form method="post" action={waitlistAction}>
                 <label for={inputId}>{cta.emailLabel}</label>
-                <div class="row">
+                <div class="cta-row">
                     <input
                         id={inputId}
                         type="email"
@@ -26,33 +26,29 @@ const noteId = `${idPrefix}-note`;
                         aria-describedby={noteId}
                         required
                     />
-                    <button type="submit">{cta.submit}</button>
+                    <button type="submit" class="button">{cta.submit}</button>
                 </div>
                 <p id={noteId} class="small">{cta.note}</p>
             </form>
         ) : (
-            <>
-                <p class="soon">{cta.comingSoon}</p>
-                <p class="small">
-                    {cta.supportLead} <a href={`mailto:${email}`}>{email}</a>
-                </p>
-            </>
+            <p class="soon">{cta.comingSoon}</p>
         )
     }
 </div>
 
 <style>
     .cta {
-        margin-top: 1.25rem;
+        align-self: stretch;
+        max-width: 30rem;
     }
 
     label {
         display: block;
         margin-bottom: 0.25rem;
-        font-weight: 500;
+        font-weight: 600;
     }
 
-    .row {
+    .cta-row {
         display: flex;
         gap: 0.5rem;
 
@@ -61,39 +57,33 @@ const noteId = `${idPrefix}-note`;
         }
     }
 
-    input,
-    button {
-        min-height: 2.75rem;
-        border-radius: 0.5rem;
-        font: inherit;
-    }
-
+    /* Screen colours, so the field reads on the page and on the pastel cover. */
     input {
         flex: 1;
         min-width: 0;
-        padding: 0.5rem 0.75rem;
-        border: 1px solid var(--ink-secondary);
-        background: var(--surface);
-        color: var(--ink);
-    }
+        min-height: 3rem;
+        padding: 0.5rem 0.875rem;
+        border: 1px solid var(--tile-muted);
+        border-radius: 0.75rem;
+        background: var(--screen);
+        color: var(--tile-ink);
+        font: inherit;
 
-    button {
-        padding: 0.5rem 1.25rem;
-        border: 0;
-        background: var(--accent);
-        color: var(--surface);
-        font-weight: 600;
-        cursor: pointer;
+        &:focus-visible {
+            outline: 0.125rem solid var(--text);
+            outline-offset: 0.1875rem;
+        }
     }
 
     .soon {
-        font-size: 1.125rem;
+        margin: 0;
+        font-size: 1.25rem;
         font-weight: 600;
     }
 
     .small {
-        margin-top: 0.5rem;
-        color: var(--ink-secondary);
+        margin: 0.5rem 0 0;
+        color: var(--muted);
         font-size: 0.875rem;
     }
 </style>
