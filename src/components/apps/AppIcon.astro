@@ -1,0 +1,39 @@
+---
+// App icon drawn in SVG/text on the app's pastel. Size: --app-icon-size (inherited).
+import type { HTMLAttributes } from "astro/types";
+import { APPS, type AppId } from "../../data/apps.ts";
+import { fillClass, type TileTint } from "../../data/format.ts";
+
+type Props = HTMLAttributes<"span"> & { app: AppId | "partners-bank" };
+
+const { app, class: className, ...rest } = Astro.props;
+
+const tint: TileTint = APPS.find(({ id }) => id === app)?.tint ?? "lilac";
+---
+
+<span
+    {...rest}
+    class:list={["app-icon", `app-icon-${app}`, fillClass(tint), className]}
+    aria-hidden="true"
+>
+    {app === "dph-hned" && "%"}
+    {app === "evens" && (
+        <svg viewBox="0 0 44 44" fill="none" stroke="currentcolor" stroke-width="3.6" aria-hidden="true" focusable="false">
+            <circle cx="16" cy="22" r="10.5" />
+            <circle cx="28" cy="22" r="10.5" />
+        </svg>
+    )}
+    {app === "patrin" && (
+        <svg viewBox="0 0 44 44" fill="currentcolor" aria-hidden="true" focusable="false">
+            <rect x="7" y="24" width="7" height="13" rx="2.5" />
+            <rect x="18.5" y="16" width="7" height="21" rx="2.5" />
+            <rect x="30" y="7" width="7" height="30" rx="2.5" />
+        </svg>
+    )}
+    {app === "partners-bank" && (
+        <svg viewBox="0 0 44 44" fill="none" stroke="currentcolor" stroke-width="3.4" aria-hidden="true" focusable="false">
+            <rect x="6" y="11" width="32" height="22" rx="5" />
+            <path d="M6 19h32" />
+        </svg>
+    )}
+</span>

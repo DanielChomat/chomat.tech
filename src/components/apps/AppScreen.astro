@@ -1,0 +1,121 @@
+---
+// One app's screen for <PhoneFrame>. Illustrative figures from the design; no
+// feature may appear here that the app doesn't have.
+import type { HTMLAttributes } from "astro/types";
+import { APPS, type AppId } from "../../data/apps.ts";
+import { fillClass } from "../../data/format.ts";
+
+type Props = HTMLAttributes<"span"> & {
+    app: AppId;
+    variant?: "default" | "not-found";
+};
+
+type Line = { label: string; value: string };
+
+type Screen = {
+    field?: Line;
+    cards: Line[];
+    chart?: boolean;
+    rows?: Line[];
+    action?: string;
+};
+
+const SCREENS: Record<AppId, Record<NonNullable<Props["variant"]>, Screen>> = {
+    "dph-hned": {
+        default: {
+            field: { label: "Cena", value: "1\u00a0210\u00a0Kč" },
+            cards: [
+                { label: "Bez DPH 21\u00a0%", value: "1\u00a0000,00\u00a0Kč" },
+                { label: "S DPH 21\u00a0%", value: "1\u00a0464,10\u00a0Kč" },
+            ],
+        },
+        "not-found": {
+            field: { label: "Cena", value: "404\u00a0Kč" },
+            cards: [
+                { label: "Bez DPH 21\u00a0%", value: "333,88\u00a0Kč" },
+                { label: "S DPH 21\u00a0%", value: "488,84\u00a0Kč" },
+            ],
+        },
+    },
+    evens: {
+        default: {
+            cards: [{ label: "You’re owed", value: "1\u00a0240\u00a0Kč" }],
+            rows: [
+                { label: "Petra", value: "620\u00a0Kč" },
+                { label: "Tomáš", value: "620\u00a0Kč" },
+            ],
+            action: "Settle up",
+        },
+        "not-found": {
+            cards: [{ label: "Dinner for four", value: "404\u00a0Kč" }],
+            rows: [
+                { label: "Petra", value: "101\u00a0Kč" },
+                { label: "Tomáš", value: "101\u00a0Kč" },
+                { label: "Jana", value: "101\u00a0Kč" },
+                { label: "You", value: "101\u00a0Kč" },
+            ],
+        },
+    },
+    patrin: {
+        default: {
+            cards: [{ label: "Net worth", value: "€602,000" }],
+            chart: true,
+            rows: [
+                { label: "Flat", value: "€560,000" },
+                { label: "ETFs", value: "€182,000" },
+                { label: "Mortgage", value: "−€140,000" },
+            ],
+        },
+        "not-found": {
+            cards: [{ label: "Net worth", value: "€404" }],
+            chart: true,
+            rows: [
+                { label: "Page", value: "€0" },
+                { label: "Cash", value: "€404" },
+            ],
+        },
+    },
+};
+
+const { app, variant = "default", class: className, ...rest } = Astro.props;
+
+const entry = APPS.find(({ id }) => id === app)!;
+const { field, cards, chart, rows, action } = SCREENS[app][variant];
+---
+
+<span {...rest} class:list={["app-screen", className]} data-app={app}>
+    <span class="screen-title">{entry.name}</span>
+    {field && (
+        <span class="screen-field">
+            <span class="screen-label">{field.label}</span>
+            <span class="screen-value num">{field.value}</span>
+        </span>
+    )}
+    {cards.map(({ label, value }) => (
+        <span class:list={["screen-card", fillClass(entry.tint)]}>
+            <span class="screen-label">{label}</span>
+            <span class="screen-value num">{value}</span>
+        </span>
+    ))}
+    {chart && (
+        <svg class="screen-chart" viewBox="0 0 240 90" fill="none" aria-hidden="true" focusable="false">
+            <path
+                d="M3 78C30 74 40 62 64 63S98 46 122 48S160 26 184 30S222 10 236 8"
+                stroke="currentcolor"
+                stroke-width="3"
+                stroke-linecap="round"
+            />
+        </svg>
+    )}
+    {rows && (
+        <span class="screen-rows num">
+            {rows.map(({ label, value }) => (
+                <span class="screen-row">
+                    <span>{label}</span>
+                    <span>{value}</span>
+                </span>
+            ))}
+        </span>
+    )}
+    {action && <span class="screen-action">{action}</span>}
+</span>

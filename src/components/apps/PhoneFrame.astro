@@ -1,0 +1,24 @@
+---
+// Decorative phone. Put one or more <AppScreen> in the slot. Only spans, so the
+// whole phone may sit inside a button.
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"span"> & {
+    size?: "stage" | "tile" | "cover" | "not-found";
+    /** Screens slide up when they appear (still off under reduced motion). */
+    animated?: boolean;
+};
+
+const { size = "stage", animated = false, class: className, ...rest } = Astro.props;
+---
+
+<span
+    {...rest}
+    class:list={["phone-frame", `phone-${size}`, { "phone-animated": animated }, className]}
+    aria-hidden="true"
+>
+    <span class="phone-glass">
+        <span class="phone-island"></span>
+        <slot />
+    </span>
+</span>
