@@ -2,7 +2,32 @@
 // Claims follow the app repo's marketing/README.md. Rates shown here come from
 // the app's bundled rate files; don't add one from memory.
 
+import { SITE } from "./site.ts";
+
 export type VatNowLang = "cs" | "en";
+
+type Link = { label: string; href: string };
+
+// Every label of the shared nav, contact card and footer. All required, so a
+// language can't silently fall back to the English defaults.
+type ShellCopy = {
+    skipLabel: string;
+    nav: {
+        items: readonly Link[];
+        navAriaLabel: string;
+        brandAriaLabel: string;
+        menuLabel: string;
+        themeToDarkLabel: string;
+        themeToLightLabel: string;
+        cta: Link;
+    };
+    contact: { heading: { lead: string; accent: string }; body: string };
+    footer: {
+        notFoundLink: Link;
+        languagesLabel: string;
+        backToTop: string;
+    };
+};
 
 export const VATNOW_APP_ID = "6829173244";
 export const VATNOW_STORE_URL = `https://apps.apple.com/app/id${VATNOW_APP_ID}`;
@@ -19,7 +44,7 @@ export const VATNOW = {
         lead: "Napíšete cenu a\u00a0obě odpovědi vidíte najednou. Žádné přepínání režimů.",
         facts: ["Zdarma", "Bez reklam", "Funguje offline", "Nesbírá žádná data"],
         store: "Stáhnout v\u00a0App Storu",
-        requires: "iPhone s\u00a0iOS 26 nebo novějším",
+        state: "SwiftUI pro iPhone s\u00a0iOS 26 nebo novějším. V\u00a0App Storu od listopadu 2026.",
         heroAlt:
             "DPH Hned s\u00a0částkou 850\u00a0000\u00a0Kč: nahoře cena bez DPH, dole cena s\u00a0DPH",
         mistake: {
@@ -30,7 +55,18 @@ export const VATNOW = {
             rightLabel: "Děleno 1,21",
             right: "702\u00a0479,34\u00a0Kč",
         },
-        featuresHeading: "Co umí",
+        example: [
+            { label: "Zadáte", value: "1\u00a0210\u00a0Kč" },
+            { label: "Bez DPH 21\u00a0%", value: "1\u00a0000,00\u00a0Kč" },
+            { label: "S\u00a0DPH 21\u00a0%", value: "1\u00a0464,10\u00a0Kč" },
+        ],
+        outside: {
+            heading: "Odpoví i\u00a0mimo aplikaci",
+            body: "Na rychlou kontrolu nemusíte aplikaci otevírat.",
+            surfaces: ["Widgety", "Spotlight", "Zkratky"],
+        },
+        // Order matters: the page takes the first as the opening chapter, the
+        // second as the rate guide and the rest as "outside the app".
         features: [
             {
                 image: "dark",
@@ -87,6 +123,39 @@ export const VATNOW = {
         privacyLink: "Ochrana soukromí",
         trademarks:
             "Apple, logo Apple a\u00a0iPhone jsou ochranné známky společnosti Apple Inc., registrované v\u00a0USA a\u00a0dalších zemích. App Store je servisní značka společnosti Apple Inc.",
+        next: {
+            label: "Další aplikace",
+            links: [
+                { label: "Další: Evens", href: "/evens" },
+                { label: "Všechny aplikace", href: "/apps" },
+            ],
+        },
+        shell: {
+            skipLabel: "Přejít na obsah",
+            nav: {
+                items: [
+                    { label: "Domů", href: "/" },
+                    { label: "Aplikace", href: "/apps" },
+                    { label: "Zkušenosti", href: "/experience" },
+                    { label: "Kontakt", href: "#contact" },
+                ],
+                navAriaLabel: "Stránky",
+                brandAriaLabel: "chomat.tech, úvodní stránka",
+                menuLabel: "Nabídka",
+                themeToDarkLabel: "Přepnout na tmavý vzhled",
+                themeToLightLabel: "Přepnout na světlý vzhled",
+                cta: { label: "Řekněte ahoj", href: "#contact" },
+            },
+            contact: {
+                heading: { lead: "Řekněte", accent: "ahoj" },
+                body: "Nápady na aplikace, zakázky nebo debata o\u00a0React Native.",
+            },
+            footer: {
+                notFoundLink: { label: "Zabloudili jste? Na 404 čeká překvapení", href: "/404" },
+                languagesLabel: "Jazyky, kterými mluvím",
+                backToTop: "Zpět nahoru",
+            },
+        } satisfies ShellCopy,
     },
     en: {
         path: "/vatnow/en/",
@@ -99,7 +168,7 @@ export const VATNOW = {
         lead: "Type a price and both answers are there. No mode to pick.",
         facts: ["Free", "No ads", "Works offline", "Collects no data"],
         store: "Download on the App Store",
-        requires: "iPhone with iOS 26 or later",
+        state: "DPH Hned in Czech. SwiftUI for iPhone with iOS 26 or later. On the App Store since November 2026.",
         heroAlt: "VAT Now with 850,000 CZK: the price without VAT above, with VAT below",
         mistake: {
             heading: "Subtracting the rate is wrong",
@@ -109,7 +178,16 @@ export const VATNOW = {
             rightLabel: "Divided by 1.21",
             right: "CZK\u00a0702,479.34",
         },
-        featuresHeading: "What it does",
+        example: [
+            { label: "You type", value: "CZK\u00a01,210" },
+            { label: "Without 21% VAT", value: "CZK\u00a01,000.00" },
+            { label: "With 21% VAT", value: "CZK\u00a01,464.10" },
+        ],
+        outside: {
+            heading: "It answers outside the app too",
+            body: "A quick check doesn’t need the app open.",
+            surfaces: ["Widgets", "Spotlight", "Shortcuts"],
+        },
         features: [
             {
                 image: "dark",
@@ -166,5 +244,26 @@ export const VATNOW = {
         privacyLink: "Privacy policy",
         trademarks:
             "Apple, the Apple logo and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.",
+        next: {
+            label: "More apps",
+            links: [
+                { label: "Next, Evens", href: "/evens" },
+                { label: "All apps", href: "/apps" },
+            ],
+        },
+        shell: {
+            skipLabel: SITE.shell.skipLabel,
+            nav: {
+                items: SITE.shell.pageNav,
+                navAriaLabel: SITE.shell.pageNavAriaLabel,
+                brandAriaLabel: SITE.shell.brandAriaLabel,
+                menuLabel: SITE.shell.menuLabel,
+                themeToDarkLabel: SITE.shell.themeToDark,
+                themeToLightLabel: SITE.shell.themeToLight,
+                cta: SITE.shell.cta,
+            },
+            contact: SITE.contactSection,
+            footer: SITE.siteFooter,
+        } satisfies ShellCopy,
     },
 } as const;
