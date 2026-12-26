@@ -2,13 +2,13 @@
 // App icon drawn in SVG/text on the app's pastel. Size: --app-icon-size (inherited).
 import type { HTMLAttributes } from "astro/types";
 import { APPS, type AppId } from "../../data/apps.ts";
-import { fillClass, type TileTint } from "../../data/format.ts";
+import { type FillTint, fillClass } from "../../data/format.ts";
 
 type Props = HTMLAttributes<"span"> & { app: AppId | "partners-bank" };
 
 const { app, class: className, ...rest } = Astro.props;
 
-const tint: TileTint = APPS.find(({ id }) => id === app)?.tint ?? "lilac";
+const tint: FillTint = APPS.find(({ id }) => id === app)?.tint ?? "lilac";
 ---
 
 <span

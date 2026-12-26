@@ -2,7 +2,7 @@
 // links all read this, so a status or name changes in one place.
 // Claims follow the headers of vatnow.ts and patrin.ts.
 
-import type { TileTint } from "./format.ts";
+import type { AppTint } from "./format.ts";
 
 export type AppId = "dph-hned" | "evens" | "patrin";
 
@@ -12,7 +12,7 @@ export type App = {
     id: AppId;
     name: string;
     href: string;
-    tint: TileTint;
+    tint: AppTint;
     status: AppStatus;
     statusLabel: string;
     platform: string;
@@ -29,7 +29,7 @@ export const APPS: readonly App[] = [
         id: "dph-hned",
         name: "DPH Hned",
         href: "/vatnow/en/",
-        tint: "butter",
+        tint: "dph-hned",
         status: "released",
         statusLabel: "On the App Store",
         platform: "SwiftUI for iPhone",
@@ -41,7 +41,7 @@ export const APPS: readonly App[] = [
         id: "evens",
         name: "Evens",
         href: "/evens",
-        tint: "mint",
+        tint: "evens",
         status: "in-progress",
         statusLabel: "In progress",
         platform: "React Native with Expo",
@@ -53,7 +53,7 @@ export const APPS: readonly App[] = [
         id: "patrin",
         name: "Patrin",
         href: "/patrin",
-        tint: "apricot",
+        tint: "patrin",
         status: "coming-soon",
         statusLabel: "Coming soon",
         platform: "SwiftUI for iPhone",

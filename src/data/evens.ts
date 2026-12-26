@@ -2,13 +2,13 @@
 // platform and status come from apps.ts.
 
 import { APPS } from "./apps.ts";
-import type { TileTint } from "./format.ts";
+import type { FillTint } from "./format.ts";
 
 type Chapter = {
     title: string;
     paragraphs: readonly string[];
     figure: {
-        tint?: TileTint;
+        tint?: FillTint;
         rows?: readonly { label: string; value: string }[];
         items?: readonly string[];
         qr?: boolean;

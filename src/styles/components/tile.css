@@ -60,9 +60,9 @@
         /* Pushes an element (and what follows) to the bottom of its tile. */
         & .tile-end { margin-top: auto; }
 
-        /* Pastel fills work on any element. They stay after .tile so they win
-           over its background, and re-point --text/--muted to dark ink for
-           everything inside, in both themes. */
+        /* Fills work on any element. They stay after .tile so they win over its
+           background, and re-point --text/--muted for everything inside.
+           Pastels use dark ink in both themes; each app fill has its own ink. */
         & :is(.fill-butter, .fill-mint, .fill-apricot, .fill-pink, .fill-lilac, .fill-second) {
             --text: var(--tile-ink);
             --muted: var(--tile-muted);
@@ -74,5 +74,23 @@
         & .fill-pink { background-color: var(--p-pink); }
         & .fill-lilac { background-color: var(--p-lilac); }
         & .fill-second { background-color: var(--second); }
+        & .fill-dph-hned {
+            --text: var(--app-dph-hned-ink);
+            --muted: var(--app-dph-hned-muted);
+            color: var(--app-dph-hned-ink);
+            background-color: var(--app-dph-hned);
+        }
+        & .fill-evens {
+            --text: var(--app-evens-ink);
+            --muted: var(--app-evens-muted);
+            color: var(--app-evens-ink);
+            background-color: var(--app-evens);
+        }
+        & .fill-patrin {
+            --text: var(--app-patrin-ink);
+            --muted: var(--app-patrin-muted);
+            color: var(--app-patrin-ink);
+            background-color: var(--app-patrin);
+        }
     }
 }

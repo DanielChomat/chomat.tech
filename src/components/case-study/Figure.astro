@@ -1,11 +1,11 @@
 ---
 // A chapter's illustration panel. Pass rows, items, chart or qr. Without a
 // tint it sits on the plain surface colour.
-import { fillClass, type TileTint } from "../../data/format.ts";
+import { type FillTint, fillClass } from "../../data/format.ts";
 import QrCode from "../apps/QrCode.astro";
 
 type Props = {
-    tint?: TileTint;
+    tint?: FillTint;
     rows?: readonly { label: string; value: string }[];
     items?: readonly string[];
     chart?: boolean;

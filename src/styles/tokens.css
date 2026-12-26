@@ -42,6 +42,17 @@
         --p-pink: oklch(0.89 0.06 355);
         --p-lilac: oklch(0.86 0.065 295);
 
+        /* Page fill, ink and muted of each app (fill-<app>). */
+        --app-dph-hned: #6155f5;
+        --app-dph-hned-ink: #ffffff;
+        --app-dph-hned-muted: rgb(255 255 255 / 0.92);
+        --app-evens: #ffe6d6;
+        --app-evens-ink: #201712;
+        --app-evens-muted: #514740;
+        --app-patrin: #b9ddc4;
+        --app-patrin-ink: #10201a;
+        --app-patrin-muted: rgb(16 32 26 / 0.76);
+
         --shadow:
             0 1px 0 oklch(0.24 0.03 272 / 0.04),
             0 8px 24px -16px oklch(0.24 0.03 272 / 0.18);
@@ -65,6 +76,17 @@
         --p-apricot: oklch(0.85 0.08 55);
         --p-pink: oklch(0.86 0.06 355);
         --p-lilac: oklch(0.83 0.07 295);
+
+        /* Page fill, ink and muted of each app (fill-<app>). */
+        --app-dph-hned: #312b7b;
+        --app-dph-hned-ink: #ffffff;
+        --app-dph-hned-muted: rgb(255 255 255 / 0.8);
+        --app-evens: #f28f61;
+        --app-evens-ink: #2a1005;
+        --app-evens-muted: #4a2210;
+        --app-patrin: #21402f;
+        --app-patrin-ink: #f3f7f4;
+        --app-patrin-muted: rgb(243 247 244 / 0.76);
 
         --shadow:
             0 1px 0 oklch(0 0 0 / 0.3),

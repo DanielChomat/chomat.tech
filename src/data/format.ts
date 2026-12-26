@@ -28,4 +28,9 @@ export const TILE_TINTS = ["butter", "mint", "apricot", "pink", "lilac"] as cons
 
 export type TileTint = (typeof TILE_TINTS)[number];
 
-export const fillClass = (tint: TileTint): string => `fill-${tint}`;
+// Each app's own page fill (`--app-*`).
+export type AppTint = "dph-hned" | "evens" | "patrin";
+
+export type FillTint = TileTint | AppTint;
+
+export const fillClass = (tint: FillTint): string => `fill-${tint}`;
