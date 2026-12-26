@@ -21,14 +21,14 @@ file to an LLM** (or use it yourself) and you won't need to re-analyze the codeb
 
 ## 1. Who it's for & the voice (don't relitigate)
 
-- **Subject:** Daniel Chomat — senior React Native / mobile product engineer, based in
-  Czechia. Six years across fintech, healthcare, startups, agency.
+- **Subject:** Daniel Chomat — senior React Native / mobile product engineer. Six years across fintech, healthcare, startups, agency.
 - **Audience:** **broad personal brand** — balanced, identity-first. NOT a single
   hiring or freelance funnel. Speak to peers, clients, and the curious alike.
 - **Voice:** **first person** ("I build…", "I shipped…"). Confident, tight, warm.
   Terse over flowery. Salvage warmth ("worked like a charm") but cut filler
   ("QA gurus", emoji headings).
 - **Settled decisions — keep unless Daniel revisits:**
+  - **No location, clock or availability / "open to freelance" text on the site.**
   - **No "Canada" / relocation messaging.** (Old Sanity bio + LinkedIn still say it;
     it was deliberately dropped.)
   - **"Six years (2019→)" framing.** Timeline = 4 entries (Refresh → Partners Bank →
@@ -143,7 +143,7 @@ tech: [string, ...]
 nda: boolean
 summary: string               # required, one sentence (homepage)
 heading: string               # only when it differs from company
-roleLine: string              # required, e.g. "mobile engineer, Prague"
+roleLine: string              # required, e.g. "mobile engineer"
 homeRole: string              # e.g. "front-end"
 lead: string                  # required, one sentence (/experience)
 tile: butter|mint|apricot|pink|lilac   # required

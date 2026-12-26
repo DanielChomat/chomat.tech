@@ -37,7 +37,7 @@ export const SITE = {
         // so the share image stays a render-only consumer of site content.
         ogTagline:
             "Senior React Native engineer. Six years across fintech, healthcare, and startups.",
-        ogLocale: "Czechia, he/him",
+        ogLocale: "he/him",
     },
     shell: {
         brand: "chomat.tech",
@@ -64,7 +64,7 @@ export const SITE = {
         name: "Daniel Chomat",
         bubble: "ahoj! “Ch” as in loch",
         headline: "I build and ship mobile apps",
-        lead: "React Native engineer in Czechia. Days at Partners Bank, evenings on small apps of my own.",
+        lead: "React Native engineer. Days at Partners Bank, evenings on small apps of my own.",
         primaryCta: { label: "See what I’m building", href: "#apps" },
         secondaryCta: { label: "GitHub", href: "https://github.com/DanielChomat" },
         // Followed by the app name and `showAppSuffix`.
@@ -74,14 +74,10 @@ export const SITE = {
     homeNow: {
         heading: "Right now",
         apps: { title: "Three small apps, one evening at a time" },
-        clockLabel: "Prague time",
-        clockCaption: "Prague, usually async",
         day: {
             title: "Building a mobile-only bank",
             body: "Partners Bank, back for round two since 2025.",
         },
-        availability: "Open to selected freelance and async chats",
-        cta: { label: "Say ahoj", href: "#contact" },
         curiousTitle: "Poking at, after hours",
         curious: TECH_CURIOUS,
     },
@@ -113,7 +109,7 @@ export const SITE = {
     contactSection: {
         // Two parts: the design sets the second one apart.
         heading: { lead: "Say", accent: "ahoj" },
-        body: "App ideas, freelance, or React Native shop talk.",
+        body: "App ideas or React Native shop talk.",
         links: [
             { label: "GitHub", href: "https://github.com/DanielChomat" },
             { label: "LinkedIn", href: "https://linkedin.com/in/danielchomat" },

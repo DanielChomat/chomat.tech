@@ -4,8 +4,7 @@ import { APPS } from "../../data/apps.ts";
 import { SITE } from "../../data/site.ts";
 import AppIcon from "../apps/AppIcon.astro";
 
-const { heading, apps, clockCaption, clockLabel, day, availability, cta, curiousTitle, curious } =
-    SITE.homeNow;
+const { heading, apps, day, curiousTitle, curious } = SITE.homeNow;
 ---
 
 <section class="wrap section" id="now">
@@ -14,7 +13,7 @@ const { heading, apps, clockCaption, clockLabel, day, availability, cta, curious
     </div>
     <div class="now-row" role="group" aria-label={heading} tabindex="0" data-now-row>
         <ul class="tile-grid">
-            <li class="span-6">
+            <li class="span-7">
                 <article class="tile fill-pink">
                     <h3 class="tile-title">{apps.title}</h3>
                     <ul class="minis">
@@ -27,26 +26,13 @@ const { heading, apps, clockCaption, clockLabel, day, availability, cta, curious
                     </ul>
                 </article>
             </li>
-            <li class="span-3">
-                <article class="tile">
-                    {/* Filled by the script: a time baked at build would be wrong. */}
-                    <div class="clock num" role="img" data-clock data-label={clockLabel} hidden></div>
-                    <p class="tile-text tile-end">{clockCaption}</p>
-                </article>
-            </li>
-            <li class="span-3">
+            <li class="span-5">
                 <article class="tile fill-lilac">
                     <h3 class="tile-title">{day.title}</h3>
                     <p class="tile-text tile-end">{day.body}</p>
                 </article>
             </li>
-            <li class="span-5">
-                <article class="tile fill-mint">
-                    <h3 class="tile-title">{availability}</h3>
-                    <a class="text-link cta tile-end" href={cta.href}>{cta.label}</a>
-                </article>
-            </li>
-            <li class="span-7 last">
+            <li class="full">
                 <article class="tile">
                     <h3 class="tile-title">{curiousTitle}</h3>
                     <p class="tile-text curious tile-end">{curious.join(", ")}</p>
@@ -57,25 +43,6 @@ const { heading, apps, clockCaption, clockLabel, day, availability, cta, curious
 </section>
 
 <script>
-    const clock = document.querySelector<HTMLElement>("[data-clock]");
-
-    if (clock) {
-        const format = new Intl.DateTimeFormat("en-GB", {
-            timeZone: "Europe/Prague",
-            hour: "2-digit",
-            minute: "2-digit",
-            hourCycle: "h23",
-        });
-        const tick = (): void => {
-            const time = format.format(new Date());
-            clock.textContent = time;
-            clock.setAttribute("aria-label", `${clock.dataset.label} ${time}`);
-            clock.hidden = false;
-        };
-        tick();
-        setInterval(tick, 10_000);
-    }
-
     // The row only scrolls on small screens; elsewhere it shouldn't take focus.
     const row = document.querySelector<HTMLElement>("[data-now-row]");
 
@@ -99,11 +66,8 @@ const { heading, apps, clockCaption, clockLabel, day, availability, cta, curious
     .tile-grid > li {
         display: grid;
     }
-    /* Five tiles two-up would leave the last one alone on half a row. */
-    .last {
-        @media (max-width: 66rem) {
-            grid-column: span 12;
-        }
+    .full {
+        grid-column: span 12;
     }
 
     .now-row {
@@ -156,15 +120,6 @@ const { heading, apps, clockCaption, clockLabel, day, availability, cta, curious
                 --app-icon-size: 3.5rem;
             }
         }
-    }
-    .clock {
-        /* Fluid so five characters fit a span-3 tile just above 66rem. */
-        font-size: clamp(3rem, 4.4vw, 4rem);
-        font-weight: 600;
-        line-height: 1;
-    }
-    .cta {
-        align-self: flex-start;
     }
     .curious {
         font-size: 1.25rem;

@@ -148,7 +148,7 @@ export const VATNOW = {
             },
             contact: {
                 heading: { lead: "Řekněte", accent: "ahoj" },
-                body: "Nápady na aplikace, zakázky nebo debata o\u00a0React Native.",
+                body: "Nápady na aplikace nebo debata o\u00a0React Native.",
             },
             footer: {
                 languagesLabel: "Jazyky, kterými mluvím",
