@@ -96,11 +96,4 @@ const companies = defineCollection({
     }),
 });
 
-const about = defineCollection({
-    loader: glob({ base: "./src/content/about", pattern: "**/*.{md,mdx}" }),
-    schema: z.object({
-        location: z.string(),
-    }),
-});
-
-export const collections = { projects, experience, companies, about };
+export const collections = { projects, experience, companies };

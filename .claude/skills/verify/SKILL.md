@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Run check:astro + build + biome and report the errors. Use before committing or pushing a branch.
+description: Run check:astro + check:ts + build + biome and report the errors. Use before committing or pushing a branch.
 ---
 
 # /verify
@@ -19,7 +19,15 @@ CI.
    Fails on missing exports, bad prop types, wrong Content Collection
    shapes. Hard error — stop here if it fails.
 
-2. **Production build**
+2. **TypeScript check**
+
+   ```bash
+   yarn check:ts
+   ```
+
+   Hard error — stop here if it fails.
+
+3. **Production build**
 
    ```bash
    yarn build
@@ -28,7 +36,7 @@ CI.
    Catches MDX schema mismatches, missing slugs, broken imports the
    type checker can't see. Hard error — stop here if it fails.
 
-3. **Biome (lint + format)**
+4. **Biome (lint + format)**
 
    ```bash
    yarn check:lint
@@ -50,6 +58,7 @@ CI.
 After running, report:
 
 - `check:astro`: pass / fail (and the diagnostic count if non-zero)
+- `check:ts`: pass / fail
 - `yarn build`: pass / fail (and which page failed if any)
 - `biome`: error count and warning count
 

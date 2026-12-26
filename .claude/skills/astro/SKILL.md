@@ -36,8 +36,8 @@ for everything else.
 src/
 ├── components/        home/, shell/, apps/, case-study/, experience/,
 │                      patrin/, vatnow/, nav/
-├── content/           projects/, experience/, companies/, about/
-├── content.config.ts  Zod schemas for the four collections
+├── content/           projects/, experience/, companies/
+├── content.config.ts  Zod schemas for the three collections
 ├── data/              site.ts, apps.ts, evens.ts, patrin.ts, vatnow.ts,
 │                      qr.ts, format.ts
 ├── layouts/
@@ -78,7 +78,7 @@ afterwards, all subsequent builds go through `yarn`.
 
 ## Content Collections (the actual schema)
 
-Defined in `src/content.config.ts`. Four collections:
+Defined in `src/content.config.ts`. Three collections:
 
 - **`projects`** — "Earlier work" entries under `src/content/projects/*.mdx`.
   Required: `title`, `tagline`, `status`, `kind`. See `/add-project`.
@@ -87,7 +87,6 @@ Defined in `src/content.config.ts`. Four collections:
   `roleLine`, `lead`, `tile`. See `/add-experience`. Partners Bank has
   one file per stint.
 - **`companies`** — logo-row data, JSON files.
-- **`about`** — bio, MDX (no page reads it).
 
 Loaders use the `glob()` loader from `astro/loaders`. MDX bodies
 are rendered via `const { Content } = await render(entry)`.

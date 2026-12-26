@@ -47,7 +47,6 @@ file to an LLM** (or use it yourself) and you won't need to re-analyze the codeb
 2. **`src/content/` MDX + JSON** — per-item content with YAML frontmatter:
    - `projects/*.mdx` — "Earlier work" on `/experience`
    - `experience/*.mdx` — roles (body + frontmatter)
-   - `about/index.mdx` — bio (no page reads it)
    - `companies/*.json` — company logo row on `/experience`
 
 The facts in the MDX were migrated from the original Sanity CMS (a one-time export, not kept
@@ -152,7 +151,6 @@ order: number                 # 0 = current, grows downward
 # body: 2–4 sentence MDX below the ---
 ```
 
-**about/index.mdx** — `location: string`.
 **companies/\*.json** — `{ "name": string, "logo": string, "url": string, "order": number }`
 (only `name` is required).
 
