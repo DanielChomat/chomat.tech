@@ -14,17 +14,12 @@
             background: var(--frame);
         }
         & .phone-glass {
-            --text: var(--tile-ink);
-            --muted: var(--tile-muted);
-
             position: relative;
             display: block;
             height: 100%;
             overflow: hidden;
-            padding: var(--screen-pad);
             border-radius: calc(var(--phone-radius) - var(--phone-bezel));
             background: var(--screen);
-            color: var(--tile-ink);
             /* A bare <button> wrapper would otherwise bring the system font. */
             font-family: var(--font-sans);
             font-size: var(--screen-text-size, 0.875rem);
@@ -50,14 +45,18 @@
             --phone-height: 37.25rem;
             --phone-radius: 3.125rem;
             --phone-bezel: 0.6875rem;
-            --screen-pad: 3.5rem 1.25rem 1.25rem;
+            --screen-pad-top: 3.5rem;
+            --screen-pad-x: 1.25rem;
 
             @media (max-width: 45rem) {
                 --phone-width: 14.25rem;
                 --phone-height: 29.25rem;
                 --phone-radius: 2.5rem;
                 --phone-bezel: 0.5625rem;
-                --screen-pad: 2.875rem 0.9375rem 0.9375rem;
+                --screen-pad-top: 2.875rem;
+                --screen-pad-x: 0.9375rem;
+                --screen-pad-bottom: 0.9375rem;
+                --screen-result-size: 1.375rem;
                 --screen-text-size: 0.8125rem;
                 --screen-gap: 0.75rem;
                 --screen-value-size: 1.75rem;
@@ -68,34 +67,48 @@
         }
         & .phone-tile {
             --phone-width: 14.375rem;
+            /* Taller than the cropping window, so no bottom edge shows. */
+            --phone-height: 30rem;
             --phone-radius: 2.5rem;
             --phone-bezel: 0.5625rem;
-            --screen-pad: 2.875rem 1rem 3.75rem;
+            --screen-pad-top: 2.875rem;
+            --screen-pad-x: 1rem;
             --screen-title-size: 1.375rem;
             --screen-value-size: 1.75rem;
+            --screen-result-size: 1.5rem;
+            --trail-months-display: none;
             --island-top: 0.5625rem;
             --island-width: 4.5rem;
             --island-height: 1.375rem;
 
             @media (max-width: 45rem) {
                 --phone-width: 13.5rem;
-                --screen-pad: 2.625rem 0.875rem 3.75rem;
+                --screen-pad-top: 2.625rem;
+                --screen-pad-x: 0.875rem;
+                --screen-gap: 0.625rem;
+                --screen-title-size: 1.25rem;
             }
         }
         & .phone-cover {
             --phone-width: 18.75rem;
+            --phone-height: 34.5rem;
             --phone-radius: 3.125rem;
             --phone-bezel: 0.6875rem;
-            --screen-pad: 3.625rem 1.25rem 5.625rem;
-            --screen-value-size: 2.125rem;
-            --screen-result-size: 2.125rem;
+            --screen-pad-top: 3rem;
+            --screen-gap: 0.625rem;
+            --screen-pad-x: 1.25rem;
+            --screen-value-size: 1.875rem;
+            --screen-result-size: 1.875rem;
         }
         & .phone-not-found {
             --phone-width: 14.75rem;
             --phone-height: 28.625rem;
             --phone-radius: 2.875rem;
             --phone-bezel: 0.5625rem;
-            --screen-pad: 3.125rem 1rem 1rem;
+            --screen-pad-top: 3.125rem;
+            --screen-pad-x: 1rem;
+            --screen-pad-bottom: 1rem;
+            --trail-months-display: none;
             --screen-value-size: 1.75rem;
             --screen-result-size: 1.75rem;
             --island-top: 0.5625rem;
@@ -107,7 +120,9 @@
                 --phone-height: 21.5rem;
                 --phone-radius: 2.25rem;
                 --phone-bezel: 0.4375rem;
-                --screen-pad: 2.375rem 0.75rem 0.75rem;
+                --screen-pad-top: 2.375rem;
+                --screen-pad-x: 0.75rem;
+                --screen-pad-bottom: 0.75rem;
                 --screen-text-size: 0.75rem;
                 --screen-gap: 0.625rem;
                 --screen-title-size: 1.25rem;
@@ -120,15 +135,40 @@
             }
         }
 
-        /* ---------- screen ---------- */
+        /* ---------- screen ----------
+           Always the app's light look, whatever the site theme, so the colours
+           are literals. Each screen fills the glass and pads itself, which lets a
+           colour block run up behind the island. */
         & .app-screen {
             display: flex;
             flex-direction: column;
             gap: var(--screen-gap, 0.875rem);
+            min-height: 100%;
+            background: var(--screen-bg);
+            color: var(--text);
 
             /* display: flex would otherwise beat the attribute. */
             &[hidden] {
                 display: none;
+            }
+            &[data-app="dph-hned"] {
+                --screen-bg: #fff;
+                --text: #1c1c1e;
+            }
+            &[data-app="evens"] {
+                --screen-bg: #faf5ed;
+                --text: #201712;
+                --muted: #514740;
+
+                padding: var(--screen-pad-top) var(--screen-pad-x) var(--screen-pad-bottom, 1.25rem);
+            }
+            &[data-app="patrin"] {
+                --screen-bg: #f6f8f5;
+                --text: #121a15;
+                --trail-pad: var(--screen-pad-top) var(--screen-pad-x) 0.875rem;
+                --trail-radius: 0 0 1.5rem 1.5rem;
+                --trail-label-size: var(--screen-text-size, 0.875rem);
+                --trail-figure-size: var(--screen-value-size, 2.25rem);
             }
         }
         & .phone-animated .app-screen {
@@ -141,35 +181,121 @@
             font-weight: 600;
             line-height: 1.2;
         }
-        & :is(.screen-field, .screen-card) {
-            display: flex;
-            flex-direction: column;
-            border-radius: 0.75rem;
-        }
-        & .screen-field {
-            padding: var(--screen-box-pad, 0.875rem 1rem);
-            background: var(--field);
-        }
-        & .screen-card {
-            gap: 0.125rem;
-            padding: var(--screen-box-pad, 1rem);
-        }
-        & .screen-label {
-            color: var(--tile-muted);
-        }
         & .screen-value {
             font-size: var(--screen-value-size, 2.25rem);
-            font-weight: 600;
             line-height: 1.15;
             white-space: nowrap;
         }
-        /* The two VAT results sit a step below the typed price. */
-        & .app-screen[data-app="dph-hned"] .screen-card .screen-value {
-            font-size: var(--screen-result-size, 1.375rem);
+
+        /* ---------- DPH Hned: net, price and gross on the colour block ---------- */
+        & .screen-block {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.25rem;
+            padding: var(--screen-pad-top) var(--screen-pad-x) 0.875rem;
+            border-radius: 0 0 2.25rem 2.25rem;
+            background: #6155f5;
+            color: #fff;
+
+            & .screen-title {
+                align-self: flex-start;
+                font-weight: 700;
+            }
         }
-        & .screen-chart {
-            width: 100%;
-            height: auto;
+        /* Hollow means without VAT, filled means with it. */
+        & .screen-tag {
+            padding: 0 0.625rem;
+            border: 0.09375rem solid #fff;
+            border-radius: 9999rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+        }
+        & .screen-tag-filled {
+            background: #fff;
+            color: #6155f5;
+        }
+        & .screen-result {
+            font-size: var(--screen-result-size, 1.75rem);
+            font-weight: 700;
+            line-height: 1.15;
+            white-space: nowrap;
+        }
+        /* A pill on the thin line that joins the price to each result. */
+        & .screen-delta {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-self: stretch;
+            padding-block: 0.25rem;
+            font-weight: 600;
+
+            &::before {
+                content: "";
+                position: absolute;
+                inset-block: 0;
+                left: 50%;
+                translate: -50% 0;
+                width: 0.125rem;
+                background: rgb(255 255 255 / 0.45);
+            }
+            & > span {
+                position: relative;
+                padding: 0 0.625rem;
+                border-radius: 9999rem;
+                /* White 16% over the block, opaque so the line stops behind it. */
+                background: #7a70f7;
+            }
+        }
+        & .screen-field {
+            align-self: stretch;
+            padding: var(--screen-box-pad, 0.625rem 0.875rem);
+            border-radius: 1.25rem;
+            background: #fff;
+            color: #1c1c1e;
+            text-align: right;
+        }
+        & .screen-rate {
+            display: flex;
+            align-self: center;
+            gap: 0.125rem;
+            padding: 0.1875rem;
+            border-radius: 9999rem;
+            background: rgb(97 85 245 / 0.12);
+
+            & > span {
+                display: grid;
+                place-items: center;
+                min-width: 3rem;
+                padding: 0.375rem;
+                border-radius: 9999rem;
+            }
+            & > .screen-rate-selected {
+                background: #6155f5;
+                color: #fff;
+                font-weight: 600;
+            }
+            & svg {
+                width: 1.125em;
+                height: 1.125em;
+            }
+        }
+
+        /* ---------- Evens and Patrin ---------- */
+        & .screen-card {
+            display: flex;
+            flex-direction: column;
+            gap: 0.125rem;
+            padding: var(--screen-box-pad, 1rem);
+            border-radius: 0.75rem;
+            background: #ffe6d6;
+
+            & .screen-value {
+                font-weight: 600;
+            }
+        }
+        & .screen-label {
+            color: var(--muted);
         }
         & .screen-rows {
             display: flex;
@@ -177,23 +303,47 @@
             gap: var(--screen-gap, 0.875rem);
             padding: 0.375rem 0.125rem;
         }
+        & .app-screen[data-app="patrin"] .screen-rows {
+            margin-inline: var(--screen-pad-x);
+            padding: 0.75rem;
+            border-radius: 0.75rem;
+            background: #fff;
+        }
         & .screen-row {
             display: flex;
             justify-content: space-between;
             gap: 0.625rem;
         }
+        /* Large bold text: white on the Evens accent passes only at this size. */
         & .screen-action {
-            padding: 0.8125rem;
+            padding: 0.6875rem;
             border-radius: 0.75rem;
-            background: var(--tile-ink);
-            color: var(--screen);
-            font-weight: 600;
+            background: #d3603b;
+            color: #fff;
+            font-size: 1.1875rem;
+            font-weight: 700;
             text-align: center;
+        }
+
+        /* Smaller phones drop detail: the rate control first, then the VAT pills
+           (and Patrin's rows on the smallest tile). */
+        & :is(.phone-tile, .phone-not-found) .screen-rate {
+            display: none;
+        }
+        @media (max-width: 45rem) {
+            & :is(.phone-tile, .phone-not-found) .screen-delta {
+                display: none;
+            }
+            & .phone-tile .app-screen[data-app="patrin"] .screen-rows {
+                display: none;
+            }
         }
 
         /* ---------- app icon ----------
            --app-icon-size is read with a fallback and never declared here, so any
-           ancestor can set it. The background comes from the .fill-* class. */
+           ancestor can set it. The apps' brand colours are fixed; partners-bank
+           takes its background from .fill-lilac. The faint inner ring keeps an
+           icon visible on its own fill. */
         & .app-icon {
             display: grid;
             flex: none;
@@ -201,18 +351,29 @@
             width: var(--app-icon-size, 5.25rem);
             height: var(--app-icon-size, 5.25rem);
             border-radius: calc(var(--app-icon-size, 5.25rem) * 0.24);
-            font-size: calc(var(--app-icon-size, 5.25rem) * 0.476);
-            font-weight: 700;
-            line-height: 1;
+            box-shadow: inset 0 0 0 1px color-mix(in srgb, currentcolor 35%, transparent);
 
+            /* Artwork that carries its own margins fills the icon. */
             & svg {
-                width: 52%;
-                height: 52%;
+                width: 100%;
+                height: 100%;
             }
         }
-        & .app-icon-patrin svg {
-            width: 48%;
-            height: 48%;
+        & :is(.app-icon-evens, .app-icon-partners-bank) svg {
+            width: 52%;
+            height: 52%;
+        }
+        & .app-icon-dph-hned {
+            background: #6155f5;
+            color: #fff;
+        }
+        & .app-icon-evens {
+            background: #ffe6d6;
+            color: #a43214;
+        }
+        & .app-icon-patrin {
+            background: #1f5a41;
+            color: #d8eede;
         }
 
         /* ---------- QR code: white with dark ink in both themes ---------- */
