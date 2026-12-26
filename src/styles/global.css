@@ -4,13 +4,13 @@
    Type:    Geist Sans
    Color:   OKLCH "Daylight" / "Night shift" (tokens.css)
    Sizing:  rem-first (1rem = 16px). 1px hairlines stay px.
-   Cascade: @layer reset → base → components → utilities.
+   Cascade: @layer reset → base → components.
    Each partial declares its own @layer membership; this file
    only declares the layer order and imports the partials in
    that order. Vite inlines every @import at build time.
    ───────────────────────────────────────────────────────── */
 
-@layer reset, base, components, utilities;
+@layer reset, base, components;
 
 /* Fonts — self-hosted via @fontsource-variable. */
 @import "@fontsource-variable/geist/wght.css";
@@ -24,4 +24,3 @@
 @import "./components/shell.css";       /* @layer components */
 @import "./components/phone.css";       /* @layer components */
 @import "./components/transitions.css"; /* @layer components */
-@import "./utilities.css";              /* @layer utilities  */

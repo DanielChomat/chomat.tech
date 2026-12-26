@@ -39,10 +39,6 @@ export const SITE = {
             "Senior React Native engineer. Six years across fintech, healthcare, and startups.",
         ogLocale: "Czechia, he/him",
     },
-    // Read by og.png.ts only.
-    hero: {
-        name: "Daniel Chomat",
-    },
     shell: {
         brand: "chomat.tech",
         brandAriaLabel: "chomat.tech home",

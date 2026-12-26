@@ -48,9 +48,9 @@ Updated 2026-06-01.
       `:has()`, dynamic viewport units (`100dvh`).
 - [ ] **Mobile widths** — iPhone SE (375 px) and a large Android. Watch
       for horizontal scroll, sticker overflow, capsule-nav cramping.
-- [ ] **Keyboard-only tab-through** every page — NavCapsule, MobileMenu,
-      ThemeToggle, SoundToggle, every link. Focus rings should be
-      visible at every stop.
+- [ ] **Keyboard-only tab-through** every page — site nav and its menu
+      (below 66rem), theme toggle, hero name and app picker, 404 phone,
+      every link. Focus rings should be visible at every stop.
 - [ ] **Dark mode every page, every section** — toggle once to confirm
       no flash on reload (the `BaseLayout` bootstrap script handles this,
       but verify after deploy).

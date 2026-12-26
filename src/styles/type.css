@@ -1,5 +1,4 @@
-/* Type scale + v3 overrides + color helpers. The .t-* classes belong to the old
-   components; new pages use .display / .heading-1 / .heading-2 / .lede.
+/* Type scale: .display, .heading-1, .heading-2, .lede and .num.
    Everything sits under a single .wf block via native nesting.
    Loaded into @layer base. */
 
@@ -44,65 +43,5 @@
             }
         }
         & .num { font-variant-numeric: tabular-nums; }
-
-        & .t-heading {
-            font-size: clamp(1.5rem, 4vw, 1.75rem);
-            line-height: 1.1;
-            font-weight: 500;
-            margin: 0;
-            overflow-wrap: break-word;
-            text-wrap: balance;
-        }
-        & .t-title {
-            font-size: 1.0625rem;
-            line-height: 1.2;
-            font-weight: 500;
-            margin: 0;
-            overflow-wrap: break-word;
-        }
-        & .t-body {
-            font-size: 0.875rem;
-            line-height: 1.5;
-            font-weight: 400;
-            color: var(--text);
-            margin: 0;
-            overflow-wrap: break-word;
-
-            & > p {
-                margin: 0;
-            }
-            & > p + p {
-                margin-top: 0.75em;
-            }
-        }
-        & .t-small {
-            font-size: 0.8125rem;
-            color: var(--muted);
-            /* Year ranges, interval counters, and the Companies strip date/count
-               all render through .t-small — keep their digits fixed-width so the
-               columns don't jiggle as glyphs change. */
-            font-variant-numeric: tabular-nums;
-        }
-        /* V3 type overrides */
-        &.v3 {
-            & .t-mega {
-                /* Floor lowered to 2rem so "Daniel Chomat*" fits the hero on
-                   ~320px-wide phones (Geist medium needs ~3rem of real estate
-                   per char × 13 chars; the 14vw curve takes over above 230px).
-                   Max is parameterised via --t-mega-max so individual pages can
-                   bump the cap without rewriting the clamp — V4bHero sets 10rem
-                   (160px) on the homepage, the v3 default of 8.25rem (132px)
-                   stays put for /experience and /404. */
-                font-size: clamp(2rem, 14vw, var(--t-mega-max, 8.25rem));
-                line-height: 0.86;
-                font-weight: 500;
-                margin: 0;
-                overflow-wrap: break-word;
-                text-wrap: balance;
-            }
-        }
-
-        /* Color helpers */
-        & .muted { color: var(--muted); }
     }
 }
