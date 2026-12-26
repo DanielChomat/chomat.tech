@@ -87,7 +87,7 @@ scoped `<style>` block under a class name.
 - Commit subjects are imperative (`fix: …`, `feat: …`, `refine: …`).
 - No `--amend` on commits already pushed to origin — this repo
   squash-merges, so adding a new commit is the right move.
-- `Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>` trailer
+- A `Co-Authored-By:` trailer naming the model that did the work is
   present on agent-authored commits.
 
 ### 8. Build & type gates

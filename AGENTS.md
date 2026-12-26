@@ -54,9 +54,8 @@ src/
 ├── content/
 │   ├── projects/*.mdx     one project per file (/experience "Earlier work")
 │   ├── experience/*.mdx   one role per file (Partners Bank has two, one per stint)
-│   ├── companies/*.json   logo-row data
-│   └── about/index.mdx    bio (no page reads it)
-├── content.config.ts      Zod schemas for projects/experience/companies/about
+│   └── companies/*.json   logo-row data
+├── content.config.ts      Zod schemas for projects/experience/companies
 ├── data/
 │   ├── site.ts            site-level prose (hero, sections, contact, footer, page copy, 404)
 │   ├── apps.ts            the apps I build (name, status, tint, links, blurbs)
@@ -196,7 +195,7 @@ Decorative SVGs get `aria-hidden="true"` and `focusable="false"`.
 
 ## Content & data
 
-- **Project / experience / company / about content** lives in Content
+- **Project / experience / company content** lives in Content
   Collections under `src/content/`. Validated by Zod schemas in
   `src/content.config.ts` (the legacy
   `src/content/config.ts` was removed in v6 — see "Stack at a glance").
