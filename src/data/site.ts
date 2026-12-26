@@ -86,7 +86,7 @@ export const SITE = {
         caseStudyLabel: "Case study",
         bank: {
             title: "Partners\u00a0Bank app",
-            logoName: "Partners Bank",
+            logoName: "Partners\u00a0Bank",
             body: "Helped build the first Czech app-only bank, then came back to ship the next version.",
             meta: "React\u00a0Native, my day job. Shipped.",
             link: { label: "The story", href: "/experience#partners-bank" },
@@ -143,7 +143,7 @@ export const SITE = {
         meta: {
             title: "Experience — Daniel Chomat",
             description:
-                "Front-end first, React\u00a0Native next, across agency work, fintech, healthcare and my own clients.",
+                "Front-end first, React Native next, across agency work, fintech, healthcare and my own clients.",
         },
         heading: "Where my time went",
         intro: "Front-end first, React\u00a0Native next, across agency work, fintech, healthcare and my own clients.",
