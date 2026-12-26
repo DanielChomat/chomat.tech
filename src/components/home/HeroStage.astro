@@ -268,8 +268,9 @@ const lines = name
         all: unset;
         position: absolute;
         cursor: pointer;
-        /* Read here: the icon's fill class re-points --text to dark ink. */
+        /* Read here: a fill class on the icon would re-point --text. */
         --ring: var(--text);
+        border-radius: calc(var(--app-icon-size, 5.25rem) * 0.24);
 
         &:nth-of-type(1) {
             top: 3.75rem;
@@ -313,6 +314,11 @@ const lines = name
         }
         &:is(:focus-visible, [aria-pressed="true"]) :global(.app-icon) {
             outline-color: var(--ring);
+        }
+        /* The ring crosses the disc and the page: a page-coloured band behind
+           it keeps it visible on every app fill. */
+        &:is(:focus-visible, [aria-pressed="true"]) {
+            box-shadow: 0 0 0 0.625rem var(--bg);
         }
         /* The ring alone already marks the pressed one, so focus needs its own cue. */
         &:focus-visible :global(.app-icon) {

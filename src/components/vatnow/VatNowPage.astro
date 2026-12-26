@@ -5,6 +5,7 @@ import type { ImageMetadata } from "astro";
 import badgeCs from "../../assets/vatnow/badge-cs.svg";
 import badgeEn from "../../assets/vatnow/badge-en.svg";
 import icon from "../../assets/vatnow/icon.png";
+import { APPS } from "../../data/apps.ts";
 import { VATNOW, VATNOW_APP_ID, VATNOW_STORE_URL, type VatNowLang } from "../../data/vatnow";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Chapter from "../case-study/Chapter.astro";
@@ -21,6 +22,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = VATNOW[lang];
+const { tint } = APPS.find(({ id }) => id === "dph-hned")!;
 const { shell } = t;
 // Apple's official artwork: don't edit the files, and keep one badge on the page.
 const badge = lang === "cs" ? badgeCs : badgeEn;
@@ -94,7 +96,7 @@ const alternates = [
             <p>{t.mistake.body}</p>
             <Figure
                 slot="figure"
-                tint="butter"
+                tint={tint}
                 rows={[
                     { label: t.mistake.rightLabel, value: t.mistake.right },
                     { label: t.mistake.wrongLabel, value: t.mistake.wrong },
@@ -137,7 +139,7 @@ const alternates = [
 
         <Chapter title={t.countriesHeading}>
             <p>{t.countriesNote}</p>
-            <Figure slot="figure" tint="butter" items={t.countries} />
+            <Figure slot="figure" tint={tint} items={t.countries} />
         </Chapter>
 
         <Chapter title={t.privacyHeading}>
@@ -177,9 +179,9 @@ const alternates = [
             width: auto;
             height: 3rem;
         }
-        /* The badge sits on the pastel cover, so the ring is the dark tile ink. */
+        /* The badge sits on the app-filled cover: --text is that fill's ink. */
         &:focus-visible {
-            outline: 0.125rem solid var(--tile-ink);
+            outline: 0.125rem solid var(--text);
             outline-offset: 0.1875rem;
         }
     }

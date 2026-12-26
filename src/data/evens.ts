@@ -15,6 +15,8 @@ type Chapter = {
     };
 };
 
+const tint = APPS.find(({ id }) => id === "evens")?.tint;
+
 const CHAPTERS: readonly Chapter[] = [
     {
         title: "Paying back is the point",
@@ -22,7 +24,7 @@ const CHAPTERS: readonly Chapter[] = [
             "Evens works out the fewest payments that settle the group. For each one it shows a QR code your banking app can scan.",
             "Czech accounts get the SPAYD format and euro accounts get EPC.",
         ],
-        figure: { tint: "mint", qr: true },
+        figure: { tint, qr: true },
     },
     {
         title: "Crowns and euros on one trip",
@@ -43,7 +45,7 @@ const CHAPTERS: readonly Chapter[] = [
             "Everyone’s phone stays in sync, and changes made offline are sent once you’re back online.",
         ],
         figure: {
-            tint: "mint",
+            tint,
             items: ["Open the invite", "Add expenses", "See who owes", "Scan and pay"],
         },
     },

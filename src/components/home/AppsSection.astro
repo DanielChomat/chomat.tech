@@ -34,13 +34,17 @@ const SPANS: Record<AppId, string> = {
                     )}
                     {id === "patrin" && (
                         <div class="visual" aria-hidden="true">
-                            <svg class="chart" viewBox="0 0 320 150" fill="none" aria-hidden="true" focusable="false">
+                            <svg class="trail" viewBox="0 0 320 150" fill="none" aria-hidden="true" focusable="false">
                                 <path
-                                    d="M2 128C40 122 52 104 84 106S130 76 162 80S214 44 246 50S296 16 318 12"
-                                    stroke="currentcolor"
-                                    stroke-width="3.5"
-                                    stroke-linecap="round"
+                                    class="trail-dots"
+                                    d="M6 140C48 136 66 118 108 118S160 96 198 94S250 62 286 52"
                                 />
+                                <g transform="translate(286 52) rotate(24) scale(1.8)">
+                                    <path class="leaf-month" d="M0 -4C-8.5 -8 -9 -17.5 0 -27Z" />
+                                    <path class="leaf-past" d="M0 -4C8.5 -8 9 -17.5 0 -27Z" />
+                                    <path class="leaf-veins" d="M0 -2V-21M0 -9.5L3.6 -13M0 -13.5L-3.4 -17" />
+                                    <path class="leaf-stem" d="M0 0V-5" />
+                                </g>
                             </svg>
                         </div>
                     )}
@@ -134,9 +138,44 @@ const SPANS: Record<AppId, string> = {
             height: 13.75rem;
         }
     }
-    .chart {
+    /* Patrin's trail band colours; yellow marks this month only. */
+    .trail {
+        --trail-line: #1f5a41;
+        --trail-month: #f4b400;
+        --trail-past: #1f5a41;
+        --trail-stem: #1f5a41;
+
         width: 100%;
         height: auto;
+        overflow: visible;
+    }
+    :global(html[data-theme="dark"]) .trail {
+        --trail-line: #b5dcc6;
+        --trail-month: #f7c545;
+        --trail-past: #8fcfab;
+        --trail-stem: #f7c545;
+    }
+    .trail-dots {
+        stroke: var(--trail-line);
+        stroke-width: 4;
+        stroke-linecap: round;
+        stroke-dasharray: 0 10;
+    }
+    .leaf-month {
+        fill: var(--trail-month);
+    }
+    .leaf-past {
+        fill: var(--trail-past);
+    }
+    .leaf-veins {
+        stroke: var(--app-patrin);
+        stroke-width: 1.1;
+        stroke-linecap: round;
+    }
+    .leaf-stem {
+        stroke: var(--trail-stem);
+        stroke-width: 1.8;
+        stroke-linecap: round;
     }
 
     /* A window flush with the tile's bottom edge; phones get a shorter, cropping one. */
