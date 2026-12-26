@@ -35,6 +35,7 @@ export const GET: APIRoute = async () => {
                 style: {
                     width: "100%",
                     height: "100%",
+                    boxSizing: "border-box",
                     display: "flex",
                     flexDirection: "column",
                     justifyContent: "space-between",
@@ -67,7 +68,7 @@ export const GET: APIRoute = async () => {
                                             fontSize: 36,
                                             color: MUTED,
                                             fontWeight: 400,
-                                            maxWidth: "900px",
+                                            maxWidth: "880px",
                                             lineHeight: 1.3,
                                         },
                                         children: SITE.meta.ogTagline,
