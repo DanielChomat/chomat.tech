@@ -2,8 +2,8 @@
 
 @layer reset {
     /* Universal box-sizing so width: 100% + padding never overflows the
-       container. Without this .page-body and other padded blocks end up
-       wider than their flex parent on narrow viewports. */
+       container. Without this .wrap and other padded blocks end up
+       wider than their parent on narrow viewports. */
     *,
     *::before,
     *::after {

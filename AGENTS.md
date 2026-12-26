@@ -59,7 +59,7 @@ src/
 │   ├── patrin.ts          prose and the waitlist setting for /patrin
 │   ├── vatnow.ts          cs + en prose for /vatnow and /vatnow/en
 │   ├── qr.ts              decorative QR pattern (encodes nothing)
-│   └── format.ts          formatShortInterval, formatList, TILE_TINTS, fillClass
+│   └── format.ts          formatShortInterval, formatPlatformLine, formatList, TILE_TINTS, fillClass
 ├── layouts/
 │   └── BaseLayout.astro   <html>, <head>, theme-color metas, viewport, theme bootstrap
 ├── pages/
@@ -150,8 +150,8 @@ bottom of each `.astro` file. The design system lives in `src/styles/`.
   consistency (`"Menlo"`, not `Menlo`).
 - Border-radius pill shape uses `9999rem`, not `999px` (rem-first).
 - iOS Safari chrome bands: two `<meta name="theme-color">` tags gated by
-  `prefers-color-scheme` — light `#f7f9fc`,
-  dark `#10131e` (hex approximations of each theme's `--bg`). Small scripts in
+  `prefers-color-scheme` — light `#f7f9fd`,
+  dark `#10131e` (the sRGB hex of each theme's `--bg`). Small scripts in
   `BaseLayout` and `ThemeToggle` sync them to the resolved `data-theme`. Pair with `viewport-fit=cover`; fixed UI uses
   `env(safe-area-inset-{top,bottom})`.
 
@@ -171,7 +171,8 @@ Prefer the correct element over a `<div>` with classes:
 - `<ul>/<li>` for lists of items (app tiles, jobs, company logos, menu links).
 - `<button type="button">` for interactive controls (theme toggle, menu
   trigger) — never a styled `<div>`. Expose state via `aria-pressed` /
-  `aria-expanded`.
+  `aria-expanded`. Exception: a toggle whose label names the target state (the
+  theme toggle's "Switch to … theme") does not use `aria-pressed`.
 - `<a href="…">` for navigation. If something *looks* clickable, it should be
   a real anchor or button — no inert `<span>` masquerading as a link.
 
@@ -198,6 +199,10 @@ Decorative SVGs get `aria-hidden="true"` and `focusable="false"`.
 - Project frontmatter: `status`, `kind`, `tech[]`,
   `bentoSize`, `featured`, `startDate`/`endDate`, `sticker.{tone,text}`,
   `homeLabel`, `earlierLabel`, `year`. See `src/content.config.ts`.
+- Experience frontmatter: `company`, `title`, `intervals[]`, `location`,
+  `tech[]`, `nda`, `summary`, `heading`, `roleLine`, `homeRole`, `lead`,
+  `tile`, `tint`, `order`. `summary`, `roleLine`, `lead` and `tile` are
+  required, as are `company`, `title` and `intervals`.
 
 ---
 

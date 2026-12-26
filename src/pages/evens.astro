@@ -8,6 +8,7 @@ import Footer from "../components/shell/Footer.astro";
 import SiteNav from "../components/shell/SiteNav.astro";
 import { APPS } from "../data/apps.ts";
 import { EVENS } from "../data/evens.ts";
+import { formatPlatformLine } from "../data/format.ts";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const app = APPS.find(({ id }) => id === "evens")!;
@@ -16,7 +17,7 @@ const app = APPS.find(({ id }) => id === "evens")!;
 <BaseLayout title={EVENS.meta.title} description={EVENS.meta.description}>
     <SiteNav slot="header" />
     <main id="main" class="wrap">
-        <Cover app={app.id} title={app.name} lede={app.oneLiner} state={`${app.platform}. ${app.statusLabel}.`} />
+        <Cover app={app.id} title={app.name} lede={app.oneLiner} state={formatPlatformLine(app)} />
         {
             EVENS.chapters.map(({ title, paragraphs, figure }) => (
                 <Chapter title={title}>

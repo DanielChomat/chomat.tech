@@ -12,10 +12,10 @@ local pass can catch first.
 
 ## Scope
 
-The current branch's diff against `V2-redesign`:
+The current branch's diff against `master`:
 
 ```bash
-git diff "$(git merge-base HEAD V2-redesign)"..HEAD
+git diff "$(git merge-base HEAD origin/master)"..HEAD
 ```
 
 If the user passes a PR number, fetch its diff via
@@ -29,28 +29,22 @@ AGENTS.md: "Prefer the correct element over a `<div>` with classes."
 CodeRabbit reliably catches:
 
 - `<div>` wrappers around lists of links → should be
-  `<nav aria-label="…">`. Historical examples on this repo (verify
-  against current code before quoting them at the user — these
-  files have evolved):
-  - The mobile menu dropdown panel (was `<div>`, now `<nav>`).
-  - The `/experience` breadcrumb row (was `<div class="exp-crumbs">`).
-  - The `/experience` timeline jump-nav (was `<aside>`).
+  `<nav aria-label="…">`.
 - `<div>` wrappers around content items that should be `<article>`
-  (projects, experience chapters, contact cards).
+  (app tiles, experience entries).
 - Section headings that should be `<h2>` not `<h3>` (the homepage
   Experience cards' company name is `<h3>` — that one's correct
   because the section header is `<h2>`).
 - Buttons that should be `<button type="button">` not styled
-  `<div>`s; expose state via `aria-pressed` / `aria-expanded`.
+  `<div>`s; expose state via `aria-pressed` / `aria-expanded` (except
+  a toggle whose label names the target state, like the theme toggle).
 
 ### 2. Accessibility on visually-collapsed text
 
 If any text uses `display: none` or `visibility: hidden` at the
 mobile breakpoint, the surrounding interactive element needs an
 explicit `aria-label` so screen readers still announce the
-destination. CodeRabbit caught this on `.exp-crumb-home` — the home
-label is hidden on mobile, so the anchor needs
-`aria-label={copy.homeCrumb}`.
+destination.
 
 Also: decorative glyphs (←, ↓, ✕, →) inside interactive elements
 should have `aria-hidden="true"` so they're not double-announced.
@@ -59,8 +53,7 @@ should have `aria-hidden="true"` so they're not double-announced.
 
 When a nav exposes "which item is current," the active link should
 carry `aria-current` — `"page"` for cross-page nav, `"true"` for
-in-page jump nav (like `/experience`'s timeline). CodeRabbit caught
-this on the `.exp-jumpnav-link.current`.
+in-page jump nav.
 
 ### 4. rem-first sizing
 
@@ -68,12 +61,9 @@ Per AGENTS.md, the only legitimate `px` are:
 
 - `1px` hairline borders.
 - Box-shadow offsets.
-- JS-internal pixels in `IntersectionObserver` rootMargin.
-- Sub-pixel decoration values inside SVG data URIs.
+- JS-measured pixels passed to CSS (theme reveal in `ThemeToggle`).
 
-CodeRabbit flagged `1.2px` / `1px` on the mobile-menu hamburger
-bars; both got converted to rem. Scan the diff for any other px
-values that aren't on the allowed list.
+Scan the diff for any other px values that aren't on the allowed list.
 
 ### 5. Inline `style=""` attributes
 
@@ -84,13 +74,11 @@ scoped `<style>` block under a class name.
 ### 6. CodeRabbit-specific anti-patterns
 
 - **`<aside>` for in-page navigation lists.** `<aside>` is a
-  *complementary* landmark; in-page jump nav should be `<nav>`. The
-  `/experience` timeline got flagged for this.
+  *complementary* landmark; in-page jump nav should be `<nav>`.
 - **`@media (max-width: var(--bp))`.** No browser supports CSS
   custom properties inside `@media` conditions. Don't ship this.
-- **Tablet breakpoint added without strong reason.** This repo uses
-  a single mobile breakpoint at `45rem`. Any new
-  `@media (min-width: …rem)` outside that one needs justification.
+- **Breakpoint added without strong reason.** This repo uses
+  `45rem` and the documented `66rem`. Any other needs justification.
 
 ### 7. PR workflow checks
 
@@ -156,21 +144,20 @@ Easy to miss in copy and class names but cheap to fix:
   brand names that shouldn't break (`React&nbsp;Native`,
   `Partners&nbsp;Bank` if it ever wraps oddly).
 - `text-wrap: balance` on headings — prevents lonely-word widows
-  on the last line. Already worth applying to `.t-mega`,
-  `.t-heading`, and section heading splits if not already.
+  on the last line. `.heading-1`, `.heading-2` and `.tile-title`
+  already have it.
 - `font-variant-numeric: tabular-nums` on columns of numbers
-  (year columns in /experience, the IGIC mini-UI numbers).
+  (`.num`: years on /experience, figure rows).
 - Loading/progress strings end with `…`: "Loading…", "Saving…".
 
 ### 12. Image dimensions (CLS prevention)
 
-When any `<img>` ships (e.g., when the Placeholder is replaced
-with real art):
+When any `<img>` ships (e.g., store badges and screenshots):
 
 - Explicit `width` and `height` attributes — prevents Cumulative
   Layout Shift.
 - Below-the-fold images: `loading="lazy"`.
-- Above-the-fold (hero, featured Now): `fetchpriority="high"` and
+- Above-the-fold (hero, case-study cover): `fetchpriority="high"` and
   consider preloading.
 - Astro's `<Image>` component handles most of this; flag any raw
   `<img>` tags in the diff that don't.
@@ -190,16 +177,14 @@ Cheap one-time adds that the design system doesn't already have:
 
 - No layout-reading APIs (`getBoundingClientRect`, `offsetWidth`,
   `offsetHeight`, `scrollTop`) inside render or rAF without
-  batching. The existing IntersectionObserver pattern in
-  `NavCapsule.astro` and `MobileMenu.astro` is the right model.
-- Critical fonts (Geist Variable, Geist Mono Variable) should be
+  batching.
+- Critical fonts (Geist Variable) should be
   preloaded with `<link rel="preload" as="font" type="font/woff2"
   crossorigin>` and have `font-display: swap` set. Check the
   Astro-emitted `<head>` once before shipping a typography change.
 - For any future large list (>50 items), virtualize with
   `content-visibility: auto` or a virtualization helper. The
-  current homepage tops out at ~12 projects so this is forward-
-  looking.
+  current lists are a handful of items, so this is forward-looking.
 
 ### 15. CodeRabbit timing
 

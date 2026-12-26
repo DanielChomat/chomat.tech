@@ -21,6 +21,7 @@ const { lostPage, shell } = SITE;
                 type="button"
                 class="lost-phone"
                 aria-label={lostPage.phoneButtonLabel}
+                data-announce={lostPage.screenAnnouncement}
                 disabled
             >
                 <PhoneFrame size="not-found" animated>
@@ -33,6 +34,9 @@ const { lostPage, shell } = SITE;
             </button>
             <span aria-hidden="true">4</span>
         </div>
+
+        {/* Filled on tap: the phone's screens sit inside a labelled button. */}
+        <p class="lost-status" aria-live="polite"></p>
 
         <h1 class="lost-heading">{lostPage.heading}</h1>
         <p class="lede">{lostPage.body}</p>
@@ -56,7 +60,9 @@ const { lostPage, shell } = SITE;
 <script>
     const phone = document.querySelector<HTMLButtonElement>(".lost-phone");
 
-    if (phone) {
+    const status = document.querySelector<HTMLElement>(".lost-status");
+
+    if (phone && status) {
         const screens = Array.from(phone.querySelectorAll<HTMLElement>(".app-screen"));
 
         phone.addEventListener("click", () => {
@@ -64,6 +70,8 @@ const { lostPage, shell } = SITE;
             screens.forEach((screen, index) => {
                 screen.hidden = index !== next;
             });
+            const name = screens[next]?.querySelector(".screen-title")?.textContent;
+            status.textContent = `${phone.dataset.announce} ${name}`;
         });
         phone.disabled = false;
     }
@@ -104,6 +112,15 @@ const { lostPage, shell } = SITE;
     .lost-phone:focus-visible {
         outline: 0.1875rem solid var(--text);
         outline-offset: 0.375rem;
+    }
+    .lost-status {
+        position: absolute;
+        width: 0.0625rem;
+        height: 0.0625rem;
+        margin: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
     }
     .lost-heading {
         margin: 1.75rem 0 0;

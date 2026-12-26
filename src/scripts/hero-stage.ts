@@ -11,6 +11,9 @@ const initHero = (hero: Hero): void => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let timer: number | undefined;
     let picked = false;
+    // Rotation also holds while the pointer or keyboard focus is on the hero.
+    let hovered = hero.matches(":hover");
+    let focused = hero.contains(document.activeElement);
 
     const showNext = (): void => {
         const current = picks.findIndex((pick) => pick.getAttribute("aria-pressed") === "true");
@@ -21,7 +24,7 @@ const initHero = (hero: Hero): void => {
     // Restarts from scratch, so a returning tab gets a full interval.
     const syncRotation = (): void => {
         window.clearInterval(timer);
-        if (picked || reducedMotion.matches || document.hidden) return;
+        if (picked || hovered || focused || reducedMotion.matches || document.hidden) return;
         timer = window.setInterval(showNext, ROTATE_MS);
     };
 
@@ -35,6 +38,21 @@ const initHero = (hero: Hero): void => {
 
     nameButton?.addEventListener("click", () => {
         nameButton.setAttribute("aria-pressed", String(hero.classList.toggle("is-egg")));
+    });
+
+    const setHovered = (next: boolean): void => {
+        hovered = next;
+        syncRotation();
+    };
+    const setFocused = (next: boolean): void => {
+        focused = next;
+        syncRotation();
+    };
+    hero.addEventListener("pointerenter", () => setHovered(true));
+    hero.addEventListener("pointerleave", () => setHovered(false));
+    hero.addEventListener("focusin", () => setFocused(true));
+    hero.addEventListener("focusout", ({ relatedTarget }) => {
+        setFocused(relatedTarget instanceof Node && hero.contains(relatedTarget));
     });
 
     reducedMotion.addEventListener("change", syncRotation);

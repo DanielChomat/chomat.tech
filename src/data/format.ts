@@ -11,6 +11,10 @@ const shortEnd = (end: Date | "present"): string =>
 export const formatShortInterval = (iv: Interval): string =>
     `${year(iv.start)}–${shortEnd(iv.end)}`;
 
+/** "SwiftUI for iPhone. Coming soon." */
+export const formatPlatformLine = (app: { platform: string; statusLabel: string }): string =>
+    `${app.platform}. ${app.statusLabel}.`;
+
 const listFormat = new Intl.ListFormat("en-GB");
 
 /** "A, B and C". */

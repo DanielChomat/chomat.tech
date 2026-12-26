@@ -11,9 +11,7 @@ type Props = {
     current?: string;
     /** null hides it, for pages without a contact section. */
     cta?: Link | null;
-    brand?: string;
     brandAriaLabel?: string;
-    brandHref?: string;
     menuLabel?: string;
     themeToDarkLabel?: string;
     themeToLightLabel?: string;
@@ -24,9 +22,7 @@ const {
     navAriaLabel = SITE.shell.pageNavAriaLabel,
     current,
     cta = SITE.shell.cta,
-    brand = SITE.shell.brand,
     brandAriaLabel = SITE.shell.brandAriaLabel,
-    brandHref = "/",
     menuLabel = SITE.shell.menuLabel,
     themeToDarkLabel,
     themeToLightLabel,
@@ -34,7 +30,7 @@ const {
 ---
 
 <header class="wrap site-nav">
-    <a class="site-logo" href={brandHref} aria-label={brandAriaLabel}>{brand}</a>
+    <a class="site-logo" href="/" aria-label={brandAriaLabel}>{SITE.shell.brand}</a>
     <nav class="site-menu" aria-label={navAriaLabel} data-site-menu>
         <button
             type="button"

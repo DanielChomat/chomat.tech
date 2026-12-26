@@ -18,8 +18,8 @@ Updated 2026-06-01.
       at top of `<body>`, plus `id="main"` on the main landmark on each page.
       Style is `.visually-hidden` until `:focus`.
 - [ ] **Heading hierarchy audit** — confirm one `<h1>` per page and no
-      `<h2>→<h4>` skips. AGENTS.md notes that the homepage Experience
-      `<h3>` is intentional — verify the rest.
+      `<h2>→<h4>` skips. AGENTS.md notes that the contact panel's
+      `.display` is on an `<h2>` — verify the rest.
 - [ ] **Decorative glyphs marked `aria-hidden="true"`** — sweep for ←, ↓,
       ✕, →, ✻ inside interactive elements.
 
@@ -29,7 +29,7 @@ Updated 2026-06-01.
       collections. Replace `"…"` straight quotes with `"…"`, `...` with `…`.
 - [ ] **Non-breaking spaces** in compound brand terms that might wrap
       awkwardly (e.g., `React&nbsp;Native`, `Partners&nbsp;Bank`).
-- [ ] **`text-wrap: balance` on `.t-mega` / `.t-heading`** if not already —
+- [ ] **`text-wrap: balance` on `.display` / `.heading-2`** if not already —
       avoids lonely-word widows on the last line.
 - [ ] **`font-variant-numeric: tabular-nums`** on year columns in
       `/experience` and any numeric mini-UI strings.
@@ -47,7 +47,7 @@ Updated 2026-06-01.
       Firefox. iOS Safari is the one that bites: backdrop-filter,
       `:has()`, dynamic viewport units (`100dvh`).
 - [ ] **Mobile widths** — iPhone SE (375 px) and a large Android. Watch
-      for horizontal scroll, sticker overflow, capsule-nav cramping.
+      for horizontal scroll, app-icon overlap in the hero, site-nav cramping.
 - [ ] **Keyboard-only tab-through** every page — site nav and its menu
       (below 66rem), theme toggle, hero name and app picker, 404 phone,
       every link. Focus rings should be visible at every stop.
@@ -55,8 +55,7 @@ Updated 2026-06-01.
       no flash on reload (the `BaseLayout` bootstrap script handles this,
       but verify after deploy).
 - [ ] **Color contrast in dark mode** — use the browser devtools contrast
-      checker on body text + muted text. Newsprint palette in dark theme
-      drifts; spot-check.
+      checker on body text + muted text, including on the pastel tiles.
 
 ### Accounts / external
 

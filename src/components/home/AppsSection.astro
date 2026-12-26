@@ -1,7 +1,7 @@
 ---
 // The app tiles plus the day job. Tile visuals are decoration only.
 import { APPS, type AppId } from "../../data/apps.ts";
-import { fillClass } from "../../data/format.ts";
+import { fillClass, formatPlatformLine } from "../../data/format.ts";
 import { SITE } from "../../data/site.ts";
 import AppScreen from "../apps/AppScreen.astro";
 import PhoneFrame from "../apps/PhoneFrame.astro";
@@ -47,7 +47,7 @@ const SPANS: Record<AppId, string> = {
                     <div class="copy">
                         <h3 class="tile-title">{name}</h3>
                         <p class="tile-text">{blurb}</p>
-                        <p class="tile-text">{`${platform}. ${statusLabel}.`}</p>
+                        <p class="tile-text">{formatPlatformLine({ platform, statusLabel })}</p>
                         <a class="text-link more tile-end" href={href} aria-label={`${caseStudyLabel}: ${name}`}>
                             {caseStudyLabel}
                         </a>

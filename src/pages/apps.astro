@@ -4,6 +4,7 @@ import ContactSection from "../components/shell/ContactSection.astro";
 import Footer from "../components/shell/Footer.astro";
 import SiteNav from "../components/shell/SiteNav.astro";
 import { APPS, EARLY_APPS } from "../data/apps.ts";
+import { formatPlatformLine } from "../data/format.ts";
 import { SITE } from "../data/site.ts";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
@@ -26,7 +27,7 @@ const copy = SITE.appsPage;
                             <div>
                                 <h2 class="apps-name" id={`apps-${app.id}`}>{app.name}</h2>
                                 <p class="apps-say">{app.oneLiner}</p>
-                                <p>{`${app.platform}. ${app.statusLabel}.`}</p>
+                                <p>{formatPlatformLine(app)}</p>
                             </div>
                             <a
                                 class="text-link apps-link"

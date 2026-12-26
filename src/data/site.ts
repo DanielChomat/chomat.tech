@@ -136,7 +136,6 @@ export const SITE = {
         caseStudyLabel: "Case study",
         bank: {
             title: "Partners Bank app",
-            logoName: "Partners Bank",
             body: "The first Czech app-only bank.",
             meta: "React Native, my day job. Shipped.",
             link: { label: "The story", href: "/experience#partners-bank" },
@@ -164,6 +163,8 @@ export const SITE = {
         heading: "Nothing lives at this address yet",
         body: "It could be an old link or a typo. Tap the phone, or try one of these.",
         phoneButtonLabel: "404. Show it in the next app",
+        // Read out after a tap, followed by the app name.
+        screenAnnouncement: "Now showing",
         links: PAGE_LINKS,
     },
 } as const;

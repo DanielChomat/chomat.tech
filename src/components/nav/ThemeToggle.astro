@@ -63,7 +63,7 @@ const { toDarkLabel = SITE.shell.themeToDark, toLightLabel = SITE.shell.themeToL
             }
         };
 
-        const syncButton = (theme: "light" | "dark") => {
+        const syncButton = (theme: "light" | "dark"): void => {
             const label = theme === "dark" ? button.dataset.toLight : button.dataset.toDark;
             button.setAttribute("aria-label", label ?? "");
         };

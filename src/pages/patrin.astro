@@ -9,6 +9,7 @@ import ContactSection from "../components/shell/ContactSection.astro";
 import Footer from "../components/shell/Footer.astro";
 import SiteNav from "../components/shell/SiteNav.astro";
 import { APPS } from "../data/apps.ts";
+import { formatPlatformLine } from "../data/format.ts";
 import { PATRIN, waitlistAction } from "../data/patrin.ts";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
@@ -37,7 +38,7 @@ const nextApp = APPS.find(({ id }) => id === "dph-hned")!;
             app={app.id}
             title={name}
             lede={hero.lede}
-            state={`${app.platform}. ${app.statusLabel}.`}
+            state={formatPlatformLine(app)}
         >
             {/* Without a form the state line already says "coming soon", and an
                 unused slot name keeps Cover from drawing an empty actions row. */}

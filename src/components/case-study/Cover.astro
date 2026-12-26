@@ -11,17 +11,16 @@ type Props = {
     lede: string;
     /** Platform and status line. */
     state: string;
-    transitionName?: string;
 };
 
-const { app, title, lede, state, transitionName } = Astro.props;
+const { app, title, lede, state } = Astro.props;
 
 const entry = APPS.find(({ id }) => id === app)!;
 ---
 
 <header
     class:list={["cover", fillClass(entry.tint)]}
-    style={`--vt-name: ${transitionName ?? entry.transitionName};`}
+    style={`--vt-name: ${entry.transitionName};`}
 >
     <div class="cover-text">
         <h1 class="heading-1">{title}</h1>

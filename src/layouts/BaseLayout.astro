@@ -29,8 +29,8 @@ const {
     ogImage = "/og.png",
     ogImageAlt,
     alternates = [],
-    skipLabel = "Skip to content",
-    siteName = "chomat.tech",
+    skipLabel = SITE.shell.skipLabel,
+    siteName = SITE.shell.brand,
     icon,
 } = Astro.props;
 
@@ -71,7 +71,7 @@ const personSchema = {
              tint correctly on first frame, before the bootstrap script
              runs. The toggle script later flips their `media` attributes
              when the user picks a theme that doesn't match the OS. -->
-        <meta name="theme-color" content="#f7f9fc" media="(prefers-color-scheme: light)" data-theme-color="light" />
+        <meta name="theme-color" content="#f7f9fd" media="(prefers-color-scheme: light)" data-theme-color="light" />
         <meta name="theme-color" content="#10131e" media="(prefers-color-scheme: dark)" data-theme-color="dark" />
         <meta name="color-scheme" content="light dark" />
         <meta name="generator" content={Astro.generator} />
