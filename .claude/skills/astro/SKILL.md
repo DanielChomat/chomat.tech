@@ -1,6 +1,6 @@
 ---
 name: astro
-description: Astro framework reference, but project-aware for chomat.tech v2. Use when a question is about Astro itself — CLI commands, project structure, Content Collections, adapters, hydration islands, view transitions — and you want the answer routed through this repo's conventions (Yarn, Biome, vanilla CSS with @layer, MDX 5, no React). Defers to AGENTS.md for hard rules and to docs.astro.build for everything else.
+description: Astro framework reference, but project-aware for chomat.tech v2. Use when a question is about Astro itself — CLI commands, project structure, Content Collections, adapters, hydration islands, view transitions — and you want the answer routed through this repo's conventions (Yarn, Biome, vanilla CSS with @layer, MDX, no React). Defers to AGENTS.md for hard rules and to docs.astro.build for everything else.
 ---
 
 # Astro on chomat.tech v2
@@ -18,10 +18,10 @@ for everything else.
 
 ## What's installed
 
-- **Astro 6.x** — static generation, Content Collections. No
+- **Astro 7.x** — static generation, Content Collections. No
   `<ClientRouter />`: transitions are native `@view-transition`.
   Don't bump major.
-- **`@astrojs/mdx@^5`** — MDX 5, paired with Astro 6.
+- **`@astrojs/mdx@^8`** — MDX integration, paired with Astro 7.
 - **`@astrojs/sitemap`** — generates `sitemap-index.xml` at build.
 - **`@fontsource-variable/geist`** — self-hosted variable font. No CDN.
 - **TypeScript strict** everywhere.
