@@ -6,7 +6,7 @@ import { SITE } from "./site.ts";
 
 export type VatNowLang = "cs" | "en";
 
-type Link = { label: string; href: string };
+type Link = { label: string; href: string; hreflang?: string };
 
 // Every label of the shared nav, contact card and footer. All required, so a
 // language can't silently fall back to the English defaults.
@@ -126,17 +126,17 @@ export const VATNOW = {
         next: {
             label: "Další aplikace",
             links: [
-                { label: "Další: Evens", href: "/evens" },
-                { label: "Všechny aplikace", href: "/apps" },
+                { label: "Další: Evens", href: "/evens", hreflang: "en" },
+                { label: "Všechny aplikace", href: "/apps", hreflang: "en" },
             ],
         },
         shell: {
             skipLabel: "Přejít na obsah",
             nav: {
                 items: [
-                    { label: "Domů", href: "/" },
-                    { label: "Aplikace", href: "/apps" },
-                    { label: "Zkušenosti", href: "/experience" },
+                    { label: "Domů", href: "/", hreflang: "en" },
+                    { label: "Aplikace", href: "/apps", hreflang: "en" },
+                    { label: "Zkušenosti", href: "/experience", hreflang: "en" },
                     { label: "Kontakt", href: "#contact" },
                 ],
                 navAriaLabel: "Stránky",
@@ -172,7 +172,7 @@ export const VATNOW = {
         heroAlt: "VAT Now with 850,000 CZK: the price without VAT above, with VAT below",
         mistake: {
             heading: "Subtracting the rate is wrong",
-            body: "To take VAT off a price, you divide; you don't subtract the percentage. On CZK\u00a0850,000 at 21% the gap is over CZK\u00a030,000.",
+            body: "To take VAT off a price, you divide; you don’t subtract the percentage. On CZK\u00a0850,000 at 21% the gap is over CZK\u00a030,000.",
             wrongLabel: "Minus 21%",
             wrong: "CZK\u00a0671,500",
             rightLabel: "Divided by 1.21",

@@ -44,7 +44,7 @@ export const APPS: readonly App[] = [
         tint: "evens",
         status: "in-progress",
         statusLabel: "In progress",
-        platform: "React Native with Expo",
+        platform: "React\u00a0Native with Expo",
         blurb: "Split trip expenses, then settle up with a Czech or EU bank QR payment (SPAYD or EPC).",
         oneLiner: "Split trip expenses, then settle up with a bank QR payment.",
         transitionName: "app-evens",

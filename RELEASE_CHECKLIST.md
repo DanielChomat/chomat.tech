@@ -1,42 +1,10 @@
 # chomat.tech v2 — release checklist
 
-Updated 2026-06-01.
+Updated 2026-12-26.
 
 ---
 
-## Part 1 — Things Claude can do
-
-### SEO
-
-- [ ] **Per-page titles & descriptions** — audit `experience.astro`,
-      `404.astro`, and any project/experience MDX to ensure they pass
-      real `title`/`description` to `BaseLayout` (not the SITE defaults).
-
-### Accessibility
-
-- [ ] **Skip link** — `<a class="skip-link" href="#main">Skip to content</a>`
-      at top of `<body>`, plus `id="main"` on the main landmark on each page.
-      Style is `.visually-hidden` until `:focus`.
-- [ ] **Heading hierarchy audit** — confirm one `<h1>` per page and no
-      `<h2>→<h4>` skips. AGENTS.md notes that the contact panel's
-      `.display` is on an `<h2>` — verify the rest.
-- [ ] **Decorative glyphs marked `aria-hidden="true"`** — sweep for ←, ↓,
-      ✕, →, ✻ inside interactive elements.
-
-### Polish
-
-- [ ] **Curly quotes + ellipsis sweep** in `src/data/site.ts` and content
-      collections. Replace `"…"` straight quotes with `"…"`, `...` with `…`.
-- [ ] **Non-breaking spaces** in compound brand terms that might wrap
-      awkwardly (e.g., `React&nbsp;Native`, `Partners&nbsp;Bank`).
-- [ ] **`text-wrap: balance` on `.display` / `.heading-2`** if not already —
-      avoids lonely-word widows on the last line.
-- [ ] **`font-variant-numeric: tabular-nums`** on year columns in
-      `/experience` and any numeric mini-UI strings.
-
----
-
-## Part 2 — Things you need to do yourself
+## Still to do by hand
 
 ### Manual testing
 
@@ -82,6 +50,13 @@ Updated 2026-06-01.
 
 ## Completed
 
+- ✅ One `<h1>` per page and no skipped heading levels
+- ✅ Curly quotes in site copy
+- ✅ Per-page titles and descriptions
+- ✅ Skip link to `<main>` on every page
+- ✅ No decorative glyphs inside links or buttons
+- ✅ Non-breaking spaces in brand names
+- ✅ Balanced headings and tabular figures on year columns
 - ✅ Open Graph + Twitter meta in `BaseLayout.astro`
 - ✅ Canonical URL in `BaseLayout.astro`
 - ✅ `robots.txt` references sitemap (dynamic via `Astro.site`)

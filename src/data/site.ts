@@ -64,7 +64,7 @@ export const SITE = {
         name: "Daniel Chomat",
         bubble: "ahoj! “Ch” as in loch",
         headline: "I build and ship mobile apps",
-        lead: "React Native engineer. Days at Partners Bank, evenings on small apps of my own.",
+        lead: "React\u00a0Native engineer. Days at Partners\u00a0Bank, evenings on small apps of my own.",
         primaryCta: { label: "See what I’m building", href: "#apps" },
         secondaryCta: { label: "GitHub", href: "https://github.com/DanielChomat" },
         // Followed by the app name and `showAppSuffix`.
@@ -76,7 +76,7 @@ export const SITE = {
         apps: { title: "Three small apps, one evening at a time" },
         day: {
             title: "Building a mobile-only bank",
-            body: "Partners Bank, back for round two since 2025.",
+            body: "Partners\u00a0Bank, back for round two since 2025.",
         },
         curiousTitle: "Poking at, after hours",
         curious: TECH_CURIOUS,
@@ -85,10 +85,10 @@ export const SITE = {
         heading: "Small apps, built in the evenings",
         caseStudyLabel: "Case study",
         bank: {
-            title: "Partners Bank app",
+            title: "Partners\u00a0Bank app",
             logoName: "Partners Bank",
             body: "Helped build the first Czech app-only bank, then came back to ship the next version.",
-            meta: "React Native, my day job. Shipped.",
+            meta: "React\u00a0Native, my day job. Shipped.",
             link: { label: "The story", href: "/experience#partners-bank" },
         },
         allLink: { label: "All apps and experiments", href: "/apps" },
@@ -100,7 +100,7 @@ export const SITE = {
     },
     homeTech: {
         heading: "Tools I reach for",
-        intro: "iOS and Android with React Native, web since 2017.",
+        intro: "iOS and Android with React\u00a0Native, web since 2017.",
         groups: [
             { title: "Using now", items: TECH_NOW },
             { title: "Shipped with", items: TECH_PRODUCTION },
@@ -109,7 +109,7 @@ export const SITE = {
     contactSection: {
         // Two parts: the design sets the second one apart.
         heading: { lead: "Say", accent: "ahoj" },
-        body: "App ideas or React Native shop talk.",
+        body: "App ideas or React\u00a0Native shop talk.",
         links: [
             { label: "GitHub", href: "https://github.com/DanielChomat" },
             { label: "LinkedIn", href: "https://linkedin.com/in/danielchomat" },
@@ -132,9 +132,9 @@ export const SITE = {
         intro: "What’s out, what’s close, and what I’m still trying out.",
         caseStudyLabel: "Case study",
         bank: {
-            title: "Partners Bank app",
+            title: "Partners\u00a0Bank app",
             body: "The first Czech app-only bank.",
-            meta: "React Native, my day job. Shipped.",
+            meta: "React\u00a0Native, my day job. Shipped.",
             link: { label: "The story", href: "/experience#partners-bank" },
         },
         earlyHeading: "Still early",
@@ -143,10 +143,10 @@ export const SITE = {
         meta: {
             title: "Experience — Daniel Chomat",
             description:
-                "Front-end first, React Native next, across agency work, fintech, healthcare and my own clients.",
+                "Front-end first, React\u00a0Native next, across agency work, fintech, healthcare and my own clients.",
         },
         heading: "Where my time went",
-        intro: "Front-end first, React Native next, across agency work, fintech, healthcare and my own clients.",
+        intro: "Front-end first, React\u00a0Native next, across agency work, fintech, healthcare and my own clients.",
         // Followed by the role's `tech`, joined with `formatList`.
         builtWithLead: "Built with",
         earlierHeading: "Earlier work",

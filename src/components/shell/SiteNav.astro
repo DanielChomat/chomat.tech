@@ -2,7 +2,7 @@
 import { SITE } from "../../data/site.ts";
 import ThemeToggle from "../nav/ThemeToggle.astro";
 
-type Link = { label: string; href: string };
+type Link = { label: string; href: string; hreflang?: string };
 
 type Props = {
     items?: readonly Link[];
@@ -45,9 +45,9 @@ const {
         </button>
         <ul class="site-links" id="site-menu-list">
             {
-                items.map(({ label, href }) => (
+                items.map(({ label, href, hreflang }: Link) => (
                     <li>
-                        <a href={href} aria-current={href === current ? "page" : undefined}>
+                        <a href={href} hreflang={hreflang} aria-current={href === current ? "page" : undefined}>
                             {label}
                         </a>
                     </li>
@@ -83,6 +83,11 @@ const {
         menu.addEventListener("focusout", (event) => {
             const next = event.relatedTarget;
             if (next instanceof Node && !menu.contains(next)) setOpen(false);
+        });
+
+        // Past the menu breakpoint the links show inline, so drop the open state.
+        window.matchMedia("(max-width: 66rem)").addEventListener("change", ({ matches }) => {
+            if (!matches) setOpen(false);
         });
 
         document.addEventListener("keydown", (event) => {
