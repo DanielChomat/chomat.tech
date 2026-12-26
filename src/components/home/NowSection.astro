@@ -91,6 +91,13 @@ const { heading, apps, day, curiousTitle, curious } = SITE.homeNow;
                     flex: 0 0 78%;
                     scroll-snap-align: start;
                 }
+
+                /* The row's end padding doesn't reach past overflowing
+                   tiles; this, plus the gap before it, makes one gutter. */
+                &::after {
+                    content: "";
+                    flex: 0 0 calc(var(--gutter) - 0.75rem);
+                }
             }
         }
     }
