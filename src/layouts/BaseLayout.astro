@@ -74,8 +74,8 @@ const personSchema = {
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <!-- Two declarative metas so iOS Safari paints the URL bar / toolbar
              tint correctly on first frame, before the bootstrap script
-             runs. The toggle script later flips their `media` attributes
-             when the user picks a theme that doesn't match the OS. -->
+             runs. Once the user has picked a theme, their `media` attributes
+             are pinned to it. -->
         <meta name="theme-color" content="#f7f9fd" media="(prefers-color-scheme: light)" data-theme-color="light" />
         <meta name="theme-color" content="#10131e" media="(prefers-color-scheme: dark)" data-theme-color="dark" />
         <meta name="color-scheme" content="light dark" />
@@ -114,36 +114,32 @@ const personSchema = {
             // Order: stored choice → OS preference → light fallback.
             // Mirrors the writes in ThemeToggle.astro.
             (function () {
+                var stored = null;
                 try {
-                    var stored = localStorage.getItem("theme");
-                    var prefersDark =
-                        window.matchMedia &&
-                        window.matchMedia("(prefers-color-scheme: dark)").matches;
-                    var theme;
-                    if (stored === "dark" || stored === "light") {
-                        theme = stored;
-                    } else {
-                        theme = prefersDark ? "dark" : "light";
-                    }
-                    document.documentElement.dataset.theme = theme;
-                    // If a stored choice overrides the OS preference, swap
-                    // the theme-color metas so the iOS chrome matches the
-                    // page. When the stored theme matches the OS, the two
-                    // (prefers-color-scheme) metas already do the right thing.
-                    if (stored && (stored === "dark") !== prefersDark) {
-                        var lm = document.querySelector(
-                            'meta[name="theme-color"][data-theme-color="light"]'
-                        );
-                        var dm = document.querySelector(
-                            'meta[name="theme-color"][data-theme-color="dark"]'
-                        );
-                        if (lm && dm) {
-                            lm.media = theme === "dark" ? "not all" : "all";
-                            dm.media = theme === "dark" ? "all" : "not all";
-                        }
-                    }
+                    stored = localStorage.getItem("theme");
                 } catch (err) {
-                    document.documentElement.dataset.theme = "light";
+                    /* storage disabled — follow the OS */
+                }
+                var choice = stored === "dark" || stored === "light" ? stored : null;
+                var prefersDark =
+                    window.matchMedia &&
+                    window.matchMedia("(prefers-color-scheme: dark)").matches;
+                var theme = choice || (prefersDark ? "dark" : "light");
+                document.documentElement.dataset.theme = theme;
+                // A stored choice outlasts later OS changes, so pin the
+                // theme-color metas to it even when it matches the OS now.
+                // Without one, the (prefers-color-scheme) metas follow the OS.
+                if (choice) {
+                    var lm = document.querySelector(
+                        'meta[name="theme-color"][data-theme-color="light"]'
+                    );
+                    var dm = document.querySelector(
+                        'meta[name="theme-color"][data-theme-color="dark"]'
+                    );
+                    if (lm && dm) {
+                        lm.media = theme === "dark" ? "not all" : "all";
+                        dm.media = theme === "dark" ? "all" : "not all";
+                    }
                 }
             })();
         </script>

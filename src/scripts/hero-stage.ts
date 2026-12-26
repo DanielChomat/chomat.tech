@@ -12,8 +12,10 @@ const initHero = (hero: Hero): void => {
     let timer: number | undefined;
     let picked = false;
     // Rotation also holds while the pointer or keyboard focus is on the hero.
+    // Focus left behind by a click or tap does not count.
+    const hasKeyboardFocus = (): boolean => hero.querySelector(":focus-visible") !== null;
     let hovered = hero.matches(":hover");
-    let focused = hero.contains(document.activeElement);
+    let focused = hasKeyboardFocus();
 
     const showNext = (): void => {
         const current = picks.findIndex((pick) => pick.getAttribute("aria-pressed") === "true");
@@ -50,9 +52,16 @@ const initHero = (hero: Hero): void => {
     };
     hero.addEventListener("pointerenter", () => setHovered(true));
     hero.addEventListener("pointerleave", () => setHovered(false));
-    hero.addEventListener("focusin", () => setFocused(true));
-    hero.addEventListener("focusout", ({ relatedTarget }) => {
-        setFocused(relatedTarget instanceof Node && hero.contains(relatedTarget));
+    hero.addEventListener("focusin", () => setFocused(hasKeyboardFocus()));
+    // A move within the hero fires focusin straight after.
+    hero.addEventListener("focusout", () => setFocused(false));
+    // :hover can be stale after a back/forward cache restore, so start
+    // unhovered and leave it to the pointer events.
+    window.addEventListener("pageshow", ({ persisted }) => {
+        if (!persisted) return;
+        hovered = false;
+        focused = hasKeyboardFocus();
+        syncRotation();
     });
 
     reducedMotion.addEventListener("change", syncRotation);

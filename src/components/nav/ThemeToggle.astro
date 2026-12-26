@@ -155,7 +155,7 @@ const { toDarkLabel = SITE.shell.themeToDark, toLightLabel = SITE.shell.themeToL
             const theme = choice ?? (mq.matches ? "dark" : "light");
             root.dataset.theme = theme;
             syncButton(theme);
-            applyThemeColor(theme, choice !== null && (choice === "dark") !== mq.matches);
+            applyThemeColor(theme, choice !== null);
         });
     }
 </script>
