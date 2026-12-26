@@ -1,0 +1,288 @@
+/* Page layout (wrap, section spacing, section head) and the shell: site nav,
+   theme button, contact panel, footer. Loaded into @layer components. */
+
+@layer components {
+    .wf {
+        & .wrap {
+            --gutter: clamp(1rem, 4vw, 3rem);
+            position: relative;
+            max-width: 77.5rem;
+            margin-inline: auto;
+            padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+            padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+        }
+        & .section {
+            padding-top: clamp(4.5rem, 9vw, 8rem);
+
+            @media (max-width: 45rem) {
+                padding-top: 4.75rem;
+            }
+        }
+        & .section-head {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 2.5rem;
+
+            @media (max-width: 45rem) {
+                margin-bottom: 1.5rem;
+            }
+        }
+
+        & .site-nav {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding-top: calc(1.375rem + env(safe-area-inset-top, 0px));
+            padding-bottom: 1.375rem;
+
+            @media (max-width: 45rem) {
+                gap: 0.25rem;
+                padding-top: calc(0.875rem + env(safe-area-inset-top, 0px));
+                padding-bottom: 0.875rem;
+            }
+            @media (scripting: none) {
+                flex-wrap: wrap;
+            }
+            /* A stacking level only while the menu is open, so it covers the
+               page. Closed, later content such as the hero's "ahoj" bubble
+               paints over the nav. */
+            &:has([aria-expanded="true"]) {
+                z-index: 10;
+            }
+        }
+        & .site-logo {
+            display: flex;
+            align-items: center;
+            min-height: 2.75rem;
+            color: inherit;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        & :is(.site-logo, .site-links a, .theme-button, .site-menu-button):focus-visible {
+            outline: 0.125rem solid currentcolor;
+            outline-offset: 0.1875rem;
+        }
+
+        & .site-menu {
+            margin-left: auto;
+
+            @media (max-width: 66rem) {
+                position: relative;
+                order: 1;
+                margin-left: 0;
+            }
+        }
+        & .site-links {
+            display: flex;
+            gap: 0.25rem;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+
+            & a {
+                display: block;
+                padding: 0.625rem 0.75rem;
+                border-radius: 0.5rem;
+                color: var(--muted);
+                text-decoration: none;
+                transition: color 200ms;
+
+                &:hover,
+                &[aria-current="page"] {
+                    color: var(--text);
+                }
+                &[aria-current="page"] {
+                    font-weight: 600;
+                }
+                @media (prefers-reduced-motion: reduce) {
+                    transition: none;
+                }
+            }
+
+            @media (max-width: 66rem) {
+                position: absolute;
+                top: calc(100% + 0.5rem);
+                right: 0;
+                display: none;
+                flex-direction: column;
+                min-width: 12rem;
+                padding: 0.5rem;
+                border-radius: 0.75rem;
+                background: var(--surface);
+                box-shadow: var(--shadow);
+            }
+        }
+        & :is(.theme-button, .site-menu-button) {
+            display: grid;
+            flex: none;
+            place-items: center;
+            width: 2.75rem;
+            height: 2.75rem;
+            padding: 0;
+            border: 0;
+            border-radius: 0.5rem;
+            background: none;
+            color: var(--muted);
+            cursor: pointer;
+            transition: color 200ms;
+
+            &:hover {
+                color: var(--text);
+            }
+            @media (prefers-reduced-motion: reduce) {
+                transition: none;
+            }
+        }
+        & .site-menu-button {
+            display: none;
+
+            @media (max-width: 66rem) {
+                display: grid;
+
+                &[aria-expanded="true"] + .site-links {
+                    display: flex;
+                }
+            }
+        }
+        & .theme-button {
+            @media (max-width: 66rem) {
+                margin-left: auto;
+            }
+        }
+        & .theme-button__sun {
+            display: none;
+        }
+        html[data-theme="dark"] & {
+            & .theme-button__sun {
+                display: block;
+            }
+            & .theme-button__moon {
+                display: none;
+            }
+        }
+        & .site-nav-cta {
+            @media (max-width: 45rem) {
+                display: none;
+            }
+        }
+        /* Without JS the menu can't open, so the links stay in view. */
+        @media (scripting: none) and (max-width: 66rem) {
+            & .site-menu {
+                flex-basis: 100%;
+            }
+            & .site-menu-button {
+                display: none;
+            }
+            & .site-links {
+                position: static;
+                display: flex;
+                flex-flow: row wrap;
+                box-shadow: none;
+            }
+        }
+
+        & .contact-panel {
+            align-items: flex-start;
+            gap: 1.5rem;
+            padding: clamp(2.5rem, 7vw, 6rem);
+
+            @media (max-width: 45rem) {
+                --display-size: clamp(3rem, 16.4vw, 4rem);
+
+                align-items: stretch;
+                gap: 1rem;
+                padding: 2rem 1.25rem;
+            }
+
+            & .display span {
+                display: inline-block;
+                padding: 0 0.14em 0.06em;
+                border-radius: 0.12em;
+            }
+
+            /* Subpages: page-title sized heading, tighter padding. */
+            &.contact-sub {
+                --display-size: clamp(3rem, 7.4vw, 6.5rem);
+
+                gap: 1.5rem;
+                padding: clamp(1.75rem, 5vw, 4rem);
+
+                & .display {
+                    line-height: 1;
+                }
+            }
+        }
+        & .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin: 0.5rem 0 0;
+            padding: 0;
+            list-style: none;
+
+            @media (max-width: 45rem) {
+                flex-direction: column;
+
+                & .button {
+                    width: 100%;
+                }
+            }
+        }
+
+        & .site-foot {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding-top: 4.5rem;
+            padding-bottom: calc(3rem + env(safe-area-inset-bottom, 0px));
+            color: var(--muted);
+            font-size: 0.875rem;
+
+            @media (max-width: 45rem) {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+                padding-top: 3.25rem;
+                padding-bottom: calc(2.5rem + env(safe-area-inset-bottom, 0px));
+            }
+
+            & .text-link {
+                font-weight: 400;
+            }
+        }
+        & .site-foot-end {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1.375rem;
+
+            /* Only the homepage row, the one with the 404 link, spreads out. */
+            @media (max-width: 45rem) {
+                &:has(.site-foot-lost) {
+                    justify-content: space-between;
+                    gap: 0 1rem;
+                    width: 100%;
+
+                    & .site-foot-lost {
+                        flex-basis: 100%;
+                    }
+                }
+            }
+        }
+        & .site-foot-languages {
+            display: flex;
+            gap: 1rem;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+
+            & [aria-current] {
+                color: var(--text);
+                font-weight: 600;
+            }
+        }
+    }
+}

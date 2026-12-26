@@ -1,0 +1,142 @@
+---
+// One app's screen for <PhoneFrame>, drawn after the app's light look.
+// Illustrative figures; no feature may appear here that the app doesn't have.
+import type { HTMLAttributes } from "astro/types";
+import { APPS, type AppId } from "../../data/apps.ts";
+import PatrinTrail from "../patrin/PatrinTrail.astro";
+
+type Variant = "default" | "not-found";
+
+type Props = HTMLAttributes<"span"> & {
+    app: AppId;
+    variant?: Variant;
+};
+
+type Line = { label: string; value: string };
+
+type Screens = {
+    "dph-hned": { price: string; net: string; gross: string; off: string; added: string };
+    evens: { card: Line; rows: Line[]; action?: string };
+    patrin: { figure: string; change: string; rows: Line[] };
+};
+
+const SCREENS: { [App in AppId]: Record<Variant, Screens[App]> } = {
+    "dph-hned": {
+        default: {
+            price: "1\u00a0210\u00a0Kč",
+            net: "1\u00a0000,00\u00a0Kč",
+            gross: "1\u00a0464,10\u00a0Kč",
+            off: "−\u202f210,00",
+            added: "+\u202f254,10",
+        },
+        "not-found": {
+            price: "404\u00a0Kč",
+            net: "333,88\u00a0Kč",
+            gross: "488,84\u00a0Kč",
+            off: "−\u202f70,12",
+            added: "+\u202f84,84",
+        },
+    },
+    evens: {
+        default: {
+            card: { label: "You’re owed", value: "1\u00a0240\u00a0Kč" },
+            rows: [
+                { label: "Petra", value: "620\u00a0Kč" },
+                { label: "Tomáš", value: "620\u00a0Kč" },
+            ],
+            action: "Settle up",
+        },
+        "not-found": {
+            card: { label: "Dinner for four", value: "404\u00a0Kč" },
+            rows: [
+                { label: "Petra", value: "101\u00a0Kč" },
+                { label: "Tomáš", value: "101\u00a0Kč" },
+                { label: "Jana", value: "101\u00a0Kč" },
+                { label: "You", value: "101\u00a0Kč" },
+            ],
+        },
+    },
+    patrin: {
+        default: {
+            figure: "€602,000",
+            change: "+€4,200 since November",
+            rows: [
+                { label: "Flat", value: "€560,000" },
+                { label: "ETFs", value: "€182,000" },
+                { label: "Mortgage", value: "−€140,000" },
+            ],
+        },
+        "not-found": {
+            figure: "€404",
+            change: "+€4 since November",
+            rows: [
+                { label: "Page", value: "€0" },
+                { label: "Cash", value: "€404" },
+            ],
+        },
+    },
+};
+
+const { app, variant = "default", class: className, ...rest } = Astro.props;
+
+const { name } = APPS.find(({ id }) => id === app)!;
+const dph = app === "dph-hned" ? SCREENS[app][variant] : undefined;
+const evens = app === "evens" ? SCREENS[app][variant] : undefined;
+const patrin = app === "patrin" ? SCREENS[app][variant] : undefined;
+const rows = evens?.rows ?? patrin?.rows;
+---
+
+<span {...rest} class:list={["app-screen", className]} data-app={app}>
+    {dph && (
+        <span class="screen-block">
+            <span class="screen-title">{name}</span>
+            <span class="screen-tag">BEZ DPH</span>
+            <span class="screen-result num">{dph.net}</span>
+            <span class="screen-delta num">
+                <span>{dph.off}</span>
+            </span>
+            <span class="screen-field screen-value num">{dph.price}</span>
+            <span class="screen-delta num">
+                <span>{dph.added}</span>
+            </span>
+            <span class="screen-result num">{dph.gross}</span>
+            <span class="screen-tag screen-tag-filled">S DPH</span>
+        </span>
+    )}
+    {dph && (
+        <span class="screen-rate num">
+            <span class="screen-rate-selected">21&nbsp;%</span>
+            <span>12&nbsp;%</span>
+            <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3" />
+                </svg>
+            </span>
+        </span>
+    )}
+    {evens && (
+        <span class="screen-title">{name}</span>
+    )}
+    {evens && (
+        <span class="screen-card">
+            <span class="screen-label">{evens.card.label}</span>
+            <span class="screen-value num">{evens.card.value}</span>
+        </span>
+    )}
+    {patrin && (
+        <PatrinTrail label="Net worth" figure={patrin.figure} change={patrin.change}>
+            <span class="screen-title">{name}</span>
+        </PatrinTrail>
+    )}
+    {rows && (
+        <span class="screen-rows num">
+            {rows.map(({ label, value }) => (
+                <span class="screen-row">
+                    <span>{label}</span>
+                    <span>{value}</span>
+                </span>
+            ))}
+        </span>
+    )}
+    {evens?.action && <span class="screen-action">{evens.action}</span>}
+</span>

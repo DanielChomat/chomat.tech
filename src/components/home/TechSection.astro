@@ -1,0 +1,54 @@
+---
+import { SITE } from "../../data/site.ts";
+
+const { heading, intro, groups } = SITE.homeTech;
+---
+
+<section class="wrap section" id="tech">
+    <div class="section-head">
+        <h2 class="heading-2">{heading}</h2>
+        <p class="lede">{intro}</p>
+    </div>
+    <dl class="tech">
+        {groups.map(({ title, items }) => (
+            <div>
+                <dt>{title}</dt>
+                <dd>{items.join(", ")}</dd>
+            </div>
+        ))}
+    </dl>
+</section>
+
+<style>
+    .tech {
+        display: grid;
+        gap: 1.75rem;
+        margin: 0;
+
+        & div {
+            display: grid;
+            grid-template-columns: 11.25rem minmax(0, 1fr);
+            align-items: baseline;
+            gap: 1.25rem;
+
+            @media (max-width: 45rem) {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 0.25rem;
+            }
+        }
+        & dt {
+            color: var(--muted);
+        }
+        & dd {
+            margin: 0;
+            font-size: 1.75rem;
+            font-weight: 500;
+            line-height: 1.35;
+            text-wrap: pretty;
+
+            @media (max-width: 45rem) {
+                font-size: 1.375rem;
+            }
+        }
+    }
+</style>

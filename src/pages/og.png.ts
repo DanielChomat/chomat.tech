@@ -1,7 +1,7 @@
 // Open Graph image for chomat.tech. Rendered at build time into
 // dist/og.png and referenced by BaseLayout's og:image / twitter:image.
 //
-// Newsprint palette, Geist Medium. Per-page variants (e.g.,
+// Daylight palette, Geist Medium. Per-page variants (e.g.,
 // /og/[slug].png) can land later — for now a single static image
 // covers every share, which is plenty for v1.
 
@@ -22,9 +22,10 @@ const [geistMedium, geistRegular] = await Promise.all([
     readFile(resolve(fontsDir, "Geist-Regular.ttf")),
 ]);
 
-const BG = "#f8f5ec";
-const TEXT = "#16140f";
-const MUTED = "#74706a";
+// Light --bg, --text and --muted from tokens.css, as hex for Satori.
+const BG = "#f7f9fd";
+const TEXT = "#1a1e2e";
+const MUTED = "#5e6372";
 
 export const GET: APIRoute = async () => {
     const svg = await satori(
@@ -56,7 +57,7 @@ export const GET: APIRoute = async () => {
                                             fontWeight: 500,
                                             lineHeight: 0.95,
                                         },
-                                        children: SITE.hero.name,
+                                        children: SITE.homeHero.name,
                                     },
                                 },
                                 {

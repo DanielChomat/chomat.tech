@@ -1,6 +1,6 @@
 ---
 name: simplify
-description: Review the current changes in this Astro + vanilla-CSS portfolio (chomat.tech v2) for the specific simplifications this codebase rewards — rem-first conversions, inline-style → scoped <style> moves, dead component variants from the v2 redesign, hardcoded copy that should live in SITE, and CSS that fights the design system. Operates on changed files unless given a path.
+description: Review the current changes in this Astro + vanilla-CSS portfolio (chomat.tech v2) for the specific simplifications this codebase rewards — rem-first conversions, inline-style → scoped <style> moves, dead code left by redesigns, hardcoded copy that should live in SITE, and CSS that fights the design system. Operates on changed files unless given a path.
 ---
 
 # /simplify (chomat.tech v2)
@@ -14,7 +14,7 @@ things this codebase actually rewards. Use these rules instead.
 Default scope is the changed files on the current branch:
 
 ```bash
-git diff --name-only "$(git merge-base HEAD V2-redesign)..HEAD"
+git diff --name-only "$(git merge-base HEAD origin/master)..HEAD"
 ```
 
 If the user passes a path, use that instead.
@@ -25,13 +25,13 @@ If the user passes a path, use that instead.
 
 AGENTS.md is explicit: no `style="..."` attributes in `.astro`
 markup. The one allowed exception is a *dynamic* CSS custom
-property (e.g., `style={\`--ph-h: ${heightRem};\`}`).
+property (e.g., `style={\`--vt-name: ${transitionName};\`}`).
 
 Find: `grep -nP '\sstyle="[^"]+"' src/components src/pages src/layouts`.
 
 For each match, move the rule into the file's scoped `<style>` block
 under a class. If the file has no `<style>` block yet, add one at
-the bottom following the existing pattern (see `Hero.astro` or any
+the bottom following the existing pattern (see `HeroStage.astro` or any
 existing section).
 
 ### 2. `px` values that should be `rem`
@@ -40,8 +40,7 @@ Only legitimate `px` values (per AGENTS.md):
 
 - `1px` hairline borders / dividers (`border: 1px solid var(--line)`).
 - Box-shadow offsets.
-- JS-internal pixels in `IntersectionObserver` rootMargin.
-- Sub-pixel decoration values inside SVG data URIs.
+- JS-measured pixels passed to CSS (theme reveal in `ThemeToggle`).
 
 Everything else should be rem. Convert: `px / 16` → rem (e.g.,
 `1.2px` → `0.075rem`).
@@ -54,12 +53,12 @@ are values like `12px`, `22px`, `88px` outside box-shadow/borders.
 
 ### 3. Hardcoded copy that should live in `SITE`
 
-`src/data/site.ts` is the home for **all site-level prose** — hero
-copy, section headings, contact cards, footer, page-specific
-strings. Project/experience/company text lives in the relevant
+`src/data/site.ts` is the home for **site-level prose** — hero
+copy, section headings, contact links, footer, page-specific
+strings. App and case-study prose lives in the other `src/data/` files. Project/experience/company text lives in the relevant
 Content Collection.
 
-Find string literals in `src/components/homepage/*.astro`,
+Find string literals in `src/components/home/*.astro`,
 `src/pages/*.astro` that are user-visible prose (not classnames,
 not `aria-label="…"` boilerplate). Anything ≥3 words of marketing
 or editorial copy belongs in `SITE` or in a Content Collection.
@@ -70,35 +69,21 @@ AGENTS.md: "Don't add `min-height: …rem` to cards to enforce row
 alignment — that's grid's job." CSS Grid's default
 `align-items: stretch` keeps cards in the same row equal-height.
 
-Find: `grep -nE 'min-height:\s*[0-9]' src/styles src/components src/pages | grep -i 'card\|.*ph\b'`.
+Find: `grep -nE 'min-height:\s*[0-9]' src/styles src/components src/pages | grep -i 'card'`.
 
-Each hit is suspect. Real exceptions: `placeholder` SVGs that need a
-fixed shape (`9 / 16` aspect-ratio is preferred — see Now thumbs).
+Each hit is suspect (the 2.75rem touch-target heights are fine).
 
-### 5. Dead component variants from the v2 redesign
+### 5. Dead code left by redesigns
 
-The design canvas under `design/` shipped many variants
-(`HomepageA/B/C/D`, `MobileHomepageACompact*`, `NotFoundA/B`,
-`ExperienceExpandedA/B`). The locked-in choices are:
-
-- Homepage: variant A no-navbar (mobile) / pill nav (desktop).
-- /404: variant A sketched.
-- /experience: variant A v1 (`ExperienceExpandedA` with `ExpAboutV1`,
-  `Pro='strip'`).
-
-If you find CSS/JS in `src/` that only matches a *non-shipped*
-variant (e.g., bottom-dock mobile nav, sitemap-as-art 404), flag it
-for removal. Don't auto-delete — confirm with the user.
-
-> Note: `design/` is gitignored, so collaborators without the
-> original canvas can't see what was rejected. Treat the list above
-> as authoritative until the design canvas is published elsewhere.
+Grep `src/` for classes, props and `SITE` keys that nothing uses. Flag
+them for removal. Don't auto-delete — confirm with the user. Class names
+built at runtime (`fill-*`) don't show up as literal matches.
 
 ### 6. Selectors that fight the cascade
 
 AGENTS.md enforces:
 
-- `@layer reset, base, components, utilities` order in `global.css`.
+- `@layer reset, base, components` order in `global.css`.
 - Each partial wraps its rules in a single `.wf { … }` parent with
   `&` for state/child selectors.
 - Native CSS nesting only (no preprocessor).

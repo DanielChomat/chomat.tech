@@ -1,0 +1,34 @@
+---
+import { SITE } from "../../data/site.ts";
+
+type Props = {
+    heading?: { lead: string; accent: string };
+    body?: string;
+    links?: readonly { label: string; href: string }[];
+    /** The homepage panel is larger than the subpage one. */
+    home?: boolean;
+};
+
+const {
+    heading = SITE.contactSection.heading,
+    body = SITE.contactSection.body,
+    links = SITE.contactSection.links,
+    home = false,
+} = Astro.props;
+---
+
+<section class="wrap section" id="contact">
+    <div class:list={["tile", "contact-panel", { "contact-sub": !home }]}>
+        <h2 class="display">{heading.lead}{" "}<span class="fill-second">{heading.accent}</span></h2>
+        <p class="lede">{body}</p>
+        <ul class="contact-links">
+            {
+                links.map(({ label, href }) => (
+                    <li>
+                        <a class="button button-soft" href={href}>{label}</a>
+                    </li>
+                ))
+            }
+        </ul>
+    </div>
+</section>

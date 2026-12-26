@@ -1,9 +1,9 @@
 // All prose for chomat.tech/patrin. Claims are fixed by the Patrin marketing
-// kit: describe this version only, and check any change against it.
+// kit: describe this version only, and check any change against it. The one
+// exception is the labelled preview of the redesign (`preview`).
 
 type Item = { title: string; body: string };
-
-export type PatrinShot = "dashboard" | "holdings" | "history";
+type Chapter = { title: string; body: string[] };
 
 type Patrin = {
     meta: { title: string; description: string; ogAlt: string };
@@ -14,23 +14,31 @@ type Patrin = {
         submit: string;
         note: string;
         comingSoon: string;
-        supportLead: string;
         endTitle: string;
     };
-    benefits: { title: string; items: Item[] };
-    screenshots: {
+    chapters: {
+        debts: Chapter & { rows: { label: string; value: string }[] };
+        privacy: Chapter & { items: string[] };
+        history: Chapter;
+    };
+    preview: {
         title: string;
-        items: { shot: PatrinShot; caption: string; alt: string }[];
+        label: string;
+        figure: string;
+        change: string;
+        caption: string;
+        alt: string;
         footnote: string;
     };
     plans: {
         title: string;
+        body: string;
         free: { title: string; items: string[] };
         complete: { title: string; intro: string; items: string[]; note: string };
     };
     faq: { title: string; items: Item[] };
-    footer: { label: string; support: string; privacy: string };
-    email: string;
+    links: { label: string; support: string; privacy: string };
+    next: { label: string; appPrefix: string; allApps: { label: string; href: string } };
 };
 
 export const PATRIN: Patrin = {
@@ -43,57 +51,58 @@ export const PATRIN: Patrin = {
     name: "Patrin",
     hero: {
         headline: "Your entire net worth. On your device. Nowhere else.",
-        lede: "A net worth tracker for iPhone. Type in what you own and owe, and see one number.",
+        lede: "Type in what you own and owe, and see one number.",
     },
     cta: {
         emailLabel: "Email address",
         submit: "Tell me at launch",
         note: "Email only, used for the launch note, then deleted.",
         comingSoon: "Coming soon to iPhone.",
-        supportLead: "Questions?",
         endTitle: "One number for everything you own and owe",
     },
-    benefits: {
-        title: "Why Patrin",
-        items: [
-            {
-                title: "Your financial data never leaves your device",
-                body: "No account, no bank login, no cloud. No backup or export in this version: a lost phone means lost data.",
-            },
-            {
-                title: "Every asset, debts subtracted",
-                body: "Add any number of assets and debts, each in one of 32 currencies. What you owe comes off the total.",
-            },
-            {
-                title: "Every change remembered",
-                body: "Each value you record is kept with its date. History is recorded from day one.",
-            },
-        ],
+    chapters: {
+        debts: {
+            title: "Debts come off the total",
+            body: [
+                "Add any number of assets and debts, each in one of 32 currencies. Patrin turns them into a single net worth.",
+            ],
+            // Sample figures, illustrative only.
+            rows: [
+                { label: "Flat", value: "€560,000" },
+                { label: "ETFs", value: "€182,000" },
+                { label: "Mortgage", value: "−€140,000" },
+                { label: "Net worth", value: "€602,000" },
+            ],
+        },
+        privacy: {
+            title: "Your financial data stays on the phone",
+            body: [
+                "There is no account, no bank login and no cloud. Your financial data never leaves your device.",
+                "That has a cost. This version has no backup or export, so losing the phone means losing the data.",
+            ],
+            items: ["No account", "No bank login", "No cloud", "No backup or export"],
+        },
+        history: {
+            title: "Every value keeps its date",
+            body: [
+                "History is recorded from the first day, so the chart shows how your net worth got here.",
+                "One month of history is free. Longer ranges come with Patrin Complete.",
+            ],
+        },
     },
-    screenshots: {
-        title: "What it looks like",
-        items: [
-            {
-                shot: "dashboard",
-                caption: "Your net worth, and how it changed.",
-                alt: "Patrin dashboard with sample data: a net worth of €736,072.78, a one-year chart, and assets grouped into real estate, ETFs and stocks.",
-            },
-            {
-                shot: "holdings",
-                caption: "Debts come off the total.",
-                alt: "Patrin asset list with sample data: cash, vehicles, crypto and collectibles by category, then a mortgage and a car loan under liabilities.",
-            },
-            {
-                shot: "history",
-                caption: "Each value is kept with its date.",
-                alt: "Patrin page for a sample apartment: its current value of €560,000.00, a chart of all its history, and six dated values.",
-            },
-        ],
-        footnote:
-            "Shown with Patrin Complete. History beyond one month comes with Patrin Complete.",
+    preview: {
+        title: "The redesign, previewed",
+        // Sample figures, illustrative only.
+        label: "Net worth",
+        figure: "€602,000",
+        change: "+€4,200 since November",
+        caption: "A preview of the redesign, with sample figures.",
+        alt: "Preview of the redesigned Patrin with sample figures: a net worth of €602,000, up €4,200 since November, above a dotted trail rising month by month from December to December.",
+        footnote: "History beyond one month comes with Patrin Complete.",
     },
     plans: {
-        title: "What is free, and what is Patrin Complete",
+        title: "Free, with one optional purchase",
+        body: "Tracking is free. Patrin Complete is a one-time purchase, not a subscription.",
         free: {
             title: "Free",
             items: [
@@ -105,7 +114,7 @@ export const PATRIN: Patrin = {
         },
         complete: {
             title: "Patrin Complete",
-            intro: "A one-time purchase, no subscription. It adds:",
+            intro: "It adds:",
             items: [
                 "Longer history: 3M, 6M, YTD, 1Y and All chart ranges, and older values of each asset or debt",
                 "Allocation: how your assets are split between categories",
@@ -140,8 +149,8 @@ export const PATRIN: Patrin = {
             },
         ],
     },
-    footer: { label: "Patrin pages", support: "Support", privacy: "Privacy policy" },
-    email: "patrinapp@protonmail.com",
+    links: { label: "Patrin pages", support: "Support", privacy: "Privacy policy" },
+    next: { label: "More apps", appPrefix: "Next,", allApps: { label: "All apps", href: "/apps" } },
 };
 
 const isMailerLiteUrl = (value: string): boolean => {

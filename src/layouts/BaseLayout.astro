@@ -1,8 +1,5 @@
 ---
-// SoundToggle is built but parked: there's no audio feature yet, so it's not
-// rendered (see body). Re-enable the import + the element together.
-// import SoundToggle from "../components/nav/SoundToggle.astro";
-import ThemeToggle from "../components/nav/ThemeToggle.astro";
+import { APPS } from "../data/apps.ts";
 import { SITE } from "../data/site.ts";
 import "../styles/global.css";
 
@@ -10,16 +7,40 @@ type Props = {
     title?: string;
     description?: string;
     ogType?: "website" | "article" | "profile";
+    lang?: string;
+    /** og:locale, e.g. "cs_CZ". */
+    locale?: string;
+    /** Path or URL of the share image; resolved against Astro.site. */
+    ogImage?: string;
+    ogImageAlt?: string;
+    /** hreflang links, including any "x-default". */
+    alternates?: ReadonlyArray<{ hreflang: string; href: string }>;
+    skipLabel?: string;
+    siteName?: string;
+    /** Replaces the default favicon and touch icon. */
+    icon?: string;
 };
 
 const {
     title = SITE.meta.title,
     description = SITE.meta.description,
     ogType = "website",
+    lang = "en",
+    locale = "en_US",
+    ogImage = "/og.png",
+    ogImageAlt,
+    alternates = [],
+    skipLabel = SITE.shell.skipLabel,
+    siteName = SITE.shell.brand,
+    icon,
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
-const ogImageUrl = new URL("/og.png", Astro.site).toString();
+const ogImageUrl = new URL(ogImage, Astro.site).toString();
+
+// Pages with app tiles, and case studies with a cover (/vatnow is the Czech one).
+const tilePages = ["/", "/apps"];
+const coverPages = ["/vatnow", ...APPS.map(({ href }) => href.replace(/\/$/, ""))];
 
 const personSchema = {
     "@context": "https://schema.org",
@@ -32,37 +53,55 @@ const personSchema = {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
     <head>
         <meta charset="utf-8" />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+        {
+            icon ? (
+                <>
+                    <link rel="icon" href={icon} />
+                    <link rel="apple-touch-icon" href={icon} />
+                </>
+            ) : (
+                <>
+                    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+                    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+                    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+                </>
+            )
+        }
         <link rel="manifest" href="/site.webmanifest" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <!-- Two declarative metas so iOS Safari paints the URL bar / toolbar
              tint correctly on first frame, before the bootstrap script
-             runs. The toggle script later flips their `media` attributes
-             when the user picks a theme that doesn't match the OS. -->
-        <meta name="theme-color" content="#f3efe4" media="(prefers-color-scheme: light)" data-theme-color="light" />
-        <meta name="theme-color" content="#0e0d0a" media="(prefers-color-scheme: dark)" data-theme-color="dark" />
+             runs. Once the user has picked a theme, their `media` attributes
+             are pinned to it. -->
+        <meta name="theme-color" content="#f7f9fd" media="(prefers-color-scheme: light)" data-theme-color="light" />
+        <meta name="theme-color" content="#10131e" media="(prefers-color-scheme: dark)" data-theme-color="dark" />
         <meta name="color-scheme" content="light dark" />
         <meta name="generator" content={Astro.generator} />
         <meta name="description" content={description} />
         <link rel="canonical" href={canonicalUrl} />
+        {
+            alternates.map(({ hreflang, href }) => (
+                <link rel="alternate" hreflang={hreflang} href={new URL(href, Astro.site).toString()} />
+            ))
+        }
 
         <meta property="og:type" content={ogType} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:url" content={canonicalUrl} />
-        <meta property="og:site_name" content="chomat.tech" />
-        <meta property="og:locale" content="en_US" />
+        <meta property="og:site_name" content={siteName} />
+        <meta property="og:locale" content={locale} />
         <meta property="og:image" content={ogImageUrl} />
+        {ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
         <meta name="twitter:image" content={ogImageUrl} />
+        {ogImageAlt && <meta name="twitter:image:alt" content={ogImageAlt} />}
 
         <title>{title}</title>
         <script
@@ -75,45 +114,80 @@ const personSchema = {
             // Order: stored choice → OS preference → light fallback.
             // Mirrors the writes in ThemeToggle.astro.
             (function () {
+                var stored = null;
                 try {
-                    var stored = localStorage.getItem("theme");
-                    var prefersDark =
-                        window.matchMedia &&
-                        window.matchMedia("(prefers-color-scheme: dark)").matches;
-                    var theme;
-                    if (stored === "dark" || stored === "light") {
-                        theme = stored;
-                    } else {
-                        theme = prefersDark ? "dark" : "light";
-                    }
-                    document.documentElement.dataset.theme = theme;
-                    // If a stored choice overrides the OS preference, swap
-                    // the theme-color metas so the iOS chrome matches the
-                    // page. When the stored theme matches the OS, the two
-                    // (prefers-color-scheme) metas already do the right thing.
-                    if (stored && (stored === "dark") !== prefersDark) {
-                        var lm = document.querySelector(
-                            'meta[name="theme-color"][data-theme-color="light"]'
-                        );
-                        var dm = document.querySelector(
-                            'meta[name="theme-color"][data-theme-color="dark"]'
-                        );
-                        if (lm && dm) {
-                            lm.media = theme === "dark" ? "not all" : "all";
-                            dm.media = theme === "dark" ? "all" : "not all";
-                        }
-                    }
+                    stored = localStorage.getItem("theme");
                 } catch (err) {
-                    document.documentElement.dataset.theme = "light";
+                    /* storage disabled — follow the OS */
+                }
+                var choice = stored === "dark" || stored === "light" ? stored : null;
+                var prefersDark =
+                    window.matchMedia &&
+                    window.matchMedia("(prefers-color-scheme: dark)").matches;
+                var theme = choice || (prefersDark ? "dark" : "light");
+                document.documentElement.dataset.theme = theme;
+                // A stored choice outlasts later OS changes, so pin the
+                // theme-color metas to it even when it matches the OS now.
+                // Without one, the (prefers-color-scheme) metas follow the OS.
+                if (choice) {
+                    var lm = document.querySelector(
+                        'meta[name="theme-color"][data-theme-color="light"]'
+                    );
+                    var dm = document.querySelector(
+                        'meta[name="theme-color"][data-theme-color="dark"]'
+                    );
+                    if (lm && dm) {
+                        lm.media = theme === "dark" ? "not all" : "all";
+                        dm.media = theme === "dark" ? "all" : "not all";
+                    }
                 }
             })();
         </script>
+        <script is:inline define:vars={{ tilePages, coverPages }}>
+            // Tiles and covers share names only between a tile page and a case
+            // study (transitions.css); every other navigation is a plain fade.
+            // Inline: a deferred module can run after pagereveal.
+            (function () {
+                var path = function (url) {
+                    return (
+                        new URL(url).pathname
+                            .replace(/(index)?\.html$/, "")
+                            .replace(/\/$/, "") || "/"
+                    );
+                };
+                var morph = function (transition, otherUrl) {
+                    if (!transition || !transition.types || !otherUrl) return;
+                    var here = path(location.href);
+                    var there = path(otherUrl);
+                    var pairs = function (a, b) {
+                        return tilePages.indexOf(a) > -1 && coverPages.indexOf(b) > -1;
+                    };
+                    if (!pairs(here, there) && !pairs(there, here)) return;
+                    transition.types.add("app-morph");
+                    // An off-screen tile would fly in from outside the viewport.
+                    document.querySelectorAll(".app-tile, .apps-item, .cover").forEach(function (el) {
+                        var box = el.getBoundingClientRect();
+                        var visible = box.bottom > 0 && box.top < window.innerHeight;
+                        el.style.viewTransitionName = visible ? "" : "none";
+                    });
+                };
+                window.addEventListener("pageswap", function (event) {
+                    var to = event.activation && event.activation.entry;
+                    morph(event.viewTransition, to && to.url);
+                });
+                window.addEventListener("pagereveal", function (event) {
+                    var activation = window.navigation && window.navigation.activation;
+                    var from = activation && activation.from;
+                    morph(event.viewTransition, from && from.url);
+                });
+            })();
+        </script>
+        <slot name="head" />
     </head>
     <body>
-        <div class="wf v3 pal-spritz">
-            <a class="skip-link" href="#main">Skip to content</a>
-            <ThemeToggle />
-            {/* SoundToggle parked until an audio feature exists — see import. */}
+        <div class="wf v3">
+            <a class="skip-link" href="#main">{skipLabel}</a>
+            <slot name="header" />
             <slot />
         </div>
     </body>
@@ -129,7 +203,7 @@ const personSchema = {
         background: var(--text);
         color: var(--bg);
         text-decoration: none;
-        border-radius: var(--radius-sm);
+        border-radius: 0.5rem;
         font-family: var(--font-sans);
         font-size: 0.875rem;
         font-weight: 500;
@@ -139,7 +213,7 @@ const personSchema = {
     }
     .skip-link:focus-visible {
         transform: translateY(0);
-        outline: 0.125rem solid var(--accent);
+        outline: 0.125rem solid var(--lead-text);
         outline-offset: 0.125rem;
     }
     @media (prefers-reduced-motion: reduce) {

@@ -10,10 +10,11 @@
 
 # ─── Headers ────────────────────────────────────────────────────────
 # Security headers applied to every response. CSP is deliberately
-# omitted: Astro inlines five small <script> blocks (the BaseLayout
-# theme bootstrap + three component module scripts + the JSON-LD
-# Person schema). A strict CSP would need a SHA-256 hash for each
-# and would invalidate on every script edit — too brittle for the
+# omitted: the homepage carries eight inline <script> blocks (three
+# is:inline scripts for theme, page transitions and the hero, four
+# bundled component modules, and the JSON-LD Person schema). A strict
+# CSP would need a SHA-256 hash for each executable one and would
+# invalidate on every script edit — too brittle for the
 # value. A relaxed CSP with 'unsafe-inline' provides little
 # protection over no CSP at all, so neither is set for now.
 #

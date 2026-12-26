@@ -1,0 +1,49 @@
+---
+// App icon drawn in SVG. The three apps wear their fixed brand colours (same in
+// both themes); the day job keeps a pastel. Size: --app-icon-size (inherited).
+import type { HTMLAttributes } from "astro/types";
+import type { AppId } from "../../data/apps.ts";
+import { fillClass } from "../../data/format.ts";
+
+type Props = HTMLAttributes<"span"> & { app: AppId | "partners-bank" };
+
+const { app, class: className, ...rest } = Astro.props;
+---
+
+<span
+    {...rest}
+    class:list={[
+        "app-icon",
+        `app-icon-${app}`,
+        app === "partners-bank" && fillClass("lilac"),
+        className,
+    ]}
+    aria-hidden="true"
+>
+    {app === "dph-hned" && (
+        <svg viewBox="0 0 1024 1024" fill="currentcolor" aria-hidden="true" focusable="false">
+            <rect x="307" y="246" width="512" height="102" rx="51" opacity="0.55" />
+            <rect x="164" y="440" width="696" height="144" rx="72" />
+            <rect x="307" y="676" width="512" height="102" rx="51" opacity="0.55" />
+        </svg>
+    )}
+    {app === "evens" && (
+        <svg viewBox="0 0 44 44" fill="none" stroke="currentcolor" stroke-width="3.6" aria-hidden="true" focusable="false">
+            <circle cx="16" cy="22" r="10.5" />
+            <circle cx="28" cy="22" r="10.5" />
+        </svg>
+    )}
+    {app === "patrin" && (
+        // "Split Trail". Yellow is this month, on the left like the trail's leaf.
+        <svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false">
+            <path fill="#f7c545" d="M498.12 239.44Q498.12 239.44 498.12 239.44L498.12 239.44Q498.12 239.44 498.12 239.44L406.03 355.71Q398.76 364.88 392.44 374.72L324.48 480.48Q318.15 490.32 313.9 501.22L273.46 604.86Q269.21 615.76 270.45 627.39L281.37 729.57Q282.62 741.2 292.73 747.09L488.01 860.75Q498.12 866.64 498.12 854.94Z" />
+            <path fill="currentcolor" d="M525.88 784.56Q525.88 784.56 526.31 784.31L731.27 665.01Q741.38 659.12 742.63 647.49L753.55 545.31Q754.79 533.68 750.54 522.78L710.1 419.14Q705.85 408.24 699.52 398.4L631.56 292.64Q625.24 282.8 617.97 273.63L533.14 166.53Q525.88 157.36 525.88 169.06L525.88 784.06Q525.88 784.56 525.88 784.56Z" />
+        </svg>
+    )}
+    {app === "partners-bank" && (
+        <svg viewBox="0 0 44 44" fill="none" stroke="currentcolor" stroke-width="3.4" aria-hidden="true" focusable="false">
+            <rect x="6" y="11" width="32" height="22" rx="5" />
+            <path d="M6 19h32" />
+        </svg>
+    )}
+</span>

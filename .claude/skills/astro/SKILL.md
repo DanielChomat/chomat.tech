@@ -1,6 +1,6 @@
 ---
 name: astro
-description: Astro framework reference, but project-aware for chomat.tech v2. Use when a question is about Astro itself — CLI commands, project structure, Content Collections, adapters, hydration islands, view transitions — and you want the answer routed through this repo's conventions (Yarn, Biome, vanilla CSS with @layer, MDX 4, no React). Defers to AGENTS.md for hard rules and to docs.astro.build for everything else.
+description: Astro framework reference, but project-aware for chomat.tech v2. Use when a question is about Astro itself — CLI commands, project structure, Content Collections, adapters, hydration islands, view transitions — and you want the answer routed through this repo's conventions (Yarn, Biome, vanilla CSS with @layer, MDX 5, no React). Defers to AGENTS.md for hard rules and to docs.astro.build for everything else.
 ---
 
 # Astro on chomat.tech v2
@@ -18,16 +18,15 @@ for everything else.
 
 ## What's installed
 
-- **Astro 5.x** — static generation, Content Collections,
-  `<ClientRouter />`. Don't bump major.
-- **`@astrojs/mdx@^4`** — MDX 4. Bumping to 5 requires Astro 6;
-  don't do it in isolation.
+- **Astro 6.x** — static generation, Content Collections. No
+  `<ClientRouter />`: transitions are native `@view-transition`.
+  Don't bump major.
+- **`@astrojs/mdx@^5`** — MDX 5, paired with Astro 6.
 - **`@astrojs/sitemap`** — generates `sitemap-index.xml` at build.
-- **`@fontsource-variable/geist`**, **`@fontsource-variable/geist-mono`**
-  — self-hosted variable fonts. No CDN.
+- **`@fontsource-variable/geist`** — self-hosted variable font. No CDN.
 - **TypeScript strict** everywhere.
 - **No React, no Solid, no Preact.** Interactivity = vanilla
-  `<script>` blocks inside `.astro` files.
+  `<script>` blocks inside `.astro` files (larger ones in `src/scripts/`).
 
 ---
 
@@ -35,37 +34,24 @@ for everything else.
 
 ```
 src/
-├── components/
-│   ├── homepage/      One per section (Hero, Now, Experience, Work,
-│   │                  Tech, Companies, Contact, SiteFooter)
-│   ├── nav/           NavCapsule, MobileMenu, SoundToggle
-│   └── primitives/    Pill, Kicker, Placeholder, HandArrow, …
-├── content/
-│   ├── config.ts      Zod schemas for projects/experience/
-│   │                  companies/about
-│   ├── projects/*.mdx
-│   ├── experience/*.mdx
-│   ├── companies/*.json
-│   └── about/index.mdx
-├── data/
-│   ├── site.ts        All site-level prose (hero, sections, footer)
-│   └── format.ts      formatIntervals, isCurrent, bentoCol,
-│                      stickerClass, tintClass
+├── components/        home/, shell/, apps/, case-study/, experience/,
+│                      patrin/, vatnow/, nav/
+├── content/           projects/, experience/, companies/, about/
+├── content.config.ts  Zod schemas for the four collections
+├── data/              site.ts, apps.ts, evens.ts, patrin.ts, vatnow.ts,
+│                      qr.ts, format.ts
 ├── layouts/
 │   └── BaseLayout.astro
-├── pages/
-│   ├── index.astro    Homepage (composes the sections)
-│   ├── 404.astro      /404
-│   └── experience.astro   /experience long-form
+├── pages/             index, apps, experience, evens, patrin, vatnow, 404
+├── scripts/
+│   └── hero-stage.ts
 └── styles/
     ├── global.css     @layer order + @import partials
-    ├── reset.css
-    ├── tokens.css     .wf root + .wf.pal-newsprint + .wf.v3
-    ├── type.css
-    ├── utilities.css
-    └── components/    card / pill / controls / nav / layout /
-                        decorations
+    ├── reset.css, tokens.css, type.css
+    └── components/    tile / button / shell / phone / transitions
 ```
+
+See AGENTS.md "File layout" for the full map.
 
 ---
 
@@ -92,21 +78,21 @@ afterwards, all subsequent builds go through `yarn`.
 
 ## Content Collections (the actual schema)
 
-Defined in `src/content/config.ts`. Four collections:
+Defined in `src/content.config.ts`. Four collections:
 
-- **`projects`** — portfolio entries under `src/content/projects/*.mdx`.
+- **`projects`** — "Earlier work" entries under `src/content/projects/*.mdx`.
   Required: `title`, `tagline`, `status`, `kind`. See `/add-project`.
 - **`experience`** — roles under `src/content/experience/*.mdx`.
-  Required: `company`, `title`, `intervals` (min 1), `summary`.
-  See `/add-experience`. Partners Bank uses two intervals (left,
-  came back).
-- **`companies`** — logo-strip data, JSON files.
-- **`about`** — bio + languages, MDX.
+  Required: `company`, `title`, `intervals` (min 1), `summary`,
+  `roleLine`, `lead`, `tile`. See `/add-experience`. Partners Bank has
+  one file per stint.
+- **`companies`** — logo-row data, JSON files.
+- **`about`** — bio, MDX (no page reads it).
 
 Loaders use the `glob()` loader from `astro/loaders`. MDX bodies
 are rendered via `const { Content } = await render(entry)`.
 
-If you change a schema in `config.ts`, run `yarn check:astro` —
+If you change a schema in `content.config.ts`, run `yarn check:astro` —
 it regenerates types in `.astro/`. The dev server picks them up
 automatically.
 
@@ -124,7 +110,7 @@ automatically.
   for below-fold images.
 - **CSS custom properties cannot be used in `@media` conditions.**
   No browser supports `@media (max-width: var(--bp))`. Use a
-  literal `45rem`.
+  literal value.
 - **Native CSS nesting only** — no preprocessor. `& .child`,
   `& > .child`, `&.state`, `&[data-x]`, `&:hover`.
 
@@ -137,7 +123,7 @@ automatically.
 | A homepage section | `/add-section` | Scaffolds the .astro file, SITE copy block, and registers in index.astro. |
 | A portfolio project | `/add-project` | Builds an MDX entry against the projects schema. |
 | A role / employer | `/add-experience` | Builds an MDX entry; the Partners Bank "came back" pattern is documented. |
-| A new top-level page (peer of /experience, /404) | No skill — copy `src/pages/experience.astro` as a starting point. Mount NavCapsule + MobileMenu + SoundToggle. |
+| A new top-level page (peer of /experience, /404) | No skill — copy `src/pages/experience.astro` as a starting point. Mount SiteNav (slot `header`), ContactSection and Footer. |
 | An integration (e.g., `@astrojs/cloudflare`) | `npx astro add <name> --yes`, then re-run `yarn check:astro` to sync types. |
 
 ---
@@ -147,10 +133,10 @@ automatically.
 - Don't add React, Preact, or any React-based build tool
   (`@react-pdf/renderer`). Use Puppeteer for the planned
   `/resume.pdf`.
-- Don't bump `@astrojs/mdx` to 5 without bumping Astro to 6.
+- Don't bump `@astrojs/mdx` or Astro majors in isolation.
 - Don't switch to pnpm; Yarn is the package manager.
-- Don't add a tablet breakpoint — the repo uses one mobile
-  breakpoint at `45rem`.
+- Don't add breakpoints beyond the mobile one (`45rem`) and the
+  documented `66rem`.
 - Don't add inline `style=""` (one exception: dynamic CSS custom
   properties).
 

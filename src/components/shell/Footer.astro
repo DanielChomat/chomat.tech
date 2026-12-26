@@ -1,0 +1,44 @@
+---
+import { SITE } from "../../data/site.ts";
+
+type Props = {
+    copyright?: string;
+    /** Link to the 404 page; only the homepage has it. */
+    showLostLink?: boolean;
+    languagesLabel?: string;
+    languages?: readonly string[];
+    /** The entry of `languages` this page is written in. */
+    currentLanguage?: string;
+    backToTop?: string;
+};
+
+const { notFoundLink } = SITE.siteFooter;
+
+const {
+    copyright = SITE.siteFooter.copyright,
+    showLostLink = false,
+    languagesLabel = SITE.siteFooter.languagesLabel,
+    languages = SITE.siteFooter.languages,
+    currentLanguage = SITE.siteFooter.currentLanguage,
+    backToTop = SITE.siteFooter.backToTop,
+} = Astro.props;
+---
+
+<footer class="wrap site-foot">
+    <span>{copyright}</span>
+    <div class="site-foot-end">
+        {
+            showLostLink && (
+                <a class="text-link site-foot-lost" href={notFoundLink.href}>
+                    {notFoundLink.label}
+                </a>
+            )
+        }
+        <ul class="site-foot-languages" aria-label={languagesLabel}>
+            {languages.map((language) => (
+                <li aria-current={language === currentLanguage ? "true" : undefined}>{language}</li>
+            ))}
+        </ul>
+        <a class="text-link" href="#top">{backToTop}</a>
+    </div>
+</footer>
