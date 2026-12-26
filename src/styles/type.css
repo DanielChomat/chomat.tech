@@ -10,6 +10,7 @@
             font-size: var(--display-size, clamp(4rem, 10.4vw, 9.25rem));
             font-weight: 700;
             line-height: 0.95;
+            text-wrap: balance;
 
             @media (max-width: 45rem) {
                 font-size: var(--display-size, clamp(3.5rem, 21.5vw, 5.25rem));

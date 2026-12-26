@@ -3,7 +3,7 @@
 type Props = {
     /** Accessible name of the nav landmark. */
     label: string;
-    links: readonly { href: string; label: string }[];
+    links: readonly { href: string; label: string; hreflang?: string }[];
 };
 
 const { label, links } = Astro.props;
@@ -13,7 +13,7 @@ const { label, links } = Astro.props;
     <ul>
         {links.map((link) => (
             <li>
-                <a class="text-link" href={link.href}>{link.label}</a>
+                <a class="text-link" href={link.href} hreflang={link.hreflang}>{link.label}</a>
             </li>
         ))}
     </ul>
