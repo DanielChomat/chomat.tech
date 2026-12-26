@@ -100,7 +100,7 @@ yarn build            # production build, surfaces MDX schema errors
 ```
 
 Both should pass before you ship. (Use `/verify` for this — it also
-filters Biome's `noUnusedImports` false positives on `.astro` files.)
+runs Biome.)
 
 ### 9. Focus states (folded in from Vercel web-interface-guidelines)
 

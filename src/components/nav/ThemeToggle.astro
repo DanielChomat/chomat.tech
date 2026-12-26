@@ -130,7 +130,8 @@ const { toDarkLabel = SITE.shell.themeToDark, toLightLabel = SITE.shell.themeToL
         const mq = window.matchMedia("(prefers-color-scheme: dark)");
         const onChange = (event: MediaQueryListEvent) => {
             try {
-                if (localStorage.getItem("theme")) return;
+                const stored = localStorage.getItem("theme");
+                if (stored === "dark" || stored === "light") return;
             } catch {
                 /* storage disabled — still follow the OS */
             }
