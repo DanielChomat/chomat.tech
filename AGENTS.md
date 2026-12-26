@@ -10,7 +10,7 @@ This file is the *operational* layer (how, not what).
 
 ## Stack at a glance
 
-- **Astro 6.x** (static generation, Content Collections). There is **no
+- **Astro 7.x** (static generation, Content Collections). There is **no
   `<ClientRouter />`**: page transitions are native cross-document
   `@view-transition` (`src/styles/components/transitions.css`). Collection
   config lives at `src/content.config.ts` (the legacy `src/content/config.ts`
@@ -18,10 +18,15 @@ This file is the *operational* layer (how, not what).
 - **TypeScript** everywhere, strict mode.
 - **Vanilla CSS** with PostCSS (no preprocessor, no Tailwind). Native nesting +
   `@layer` cascade.
-- **MDX 5** for content (`@astrojs/mdx@^5`, paired with Astro 6).
+- **MDX** for content (`@astrojs/mdx@^8`, paired with Astro 7).
 - **Yarn** is the active package manager (lockfile = `yarn.lock`). Don't switch to
   another one without asking.
-- **Node 22 LTS** on Netlify (`.nvmrc`); some deps (`sitemap@9`) require ≥20.19.5.
+- **Node 22 LTS**: `.nvmrc` pins the exact version `22.24.0` (Netlify reads it)
+  because the toolchain (`astro`, `@astrojs/mdx`) needs ≥22.23.4, which a bare
+  `22` does not guarantee. `sitemap@10` alone needs ≥22.22.1.
+- **`resolutions`** in `package.json` force `css-select@^7` and `css-what@^8.1`
+  under `svgo` (which asks for `^6` / `^7`) to get patched `domutils` 4.1+ and
+  `css-what` 8.1+. Remove them once `svgo` depends on those itself.
 - **Biome 2.x** for lint+format. Stylelint is *not* installed — CSS-keyword-case
   is uncatched by tooling but we fix it on review.
 - **No React, no Solid, no Preact.** Interactivity = vanilla `<script>` blocks
@@ -51,7 +56,7 @@ src/
 │   ├── experience/*.mdx   one role per file (Partners Bank has two, one per stint)
 │   ├── companies/*.json   logo-row data
 │   └── about/index.mdx    bio (no page reads it)
-├── content.config.ts      Zod schemas for projects/experience/companies/about (Astro 6 location)
+├── content.config.ts      Zod schemas for projects/experience/companies/about
 ├── data/
 │   ├── site.ts            site-level prose (hero, sections, contact, footer, page copy, 404)
 │   ├── apps.ts            the apps I build (name, status, tint, links, blurbs)
@@ -193,7 +198,7 @@ Decorative SVGs get `aria-hidden="true"` and `focusable="false"`.
 
 - **Project / experience / company / about content** lives in Content
   Collections under `src/content/`. Validated by Zod schemas in
-  `src/content.config.ts` (the Astro 6 location; the legacy
+  `src/content.config.ts` (the legacy
   `src/content/config.ts` was removed in v6 — see "Stack at a glance").
 - **Site-level prose** (hero copy, section headings, contact links, footer)
   lives in `src/data/site.ts` as one big typed object. Components import
@@ -223,10 +228,14 @@ Decorative SVGs get `aria-hidden="true"` and `focusable="false"`.
   not modules; they are for code that must run before paint.
 - `NodeListOf<T>` doesn't implement `Symbol.iterator` under Astro's TS lib
   config. Wrap in `Array.from(…)` before `for…of`.
-- Astro Content Collections (v6) use the `glob()` loader from
+- Astro Content Collections use the `glob()` loader from
   `astro/loaders`. Render MDX bodies via `const { Content } = await render(entry)`.
 - Astro Image — `<Image>` with explicit dimensions is the canonical path.
   Sharp is auto-installed.
+- `compressHTML` stays `true` in `astro.config.mjs`: the Astro 7 default (`"jsx"`)
+  drops the spaces between inline elements.
+- The Astro 7 compiler scopes nested descendants in a component `<style>` less
+  tightly, so nested rules can reach into child components.
 
 ---
 
