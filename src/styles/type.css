@@ -1,69 +1,47 @@
-/* Type scale + v3 overrides + color helpers.
+/* Type scale: .display, .heading-1, .heading-2, .lede and .num.
    Everything sits under a single .wf block via native nesting.
    Loaded into @layer base. */
 
 @layer base {
     .wf {
-        & .t-heading {
-            font-size: clamp(1.5rem, 4vw, 1.75rem);
-            line-height: 1.1;
-            font-weight: 500;
+        /* Hero name and other poster-size words. --display-size overrides. */
+        & .display {
             margin: 0;
-            overflow-wrap: break-word;
+            font-size: var(--display-size, clamp(4rem, 10.4vw, 9.25rem));
+            font-weight: 700;
+            line-height: 0.95;
+
+            @media (max-width: 45rem) {
+                font-size: var(--display-size, clamp(3.5rem, 21.5vw, 5.25rem));
+            }
+        }
+        /* Page title on subpages. */
+        & .heading-1 {
+            margin: 0;
+            font-size: clamp(3rem, 7.4vw, 6.5rem);
+            font-weight: 700;
+            line-height: 1;
             text-wrap: balance;
         }
-        & .t-title {
-            font-size: 1.0625rem;
-            line-height: 1.2;
-            font-weight: 500;
+        /* Section title. */
+        & .heading-2 {
             margin: 0;
-            overflow-wrap: break-word;
+            font-size: clamp(2.5rem, 4.6vw, 4rem);
+            font-weight: 600;
+            line-height: 1.05;
+            text-wrap: balance;
         }
-        & .t-body {
-            font-size: 0.875rem;
-            line-height: 1.5;
-            font-weight: 400;
-            color: var(--text);
+        & .lede {
             margin: 0;
-            overflow-wrap: break-word;
-
-            & > p {
-                margin: 0;
-            }
-            & > p + p {
-                margin-top: 0.75em;
-            }
-        }
-        & .t-small {
-            font-size: 0.8125rem;
+            max-width: 42ch;
             color: var(--muted);
-            /* Year ranges, interval counters, and the Companies strip date/count
-               all render through .t-small — keep their digits fixed-width so the
-               columns don't jiggle as glyphs change. */
-            font-variant-numeric: tabular-nums;
-        }
-        /* V3 type overrides */
-        &.v3 {
-            & .t-mega {
-                /* Floor lowered to 2rem so "Daniel Chomat*" fits the hero on
-                   ~320px-wide phones (Geist medium needs ~3rem of real estate
-                   per char × 13 chars; the 14vw curve takes over above 230px).
-                   Max is parameterised via --t-mega-max so individual pages can
-                   bump the cap without rewriting the clamp — V4bHero sets 10rem
-                   (160px) on the homepage, the v3 default of 8.25rem (132px)
-                   stays put for /experience and /404. */
-                font-size: clamp(2rem, 14vw, var(--t-mega-max, 8.25rem));
-                line-height: 0.86;
-                font-weight: 500;
-                margin: 0;
-                overflow-wrap: break-word;
-                text-wrap: balance;
+            font-size: 1.25rem;
+            text-wrap: pretty;
+
+            @media (max-width: 45rem) {
+                font-size: 1.125rem;
             }
         }
-
-        /* Color helpers */
-        & .muted { color: var(--muted); }
-        & .faint { color: var(--faint); }
-        & .accent { color: var(--accent); }
+        & .num { font-variant-numeric: tabular-nums; }
     }
 }

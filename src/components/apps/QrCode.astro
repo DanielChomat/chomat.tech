@@ -1,0 +1,24 @@
+---
+// Decorative QR code, generated at build time. Size: --qr-size.
+import type { HTMLAttributes } from "astro/types";
+import { QR_PATH, QR_SIZE } from "../../data/qr.ts";
+
+type Props = HTMLAttributes<"svg">;
+
+const { class: className, ...rest } = Astro.props;
+
+// White margin around the modules, in module units.
+const QUIET = 1.5;
+const box = QR_SIZE + QUIET * 2;
+---
+
+<svg
+    {...rest}
+    class:list={["qr-code", className]}
+    viewBox={`${-QUIET} ${-QUIET} ${box} ${box}`}
+    shape-rendering="crispEdges"
+    aria-hidden="true"
+    focusable="false"
+>
+    <path d={QR_PATH} fill="currentcolor"></path>
+</svg>

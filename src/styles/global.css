@@ -2,15 +2,15 @@
    chomat.tech — design system entry point (manifest)
    ----------------------------------------------------------
    Type:    Geist Sans
-   Color:   warm off-white / near-black + 1 teal accent
+   Color:   OKLCH "Daylight" / "Night shift" (tokens.css)
    Sizing:  rem-first (1rem = 16px). 1px hairlines stay px.
-   Cascade: @layer reset → base → components → utilities.
+   Cascade: @layer reset → base → components.
    Each partial declares its own @layer membership; this file
    only declares the layer order and imports the partials in
    that order. Vite inlines every @import at build time.
    ───────────────────────────────────────────────────────── */
 
-@layer reset, base, components, utilities;
+@layer reset, base, components;
 
 /* Fonts — self-hosted via @fontsource-variable. */
 @import "@fontsource-variable/geist/wght.css";
@@ -19,10 +19,8 @@
 @import "./reset.css";                  /* @layer reset      */
 @import "./tokens.css";                 /* @layer base       */
 @import "./type.css";                   /* @layer base       */
-@import "./components/card.css";        /* @layer components */
-@import "./components/logomark.css";    /* @layer components */
-@import "./components/sticker.css";     /* @layer components */
-@import "./components/controls.css";    /* @layer components */
-@import "./components/nav.css";         /* @layer components */
-@import "./components/layout.css";      /* @layer components */
-@import "./utilities.css";              /* @layer utilities  */
+@import "./components/tile.css";        /* @layer components */
+@import "./components/button.css";      /* @layer components */
+@import "./components/shell.css";       /* @layer components */
+@import "./components/phone.css";       /* @layer components */
+@import "./components/transitions.css"; /* @layer components */

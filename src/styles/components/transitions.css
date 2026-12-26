@@ -1,0 +1,112 @@
+/* Theme reveal and page transitions. Root-level rules here are a documented
+   exception to .wf nesting. */
+
+/* Page navigation: the two documents crossfade, and between / or /apps and a
+   case study an app tile grows into its cover. */
+@view-transition {
+    navigation: auto;
+}
+
+@layer components {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation-duration: 450ms;
+        animation-timing-function: var(--ease-out);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        ::view-transition-group(*),
+        ::view-transition-old(*),
+        ::view-transition-new(*) {
+            animation-duration: 150ms;
+        }
+    }
+
+    /* BaseLayout adds the app-morph type when a navigation should morph. No
+       names under reduced motion, which leaves only the page crossfade. A group
+       takes its class from the destination page, so the class says which way
+       the morph goes. */
+    @media (prefers-reduced-motion: no-preference) {
+        html:active-view-transition-type(app-morph) .wf {
+            & :is(.app-tile, .apps-item, .cover) {
+                view-transition-name: var(--vt-name);
+                view-transition-class: to-tile;
+            }
+            & .cover {
+                view-transition-class: to-cover;
+            }
+        }
+    }
+
+    /* Tile and cover differ in shape: fill the morphing box and crop. */
+    ::view-transition-image-pair(*.to-cover),
+    ::view-transition-image-pair(*.to-tile) {
+        overflow: clip;
+        border-radius: 1.5rem;
+    }
+    ::view-transition-old(*.to-cover),
+    ::view-transition-new(*.to-cover),
+    ::view-transition-old(*.to-tile),
+    ::view-transition-new(*.to-tile) {
+        height: 100%;
+        object-fit: cover;
+        object-position: top;
+    }
+
+    /* To a case study: the cover is solid from the start and the tile fades off
+       it. Naming the fade alone drops the browser's additive blending. */
+    ::view-transition-new(*.to-cover) {
+        animation: none;
+        mix-blend-mode: normal;
+    }
+    ::view-transition-old(*.to-cover) {
+        z-index: 1;
+        object-fit: contain;
+        animation-name: -ua-view-transition-fade-out;
+        mix-blend-mode: normal;
+    }
+    /* A cover with no tile to grow from fades in as usual. */
+    ::view-transition-new(*.to-cover):only-child {
+        animation: revert;
+    }
+
+    /* Back to a tile or /apps row: contained, or a short row would be blown up. */
+    ::view-transition-new(*.to-tile) {
+        object-fit: contain;
+    }
+    /* The other tiles paint above the growing one, so they leave early. */
+    ::view-transition-old(*.to-tile):only-child {
+        animation-duration: 150ms;
+    }
+
+    /* Theme reveal: ThemeToggle sets the attribute only while switching. */
+    html[data-theme-switching] {
+        & *,
+        & *::before,
+        & *::after {
+            view-transition-name: none !important;
+            transition: none !important;
+        }
+
+        &::view-transition-old(root),
+        &::view-transition-new(root) {
+            mix-blend-mode: normal;
+        }
+        &::view-transition-old(root) {
+            animation: none;
+        }
+        &::view-transition-new(root) {
+            animation: theme-reveal 600ms var(--ease-out) both;
+        }
+    }
+
+    @keyframes theme-reveal {
+        from {
+            clip-path: circle(0 at var(--reveal-x) var(--reveal-y));
+        }
+        to {
+            clip-path: circle(var(--reveal-radius) at var(--reveal-x) var(--reveal-y));
+        }
+    }
+}

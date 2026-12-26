@@ -1,13 +1,12 @@
 ---
 name: verify
-description: Run check:astro + build + biome and report only the real errors. Use before committing or pushing a branch. Filters out Biome's noUnusedImports false positives on .astro files (template-only imports), per AGENTS.md.
+description: Run check:astro + build + biome and report the errors. Use before committing or pushing a branch.
 ---
 
 # /verify
 
 One-shot pre-push gate for chomat.tech. Catches the things that break
-CI, but stays quiet about the false positives Biome emits for
-`.astro` template-only imports.
+CI.
 
 ## Steps
 
@@ -32,24 +31,11 @@ CI, but stays quiet about the false positives Biome emits for
 3. **Biome (lint + format)**
 
    ```bash
-   npx biome check .
+   yarn check:lint
    ```
 
-   Run, then filter:
-
-   - **Ignore** `lint/correctness/noUnusedImports` *only* on `.astro`
-     files — Biome can't see template-only usage of imported
-     components (per AGENTS.md).
-   - **Report** everything else (real `error` and `warning` lines).
-
-   ⚠ The filter is by extension, not by analysis — if a `.astro`
-   file ever has a genuinely unused import (rare but possible:
-   stale dev import, refactored-out type), this skill will hide it.
-   Show the user the *filtered* count alongside the real findings
-   so they can spot-check if they want.
-
-   When summarising, separate "real findings" from "skipped false
-   positives" so the user can audit the filter.
+   Report every `error` and `warning`. `biome.json` already turns the
+   unused-import and unused-variable rules off for `.astro` files.
 
 ## What this skill does not do
 
@@ -65,7 +51,6 @@ After running, report:
 
 - `check:astro`: pass / fail (and the diagnostic count if non-zero)
 - `yarn build`: pass / fail (and which page failed if any)
-- `biome`: real-error count, real-warning count, and the count of
-  `noUnusedImports`-on-`.astro` lines you filtered out
+- `biome`: error count and warning count
 
 Keep it under ~10 lines unless something failed.

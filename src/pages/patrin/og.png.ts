@@ -18,11 +18,11 @@ const [geistMedium, geistRegular, icon] = await Promise.all([
 ]);
 const iconSrc = `data:image/png;base64,${icon.toString("base64")}`;
 
-// Light palette of PatrinLayout.
-const SURFACE = "#fafaf8";
-const INK = "#1c1c1e";
-const MUTED = "#6e6e73";
-const ACCENT = "#2e5e4e";
+// Patrin's paper and green, plus the light --text and --muted from tokens.css.
+const BG = "#f6f8f5";
+const INK = "#1a1e2e";
+const MUTED = "#5e6372";
+const ACCENT = "#1f5a41";
 
 const WIDTH = 1200;
 const HEIGHT = 630;
@@ -40,7 +40,7 @@ export const GET: APIRoute = async () => {
                     flexDirection: "column",
                     justifyContent: "space-between",
                     padding: "80px",
-                    background: SURFACE,
+                    background: BG,
                     color: INK,
                     fontFamily: "Geist",
                 },

@@ -1,0 +1,100 @@
+---
+// Case-study cover: title and state beside a phone in a bottom-aligned window.
+import { APPS, type AppId } from "../../data/apps.ts";
+import { fillClass } from "../../data/format.ts";
+import AppScreen from "../apps/AppScreen.astro";
+import PhoneFrame from "../apps/PhoneFrame.astro";
+
+type Props = {
+    app: AppId;
+    title: string;
+    lede: string;
+    /** Platform and status line. */
+    state: string;
+};
+
+const { app, title, lede, state } = Astro.props;
+
+const entry = APPS.find(({ id }) => id === app)!;
+---
+
+<header
+    class:list={["cover", fillClass(entry.tint)]}
+    style={`--vt-name: ${entry.transitionName};`}
+>
+    <div class="cover-text">
+        <h1 class="heading-1">{title}</h1>
+        <p class="cover-lede">{lede}</p>
+        <p class="cover-state">{state}</p>
+        {Astro.slots.has("actions") && (
+            <div class="cover-actions">
+                <slot name="actions" />
+            </div>
+        )}
+    </div>
+    <div class="cover-phone">
+        <PhoneFrame size="cover">
+            <AppScreen app={app} />
+        </PhoneFrame>
+    </div>
+</header>
+
+<style>
+    /* No background or colour here: scoped rules would beat the .fill-* class. */
+    .cover {
+        --cover-pad: clamp(1.75rem, 5vw, 4.5rem);
+
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 18.75rem;
+        gap: 2.5rem;
+        padding: var(--cover-pad) clamp(1.75rem, 6vw, 5.5rem) 0;
+        overflow: hidden;
+        border-radius: 1.5rem;
+
+        @media (max-width: 66rem) {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 0.75rem;
+        }
+    }
+
+    .cover-text {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        align-self: center;
+        gap: 1.125rem;
+        padding-bottom: var(--cover-pad);
+    }
+
+    .cover-lede {
+        max-width: 30ch;
+        margin: 0;
+        font-size: clamp(1.25rem, 2.1vw, 1.75rem);
+        font-weight: 500;
+        line-height: 1.3;
+        text-wrap: pretty;
+    }
+
+    .cover-state {
+        margin: 0;
+        color: var(--muted);
+    }
+
+    .cover-actions {
+        margin-top: 0.5rem;
+    }
+
+    /* The phone is as tall as its screen; what outgrows this box is cut off. */
+    .cover-phone {
+        /* Centred at phone width, so on narrow screens it spills into the
+           cover's padding instead of losing its sides. */
+        justify-self: center;
+        align-self: end;
+        height: 31.25rem;
+        overflow: hidden;
+
+        @media (max-width: 66rem) {
+            height: 26.5625rem;
+        }
+    }
+</style>

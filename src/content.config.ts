@@ -1,6 +1,7 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "zod";
+import { TILE_TINTS } from "./data/format.ts";
 
 const stickerTone = z.enum(["butter", "sage", "rose", "sky", "lavender", "teal"]);
 const bentoSize = z.enum(["sm", "md", "lg", "xl"]);
@@ -34,6 +35,8 @@ const projects = defineCollection({
             })
             .optional(),
         homeLabel: z.string().optional(),
+        // Set it to list the project under "Earlier work" on /experience.
+        earlierLabel: z.string().optional(),
         order: z.number().default(0),
     }),
 });
@@ -55,6 +58,14 @@ const experience = defineCollection({
         tech: z.array(z.string()).default([]),
         nda: z.boolean().default(false),
         summary: z.string(),
+        // Display name when it differs from `company` ("Partners Bank, again").
+        heading: z.string().optional(),
+        // Follows the years on /experience: "mobile engineer".
+        roleLine: z.string(),
+        // Follows the years on the homepage: "2019–21, front-end".
+        homeRole: z.string().optional(),
+        lead: z.string(),
+        tile: z.enum(TILE_TINTS),
         tint: z
             .enum([
                 "butter",

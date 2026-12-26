@@ -4,27 +4,29 @@ Rules and conventions for AI agents (and humans) working on **chomat.tech v2**.
 Read this before editing — it captures decisions already made so they don't get
 relitigated on every PR.
 
-The canonical product spec lives in `TECHNICAL_ROADMAP.md`; this file is the
-*operational* layer (how, not what).
+This file is the *operational* layer (how, not what).
 
 ---
 
 ## Stack at a glance
 
-- **Astro 6.x** (static generation, Content Collections, `<ClientRouter />`).
-  Collection config lives at `src/content.config.ts` (the legacy
-  `src/content/config.ts` location was removed in v6).
+- **Astro 6.x** (static generation, Content Collections). There is **no
+  `<ClientRouter />`**: page transitions are native cross-document
+  `@view-transition` (`src/styles/components/transitions.css`). Collection
+  config lives at `src/content.config.ts` (the legacy `src/content/config.ts`
+  location was removed in v6).
 - **TypeScript** everywhere, strict mode.
 - **Vanilla CSS** with PostCSS (no preprocessor, no Tailwind). Native nesting +
   `@layer` cascade.
 - **MDX 5** for content (`@astrojs/mdx@^5`, paired with Astro 6).
-- **Yarn** is the active package manager (lockfile = `yarn.lock`). The spec
-  mentions pnpm; don't switch without asking.
+- **Yarn** is the active package manager (lockfile = `yarn.lock`). Don't switch to
+  another one without asking.
 - **Node 22 LTS** on Netlify (`.nvmrc`); some deps (`sitemap@9`) require ≥20.19.5.
 - **Biome 2.x** for lint+format. Stylelint is *not* installed — CSS-keyword-case
   is uncatched by tooling but we fix it on review.
 - **No React, no Solid, no Preact.** Interactivity = vanilla `<script>` blocks
-  inside `.astro` files. The same applies to React-based build tooling
+  inside `.astro` files (larger behaviour can live in `src/scripts/`). The same
+  applies to React-based build tooling
   (`@react-pdf/renderer` is off the table; use Puppeteer for `/resume.pdf` when
   that ships).
 
@@ -34,37 +36,50 @@ The canonical product spec lives in `TECHNICAL_ROADMAP.md`; this file is the
 
 ```
 src/
+├── assets/                fonts for the OG images; VAT Now images
 ├── components/
-│   ├── homepage/          one component per section (Hero, Now, Experience, …)
-│   ├── vatnow/            VatNowPage, the whole standalone VAT Now page (both languages)
-│   ├── nav/               NavCapsule, MobileMenu, SoundToggle, ThemeToggle
-│   └── primitives/        small reusable bits (Pill, HandArrow, LogoMark, Placeholder, …)
+│   ├── home/              homepage sections (HeroStage, Now, Apps, Work, Tech)
+│   ├── shell/             SiteNav (with its mobile menu), ContactSection, Footer
+│   ├── apps/              AppIcon, AppScreen, PhoneFrame, QrCode
+│   ├── case-study/        Cover, Chapter, Figure, NextApps
+│   ├── experience/        Role, EarlierWork, CompanyRow
+│   ├── patrin/            WaitlistCta, PatrinTrail (trail band on /patrin and the app screen)
+│   ├── vatnow/            VatNowPage, the VAT Now case study (both languages)
+│   └── nav/               ThemeToggle
 ├── content/
-│   ├── projects/*.mdx     one project per file
-│   ├── experience/*.mdx   one role/company per file (Partners Bank has 2 intervals)
-│   ├── companies/*.json   logo-strip data
-│   └── about/index.mdx    bio + languages
+│   ├── projects/*.mdx     one project per file (/experience "Earlier work")
+│   ├── experience/*.mdx   one role per file (Partners Bank has two, one per stint)
+│   ├── companies/*.json   logo-row data
+│   └── about/index.mdx    bio (no page reads it)
 ├── content.config.ts      Zod schemas for projects/experience/companies/about (Astro 6 location)
 ├── data/
-│   ├── site.ts            ALL site-level prose (hero, section headers, contact, footer, notFound)
-│   ├── patrin.ts          all prose and the waitlist setting for the standalone /patrin page
-│   ├── vatnow.ts          cs + en prose for the standalone /vatnow and /vatnow/en app pages
-│   └── format.ts          display helpers (formatIntervals, bentoCol, stickerClass, tintClass, initials)
+│   ├── site.ts            site-level prose (hero, sections, contact, footer, page copy, 404)
+│   ├── apps.ts            the apps I build (name, status, tint, links, blurbs)
+│   ├── evens.ts           prose for /evens
+│   ├── patrin.ts          prose and the waitlist setting for /patrin
+│   ├── vatnow.ts          cs + en prose for /vatnow and /vatnow/en
+│   ├── qr.ts              decorative QR pattern (encodes nothing)
+│   └── format.ts          formatShortInterval, formatPlatformLine, formatList, TILE_TINTS, AppTint, fillClass
 ├── layouts/
-│   └── BaseLayout.astro   <html>, <head>, theme-color metas, viewport, fonts
+│   └── BaseLayout.astro   <html>, <head>, theme-color metas, viewport, theme bootstrap
 ├── pages/
-│   ├── index.astro        composes the homepage sections; reads nav from SITE
+│   ├── index.astro        composes the homepage sections
+│   ├── apps.astro         /apps
 │   ├── experience.astro   long-form /experience subpage
-│   ├── 404.astro          sketched not-found page (copy from SITE.notFound)
+│   ├── evens.astro        /evens case study
+│   ├── patrin.astro       /patrin landing + case study (plus patrin/og.png.ts)
+│   ├── vatnow.astro       /vatnow (vatnow/en.astro is the English page)
+│   ├── 404.astro          not-found page (copy from SITE.lostPage)
 │   ├── og.png.ts          static /og.png (Satori + Resvg)
 │   └── robots.txt.ts      robots rules + sitemap reference
+├── scripts/
+│   └── hero-stage.ts      homepage hero behaviour
 └── styles/
     ├── global.css         manifest: @layer order + @import partials
     ├── reset.css
-    ├── tokens.css         .wf root + .wf.pal-newsprint / .wf.pal-spritz + .wf.v3; dark via html[data-theme="dark"]
-    ├── type.css
-    ├── utilities.css      bento grid, flex helpers, dividers
-    └── components/        card / pill / controls / nav / layout / decorations / logomark
+    ├── tokens.css         light/dark tokens on :root and html[data-theme]; .wf base
+    ├── type.css           .display / .heading-1 / .heading-2 / .lede / .num
+    └── components/        tile / button / shell / phone / transitions
 ```
 
 Component-local layout/visual tweaks go in scoped `<style>` blocks at the
@@ -80,44 +95,57 @@ bottom of each `.astro` file. The design system lives in `src/styles/`.
   - `1px` hairline borders / dividers (`border: 1px solid var(--line)`,
     `height: 1px`).
   - Box-shadow offsets (e.g., `0 1px 0 …`, `2px 2px 0 var(--text)`).
-  - JS-internal pixels in `IntersectionObserver` rootMargin (DOM API requirement).
-  - Sub-pixel decoration values inside SVG data URIs.
+  - JS-measured pixels passed to CSS, like the theme-reveal origin and radius
+    in `ThemeToggle`.
 - **Fluid type** via `clamp(min-rem, vw-based-mid, max-rem)`. Used for
-  `.t-mega`, `.t-heading`, and the Now featured `<h3>`.
+  `.display`, `.heading-1` and `.heading-2`.
 - **Intrinsic sizing.** Do **not** add `min-height: …rem` to cards. CSS Grid's
   default `align-items: stretch` keeps cards in the same row equal-height.
   Full-width cards size to content.
 
 ### Layout container
-- `.page-body` is capped at `max-width: 80rem` and centered with
-  `margin-inline: auto`. Add new sections inside; don't fight the cap.
-- **Single mobile breakpoint:** `@media (max-width: 45rem)`. Do not add a
-  tablet breakpoint without strong reason. The desktop layout reflows OK
-  between 720px and 1024px.
+- `.wrap` (`components/shell.css`) is capped at `max-width: 77.5rem` and
+  centered with `margin-inline: auto`. Put new sections inside; don't fight
+  the cap.
+- **Single mobile breakpoint:** `@media (max-width: 45rem)`. **One documented
+  exception**, `@media (max-width: 66rem)`: the hero stacks, nav links move
+  into the menu and the tile grid goes two-up. Don't add other breakpoints
+  without strong reason.
 - **CSS custom properties cannot be used in `@media` query conditions.** Don't
   attempt `@media (max-width: var(--bp))`. No browser supports it; the
-  `@custom-media` draft would need a PostCSS plugin (spec forbids
-  preprocessors).
+  `@custom-media` draft would need a PostCSS plugin (preprocessors are
+  off the table).
 
 ### Cascade & nesting
-- **Cascade order:** `@layer reset, base, components, utilities;` declared
+- **Cascade order:** `@layer reset, base, components;` declared
   once in `global.css`. Every partial declares its own `@layer X { … }` block.
 - **Inside each partial, wrap rules under a single `.wf { … }` parent** and
   use `&` for state/child selectors. Resolves to identical specificity but
-  reads as one tree.
+  reads as one tree. Documented exceptions: the root-level view-transition and
+  theme-reveal rules in `components/transitions.css`, the `:root` /
+  `html[data-theme]` tokens in `tokens.css` (so `::view-transition-*` can read
+  them), and `reset.css`.
 - **Native CSS nesting only** (no preprocessor). Children use `& .child` or
   `& > .child`. States use `&.X`, `&[data-Y]`, `&:hover`.
 - **Responsive `@media` overrides are co-located** inside the rule they affect
-  (nested), not collected at the bottom. Exceptions are multi-selector
-  rules like `:is(.col-4, .col-5, …)` collapse.
+  (nested), not collected at the bottom. An exception is a condition that
+  spans several rules, like the no-JS menu in `components/shell.css`.
+
+### Fills
+- **Pastels** (`--p-*`, `TILE_TINTS`: butter, mint, apricot, pink, lilac) are
+  for general tiles and use dark ink in both themes.
+- **Each app has its own page fill**, separate from the pastels: `--app-<id>`,
+  `--app-<id>-ink` and `--app-<id>-muted` in both theme blocks of `tokens.css`.
+  `.fill-dph-hned`, `.fill-evens` and `.fill-patrin` (`components/tile.css`)
+  apply them and re-point `--text` / `--muted`. An app's `tint` in `apps.ts` is
+  an `AppTint`, not a pastel.
 
 ### Inline styles
 - **No `style="..."` attributes in `.astro` markup.** Move layout/visual rules
   into scoped `<style>` blocks under the component.
 - **One exception**: passing a *dynamic value* via a CSS custom property,
-  e.g. `style={\`--ph-h: ${heightRem};\`}` on Placeholder. Pure variable
-  declaration, not a property override; the actual `height: var(--ph-h, …)`
-  rule lives in CSS.
+  e.g. ``style={`--vt-name: ${transitionName};`}`` on an app tile. Pure variable
+  declaration, not a property override; the rule that reads it lives in CSS.
 
 ### Animation & motion
 - **All transitions gate on `prefers-reduced-motion`.** Add a
@@ -131,9 +159,9 @@ bottom of each `.astro` file. The design system lives in `src/styles/`.
   consistency (`"Menlo"`, not `Menlo`).
 - Border-radius pill shape uses `9999rem`, not `999px` (rem-first).
 - iOS Safari chrome bands: two `<meta name="theme-color">` tags gated by
-  `prefers-color-scheme` — light `#f3efe4` (the active `pal-spritz` bg),
-  dark `#0e0d0a`. A small script in `BaseLayout` syncs them to the resolved
-  `data-theme`. Pair with `viewport-fit=cover`; fixed UI uses
+  `prefers-color-scheme` — light `#f7f9fd`,
+  dark `#10131e` (the sRGB hex of each theme's `--bg`). Small scripts in
+  `BaseLayout` and `ThemeToggle` sync them to the resolved `data-theme`. Pair with `viewport-fit=cover`; fixed UI uses
   `env(safe-area-inset-{top,bottom})`.
 
 ---
@@ -145,14 +173,15 @@ Prefer the correct element over a `<div>` with classes:
 - `<nav aria-label="…">` for navigation containers.
 - `<main>` for the primary page content (one per page).
 - `<article>` for each project / experience / work card.
-- `<h1>`–`<h6>` for section headings (`.t-title` → `<h3>`, `.t-heading` → `<h2>`).
-  Deliberate exceptions use `.t-heading` on an `<h3>` for visual weight at a
-  subordinate outline level: the Now featured card and the ContactCard handles.
+- `<h1>`–`<h6>` for section headings (`.heading-1` → `<h1>`, `.heading-2` → `<h2>`,
+  `.tile-title` → `<h3>`). `.display` is visual only: the contact panel uses it
+  on an `<h2>`.
 - `<p>` for prose paragraphs (body copy, taglines).
-- `<ul>/<li>` for lists of items (tech pills, wormholes, logo strip, mobile menu).
-- `<button type="button">` for interactive controls (sound toggle, mobile menu
+- `<ul>/<li>` for lists of items (app tiles, jobs, company logos, menu links).
+- `<button type="button">` for interactive controls (theme toggle, menu
   trigger) — never a styled `<div>`. Expose state via `aria-pressed` /
-  `aria-expanded`.
+  `aria-expanded`. Exception: a toggle whose label names the target state (the
+  theme toggle's "Switch to … theme") does not use `aria-pressed`.
 - `<a href="…">` for navigation. If something *looks* clickable, it should be
   a real anchor or button — no inert `<span>` masquerading as a link.
 
@@ -166,19 +195,23 @@ Decorative SVGs get `aria-hidden="true"` and `focusable="false"`.
   Collections under `src/content/`. Validated by Zod schemas in
   `src/content.config.ts` (the Astro 6 location; the legacy
   `src/content/config.ts` was removed in v6 — see "Stack at a glance").
-- **Site-level prose** (hero copy, section headings, contact cards, footer)
+- **Site-level prose** (hero copy, section headings, contact links, footer)
   lives in `src/data/site.ts` as one big typed object. Components import
-  from `SITE`.
-- **Display formatting** (interval strings, sticker class, tint class,
-  bento col map) lives in `src/data/format.ts`. Add helpers there rather
-  than inline.
+  from `SITE`. App and case-study prose lives in `src/data/apps.ts`,
+  `evens.ts`, `patrin.ts` and `vatnow.ts`.
+- **Display formatting** (interval strings, list joining, fill class)
+  lives in `src/data/format.ts`. Add helpers there rather than inline.
 - **Helper style:** define module-level helpers as arrow-function
   expressions (`export const fn = (x): T => …`), not `function`
   declarations. Single-expression bodies stay concise; use a block body
   only when there's branching or local state.
-- Project frontmatter mirrors the spec: `status`, `kind`, `tech[]`,
+- Project frontmatter: `status`, `kind`, `tech[]`,
   `bentoSize`, `featured`, `startDate`/`endDate`, `sticker.{tone,text}`,
-  `homeLabel`, `year`. See `src/content.config.ts`.
+  `homeLabel`, `earlierLabel`, `year`. See `src/content.config.ts`.
+- Experience frontmatter: `company`, `title`, `intervals[]`, `location`,
+  `tech[]`, `nda`, `summary`, `heading`, `roleLine`, `homeRole`, `lead`,
+  `tile`, `tint`, `order`. `summary`, `roleLine`, `lead` and `tile` are
+  required, as are `company`, `title` and `intervals`.
 
 ---
 
@@ -186,7 +219,8 @@ Decorative SVGs get `aria-hidden="true"` and `focusable="false"`.
 
 - `<script>` blocks in `.astro` files compile to **ES modules**, which are
   deferred by default. Do **not** wrap their bodies in `DOMContentLoaded` —
-  the document is already parsed when the module runs.
+  the document is already parsed when the module runs. `is:inline` scripts are
+  not modules; they are for code that must run before paint.
 - `NodeListOf<T>` doesn't implement `Symbol.iterator` under Astro's TS lib
   config. Wrap in `Array.from(…)` before `for…of`.
 - Astro Content Collections (v6) use the `glob()` loader from
@@ -237,7 +271,7 @@ rules would otherwise emit a wave of false positives.
 - Don't add React or React-based packages "for one tiny thing."
 - Don't add `min-height` to cards to enforce row alignment — that's grid's job.
 - Don't write inline `style=""` attributes; use scoped `<style>`.
-- Don't add a tablet breakpoint without a concrete reason.
+- Don't add a breakpoint beyond 45rem and 66rem without a concrete reason.
 - Don't reintroduce React (no `@astrojs/react`). v2 is deliberately
   vanilla-script-island only.
 - Don't fabricate URLs or generate documentation files unless explicitly
@@ -247,11 +281,11 @@ rules would otherwise emit a wave of false positives.
 
 ## When you're stuck
 
-- Spec questions → `TECHNICAL_ROADMAP.md`.
 - "Where does this style live?" → look in `src/styles/global.css` for the
   partial map, then open the right partial. Component-local tweaks are in
   the relevant `.astro`'s `<style>` block.
-- "Where does this copy come from?" → `src/data/site.ts` for site prose,
+- "Where does this copy come from?" → `src/data/site.ts` for site prose, the
+  other `src/data/` files for apps and case studies,
   `src/content/<collection>/<slug>.mdx` for project/experience/company data.
 - "Why does this class exist?" → `git log -p -- src/styles/<file>` plus
   the diff that introduced it.
