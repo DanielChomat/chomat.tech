@@ -124,6 +124,7 @@ export const SITE = {
         notFoundLink: { label: "Lost? There’s a 404 with a surprise", href: "/404" },
         languagesLabel: "Languages I speak",
         languages: ["EN", "ES", "CZ"],
+        currentLanguage: "EN",
         backToTop: "Back to top",
     },
     appsPage: {

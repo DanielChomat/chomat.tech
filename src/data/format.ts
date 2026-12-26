@@ -15,6 +15,9 @@ export const formatShortInterval = (iv: Interval): string =>
 export const formatPlatformLine = (app: { platform: string; statusLabel: string }): string =>
     `${app.platform}. ${app.statusLabel}.`;
 
+/** "On the App Store" → "on the App Store", for use mid-sentence. */
+export const lowerFirst = (text: string): string => text.charAt(0).toLowerCase() + text.slice(1);
+
 const listFormat = new Intl.ListFormat("en-GB");
 
 /** "A, B and C". */

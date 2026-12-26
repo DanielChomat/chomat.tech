@@ -69,11 +69,12 @@ const roles = (await getCollection("experience")).sort((a, b) => b.data.order - 
         }
         & a {
             color: inherit;
-            text-decoration-thickness: 0.0625rem;
+            text-decoration: none;
             text-underline-offset: 0.3125rem;
 
-            &:hover {
-                text-decoration-thickness: 0.125rem;
+            &:is(:hover, :focus-visible) {
+                text-decoration-line: underline;
+                text-decoration-thickness: 0.0625rem;
             }
             &:focus-visible {
                 outline: 0.125rem solid currentcolor;

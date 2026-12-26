@@ -33,9 +33,13 @@ const { Content } = await render(entry);
 <style>
     .role {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
         gap: clamp(1.5rem, 5vw, 4.5rem);
         scroll-margin-top: 1.5rem;
+
+        @media (max-width: 66rem) {
+            grid-template-columns: minmax(0, 1fr);
+        }
     }
     .role-title {
         margin: 0;

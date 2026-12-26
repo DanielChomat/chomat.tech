@@ -23,8 +23,8 @@ type ShellCopy = {
     };
     contact: { heading: { lead: string; accent: string }; body: string };
     footer: {
-        notFoundLink: Link;
         languagesLabel: string;
+        currentLanguage: string;
         backToTop: string;
     };
 };
@@ -151,8 +151,8 @@ export const VATNOW = {
                 body: "Nápady na aplikace, zakázky nebo debata o\u00a0React Native.",
             },
             footer: {
-                notFoundLink: { label: "Zabloudili jste? Na 404 čeká překvapení", href: "/404" },
                 languagesLabel: "Jazyky, kterými mluvím",
+                currentLanguage: "CZ",
                 backToTop: "Zpět nahoru",
             },
         } satisfies ShellCopy,

@@ -1,5 +1,5 @@
 ---
-// Case-study cover: title and state beside a phone cropped by the bottom edge.
+// Case-study cover: title and state beside a phone in a bottom-aligned window.
 import { APPS, type AppId } from "../../data/apps.ts";
 import { fillClass } from "../../data/format.ts";
 import AppScreen from "../apps/AppScreen.astro";
@@ -84,10 +84,8 @@ const entry = APPS.find(({ id }) => id === app)!;
         margin-top: 0.5rem;
     }
 
-    /* The phone is taller than this box, so every screen runs off the edge. */
+    /* The phone is as tall as its screen; what outgrows this box is cut off. */
     .cover-phone {
-        --phone-height: 34rem;
-
         /* Centred at phone width, so on narrow screens it spills into the
            cover's padding instead of losing its sides. */
         justify-self: center;

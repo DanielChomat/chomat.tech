@@ -2,7 +2,7 @@
 // Homepage hero: the name (hover or tap for "ahoj") and a phone that shows one
 // app at a time. All screens are rendered; DPH Hned is the no-JS default.
 import { APPS, type AppId } from "../../data/apps.ts";
-import { fillClass } from "../../data/format.ts";
+import { fillClass, lowerFirst } from "../../data/format.ts";
 import { SITE } from "../../data/site.ts";
 import AppIcon from "../apps/AppIcon.astro";
 import AppScreen from "../apps/AppScreen.astro";
@@ -60,7 +60,7 @@ const lines = name
         <p class="caption">
             {APPS.map((app) => (
                 <span data-app={app.id} hidden={app.id !== defaultId}>
-                    <strong>{app.name}</strong>: {app.statusLabel}
+                    <strong>{app.name}</strong>, {lowerFirst(app.statusLabel)}
                 </span>
             ))}
         </p>
@@ -193,6 +193,10 @@ const lines = name
         flex-wrap: wrap;
         gap: 0.75rem;
         margin-top: 2rem;
+
+        @media (max-width: 45rem) {
+            flex-direction: column;
+        }
     }
     .secondary {
         @media (max-width: 45rem) {

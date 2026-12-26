@@ -139,7 +139,7 @@ const SPANS: Record<AppId, string> = {
         height: auto;
     }
 
-    /* A window shorter than the phone, flush with the tile's bottom edge. */
+    /* A window flush with the tile's bottom edge; phones get a shorter, cropping one. */
     .split:has(.peek) {
         padding-bottom: 0;
 
@@ -154,7 +154,7 @@ const SPANS: Record<AppId, string> = {
     }
     .peek {
         align-self: flex-end;
-        height: 24rem;
+        height: 27.5rem;
         overflow: hidden;
 
         @media (max-width: 66rem) {
