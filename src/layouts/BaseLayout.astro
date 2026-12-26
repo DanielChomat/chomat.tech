@@ -1,4 +1,5 @@
 ---
+import { APPS } from "../data/apps.ts";
 import { SITE } from "../data/site.ts";
 import "../styles/global.css";
 
@@ -36,6 +37,10 @@ const {
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
 const ogImageUrl = new URL(ogImage, Astro.site).toString();
+
+// Pages with app tiles, and case studies with a cover (/vatnow is the Czech one).
+const tilePages = ["/", "/apps"];
+const coverPages = ["/vatnow", ...APPS.map(({ href }) => href.replace(/\/$/, ""))];
 
 const personSchema = {
     "@context": "https://schema.org",
@@ -140,6 +145,45 @@ const personSchema = {
                 } catch (err) {
                     document.documentElement.dataset.theme = "light";
                 }
+            })();
+        </script>
+        <script is:inline define:vars={{ tilePages, coverPages }}>
+            // Tiles and covers share names only between a tile page and a case
+            // study (transitions.css); every other navigation is a plain fade.
+            // Inline: a deferred module can run after pagereveal.
+            (function () {
+                var path = function (url) {
+                    return (
+                        new URL(url).pathname
+                            .replace(/(index)?\.html$/, "")
+                            .replace(/\/$/, "") || "/"
+                    );
+                };
+                var morph = function (transition, otherUrl) {
+                    if (!transition || !transition.types || !otherUrl) return;
+                    var here = path(location.href);
+                    var there = path(otherUrl);
+                    var pairs = function (a, b) {
+                        return tilePages.indexOf(a) > -1 && coverPages.indexOf(b) > -1;
+                    };
+                    if (!pairs(here, there) && !pairs(there, here)) return;
+                    transition.types.add("app-morph");
+                    // An off-screen tile would fly in from outside the viewport.
+                    document.querySelectorAll(".app-tile, .apps-item, .cover").forEach(function (el) {
+                        var box = el.getBoundingClientRect();
+                        var visible = box.bottom > 0 && box.top < window.innerHeight;
+                        el.style.viewTransitionName = visible ? "" : "none";
+                    });
+                };
+                window.addEventListener("pageswap", function (event) {
+                    var to = event.activation && event.activation.entry;
+                    morph(event.viewTransition, to && to.url);
+                });
+                window.addEventListener("pagereveal", function (event) {
+                    var activation = window.navigation && window.navigation.activation;
+                    var from = activation && activation.from;
+                    morph(event.viewTransition, from && from.url);
+                });
             })();
         </script>
         <slot name="head" />

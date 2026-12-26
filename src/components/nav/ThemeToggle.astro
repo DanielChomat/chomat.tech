@@ -115,6 +115,15 @@ const { toDarkLabel = SITE.shell.themeToDark, toLightLabel = SITE.shell.themeToL
             });
         });
 
+        // Nothing under the reveal can be hit, so a second tap on the button
+        // lands on <html>: pass it on.
+        root.addEventListener("click", (event) => {
+            if (event.target !== root || !root.hasAttribute("data-theme-switching")) return;
+            const { left, right, top, bottom } = button.getBoundingClientRect();
+            const { clientX: x, clientY: y } = event;
+            if (x >= left && x <= right && y >= top && y <= bottom) button.click();
+        });
+
         // Track OS preference changes while no explicit choice is stored.
         const mq = window.matchMedia("(prefers-color-scheme: dark)");
         const onChange = (event: MediaQueryListEvent) => {
