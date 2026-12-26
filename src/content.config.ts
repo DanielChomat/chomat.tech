@@ -60,7 +60,7 @@ const experience = defineCollection({
         summary: z.string(),
         // Display name when it differs from `company` ("Partners Bank, again").
         heading: z.string().optional(),
-        // Follows the years on /experience: "mobile engineer, Prague".
+        // Follows the years on /experience: "mobile engineer".
         roleLine: z.string(),
         // Follows the years on the homepage: "2019–21, front-end".
         homeRole: z.string().optional(),

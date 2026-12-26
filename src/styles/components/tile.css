@@ -1,4 +1,4 @@
-/* Tiles, the 12-column tile grid and pastel fills. Loaded into @layer components. */
+/* Tiles, the 12-column tile grid and fills. Loaded into @layer components. */
 
 @layer components {
     .wf {
@@ -12,12 +12,10 @@
             }
         }
 
-        & .span-3 { grid-column: span 3; }
         & .span-5 { grid-column: span 5; }
-        & .span-6 { grid-column: span 6; }
         & .span-7 { grid-column: span 7; }
 
-        & :is(.span-3, .span-5, .span-6, .span-7) {
+        & :is(.span-5, .span-7) {
             /* 66rem is the redesign's one approved extra breakpoint: hero stacks,
                nav links move to the menu and the tile grid goes two-up. */
             @media (max-width: 66rem) {

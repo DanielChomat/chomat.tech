@@ -36,14 +36,14 @@ This file is the *operational* layer (how, not what).
 
 ```
 src/
-├── assets/                fonts for the OG images; VAT Now and Patrin images
+├── assets/                fonts for the OG images; VAT Now images
 ├── components/
 │   ├── home/              homepage sections (HeroStage, Now, Apps, Work, Tech)
 │   ├── shell/             SiteNav (with its mobile menu), ContactSection, Footer
 │   ├── apps/              AppIcon, AppScreen, PhoneFrame, QrCode
 │   ├── case-study/        Cover, Chapter, Figure, NextApps
 │   ├── experience/        Role, EarlierWork, CompanyRow
-│   ├── patrin/            waitlist CTA and screenshots for /patrin
+│   ├── patrin/            WaitlistCta, PatrinTrail (trail band on /patrin and the app screen)
 │   ├── vatnow/            VatNowPage, the VAT Now case study (both languages)
 │   └── nav/               ThemeToggle
 ├── content/
@@ -59,7 +59,7 @@ src/
 │   ├── patrin.ts          prose and the waitlist setting for /patrin
 │   ├── vatnow.ts          cs + en prose for /vatnow and /vatnow/en
 │   ├── qr.ts              decorative QR pattern (encodes nothing)
-│   └── format.ts          formatShortInterval, formatPlatformLine, formatList, TILE_TINTS, fillClass
+│   └── format.ts          formatShortInterval, formatPlatformLine, formatList, TILE_TINTS, AppTint, fillClass
 ├── layouts/
 │   └── BaseLayout.astro   <html>, <head>, theme-color metas, viewport, theme bootstrap
 ├── pages/
@@ -131,6 +131,15 @@ bottom of each `.astro` file. The design system lives in `src/styles/`.
   (nested), not collected at the bottom. An exception is a condition that
   spans several rules, like the no-JS menu in `components/shell.css`.
 
+### Fills
+- **Pastels** (`--p-*`, `TILE_TINTS`: butter, mint, apricot, pink, lilac) are
+  for general tiles and use dark ink in both themes.
+- **Each app has its own page fill**, separate from the pastels: `--app-<id>`,
+  `--app-<id>-ink` and `--app-<id>-muted` in both theme blocks of `tokens.css`.
+  `.fill-dph-hned`, `.fill-evens` and `.fill-patrin` (`components/tile.css`)
+  apply them and re-point `--text` / `--muted`. An app's `tint` in `apps.ts` is
+  an `AppTint`, not a pastel.
+
 ### Inline styles
 - **No `style="..."` attributes in `.astro` markup.** Move layout/visual rules
   into scoped `<style>` blocks under the component.
@@ -190,7 +199,7 @@ Decorative SVGs get `aria-hidden="true"` and `focusable="false"`.
   lives in `src/data/site.ts` as one big typed object. Components import
   from `SITE`. App and case-study prose lives in `src/data/apps.ts`,
   `evens.ts`, `patrin.ts` and `vatnow.ts`.
-- **Display formatting** (interval strings, list joining, pastel fill class)
+- **Display formatting** (interval strings, list joining, fill class)
   lives in `src/data/format.ts`. Add helpers there rather than inline.
 - **Helper style:** define module-level helpers as arrow-function
   expressions (`export const fn = (x): T => …`), not `function`

@@ -10,7 +10,6 @@
         --tile-ink: oklch(0.24 0.03 272);
         --tile-muted: oklch(0.37 0.03 272);
         --screen: oklch(0.99 0.003 95);
-        --field: oklch(0.95 0.006 272);
 
         --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
         --spring: linear(

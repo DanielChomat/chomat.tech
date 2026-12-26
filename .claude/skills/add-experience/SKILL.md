@@ -24,7 +24,7 @@ file too (see `partners-bank-2021.mdx` and `partners-bank.mdx`), with a
   if it's the current role. The homepage shows only the first one.
 - **summary** — one sentence, shown on the homepage.
 - **roleLine** — follows the years on `/experience`
-  ("mobile engineer, Prague").
+  ("mobile engineer").
 - **lead** — opening sentence on `/experience`.
 - **tile** — `butter | mint | apricot | pink | lilac`.
 
