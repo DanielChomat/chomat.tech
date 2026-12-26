@@ -109,10 +109,12 @@ const { toDarkLabel = SITE.shell.themeToDark, toLightLabel = SITE.shell.themeToL
             latest = transition;
             // Rejects when skipped; the theme has still switched.
             transition.ready.catch(() => {});
-            void transition.finished.finally(() => {
+            const done = () => {
                 // A second click skips the first transition, which finishes early.
                 if (latest === transition) root.removeAttribute("data-theme-switching");
-            });
+            };
+            // `finished` rejects if the switch throws: clean up either way.
+            void transition.finished.then(done, done);
         });
 
         // Nothing under the reveal can be hit, so a second tap on the button
