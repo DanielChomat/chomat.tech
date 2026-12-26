@@ -18,11 +18,11 @@ const [geistMedium, geistRegular, icon] = await Promise.all([
 ]);
 const iconSrc = `data:image/png;base64,${icon.toString("base64")}`;
 
-// Light --bg, --text, --muted and --lead-text from tokens.css, as hex for Satori.
-const BG = "#f7f9fd";
+// Patrin's paper and green, plus the light --text and --muted from tokens.css.
+const BG = "#f6f8f5";
 const INK = "#1a1e2e";
 const MUTED = "#5e6372";
-const ACCENT = "#535bc3";
+const ACCENT = "#1f5a41";
 
 const WIDTH = 1200;
 const HEIGHT = 630;

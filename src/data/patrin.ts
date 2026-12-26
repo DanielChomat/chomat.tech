@@ -1,10 +1,9 @@
 // All prose for chomat.tech/patrin. Claims are fixed by the Patrin marketing
-// kit: describe this version only, and check any change against it.
+// kit: describe this version only, and check any change against it. The one
+// exception is the labelled preview of the redesign (`preview`).
 
 type Item = { title: string; body: string };
 type Chapter = { title: string; body: string[] };
-
-export type PatrinShot = "dashboard" | "holdings" | "history";
 
 type Patrin = {
     meta: { title: string; description: string; ogAlt: string };
@@ -22,9 +21,13 @@ type Patrin = {
         privacy: Chapter & { items: string[] };
         history: Chapter;
     };
-    screenshots: {
+    preview: {
         title: string;
-        items: { shot: PatrinShot; caption: string; alt: string }[];
+        label: string;
+        figure: string;
+        change: string;
+        caption: string;
+        alt: string;
         footnote: string;
     };
     plans: {
@@ -36,7 +39,6 @@ type Patrin = {
     faq: { title: string; items: Item[] };
     links: { label: string; support: string; privacy: string };
     next: { label: string; appPrefix: string; allApps: { label: string; href: string } };
-    email: string;
 };
 
 export const PATRIN: Patrin = {
@@ -88,27 +90,15 @@ export const PATRIN: Patrin = {
             ],
         },
     },
-    screenshots: {
-        title: "What it looks like",
-        items: [
-            {
-                shot: "dashboard",
-                caption: "Your net worth, and how it changed.",
-                alt: "Patrin dashboard with sample data: a net worth of €736,072.78, a one-year chart, and assets grouped into real estate, ETFs and stocks.",
-            },
-            {
-                shot: "holdings",
-                caption: "Debts come off the total.",
-                alt: "Patrin asset list with sample data: cash, vehicles, crypto and collectibles by category, then a mortgage and a car loan under liabilities.",
-            },
-            {
-                shot: "history",
-                caption: "Each value is kept with its date.",
-                alt: "Patrin page for a sample apartment: its current value of €560,000.00, a chart of all its history, and six dated values.",
-            },
-        ],
-        footnote:
-            "Shown with Patrin Complete. History beyond one month comes with Patrin Complete.",
+    preview: {
+        title: "The redesign, previewed",
+        // Sample figures, illustrative only.
+        label: "Net worth",
+        figure: "€602,000",
+        change: "+€4,200 since November",
+        caption: "A preview of the redesign, with sample figures.",
+        alt: "Preview of the redesigned Patrin with sample figures: a net worth of €602,000, up €4,200 since November, above a dotted trail rising month by month from December to December.",
+        footnote: "History beyond one month comes with Patrin Complete.",
     },
     plans: {
         title: "Free, with one optional purchase",
@@ -161,7 +151,6 @@ export const PATRIN: Patrin = {
     },
     links: { label: "Patrin pages", support: "Support", privacy: "Privacy policy" },
     next: { label: "More apps", appPrefix: "Next,", allApps: { label: "All apps", href: "/apps" } },
-    email: "patrinapp@protonmail.com",
 };
 
 const isMailerLiteUrl = (value: string): boolean => {
