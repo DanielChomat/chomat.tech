@@ -26,8 +26,25 @@ const app = APPS.find(({ id }) => id === "evens")!;
                 </Chapter>
             ))
         }
+        <nav class="evens-links" aria-label={EVENS.links.label}>
+            <ul>
+                <li><a class="text-link" href="/evens/support">{EVENS.links.support}</a></li>
+                <li><a class="text-link" href="/evens/privacy">{EVENS.links.privacy}</a></li>
+            </ul>
+        </nav>
         <NextApps label={EVENS.next.label} links={EVENS.next.links} />
     </main>
     <ContactSection />
     <Footer />
 </BaseLayout>
+
+<style>
+    .evens-links ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1.5rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+</style>
