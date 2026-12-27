@@ -74,6 +74,7 @@ export const EVENS = {
         description: "Split trip expenses, then settle up with a bank QR payment.",
     },
     chapters: CHAPTERS,
+    links: { label: "Evens pages", support: "Support", privacy: "Privacy policy" },
     next: {
         label: "More apps",
         links: [...nextApp, { label: "All apps", href: "/apps" }],
