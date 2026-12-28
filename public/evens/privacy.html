@@ -15,14 +15,14 @@
 <header><div class="wrap bar"><a class="brand" href="index.html"><img src="img/favicon.svg" width="28" height="28" alt="">Evens</a><nav aria-label="Main"><a href="support.html">Support</a><a href="privacy.html" aria-current="page">Privacy</a></nav></div></header>
 <main class="wrap doc">
 <h1>Evens privacy policy</h1>
-<p>Effective 27 December 2026. Questions and requests: <a href="mailto:oddnomads@proton.me">oddnomads@proton.me</a>.</p>
+<p>Effective 28 December 2026. Questions and requests: <a href="mailto:oddnomads@proton.me">oddnomads@proton.me</a>.</p>
 <p>Evens is an iPhone app made by Daniel Chomat, who is responsible for the data described here.</p>
 <h2>In short</h2>
 <ul>
 <li>No sign-up, email or phone number.</li>
 <li>No ads, analytics or tracking. We don't sell your data.</li>
-<li>Evens stores only what you put into a trip, plus an anonymous ID so your iPhone is recognised.</li>
-<li>Account numbers are there so friends can pay you. People who join your trip can see them.</li>
+<li>Evens stores only what is put into a trip, in the app or through a payment link, plus an anonymous ID so your iPhone is recognised.</li>
+<li>Account numbers are there so friends can pay you. People who join your trip can see them, and so can anyone who has a <a href="#payment-links">payment link</a> to you.</li>
 <li>Evens never connects to your bank and never holds money.</li>
 <li>Anyone with the invite link can join, so share it only with your group.</li>
 </ul>
@@ -32,19 +32,25 @@
 <li>Expenses: amount, currency, exchange rate, category, note, who paid and who shares it.</li>
 <li>Receipt photos you attach.</li>
 <li>Bank account numbers, IBAN and BIC that you enter so others can pay you.</li>
-<li>Payments you mark as made or received.</li>
+<li>Payments marked as made or received, in the app or through a payment link.</li>
+<li>A copy of one payment's details for each payment link you create (see Payment links).</li>
 <li>An anonymous ID created for your installation of the app. There is no account, email or password.</li>
 </ul>
 <h2>Where it goes</h2>
-<p>This data is stored on your iPhone and sent to the server that keeps trips in sync, run with InstantDB software (currently the Instant Cloud service). It is used only to make the app work. Instant Cloud stores it on our behalf, and like any server it sees your IP address.</p>
+<p>This data is stored on your iPhone and sent to the server that keeps trips in sync, run with InstantDB software (currently the Instant Cloud service). It is used only to make Evens and its payment links work. Instant Cloud stores it on our behalf, and like any server it sees your IP address.</p>
 <p>Evens also downloads the daily reference rates from the European Central Bank. That request carries no trip data; the bank's server sees your IP address.</p>
 <p>Evens has no advertising or analytics code, does not track you across apps, and we do not sell your data.</p>
 <h2>Who can see it</h2>
 <p>People who have joined a trip can see everything in it, including account numbers. Anyone who has the trip's invite link can see the trip's name and the names on it, and can join. Share the link only with your group. Whoever runs the server can access the stored data.</p>
+<h2 id="payment-links">Payment links</h2>
+<p>A payment link opens one payment in a web browser, without the app. Anyone who has the link can see the trip's name, who is being paid, the amount and the account to pay, and can mark it as paid. Send it only to the person who pays.</p>
+<p>For each link, the trip server stores which two people on the trip it is between, the trip's name, the name of the person being paid, the amount (with the exchange rate if it is converted), the account number or IBAN, the payment code, when it was created, and whether and when it was marked as paid and in which currency.</p>
+<p>A link does not expire after a set time. After it is marked as paid, or after the balance or account it was made for changes, the account number and payment code are removed from it the next time someone on the trip opens an up-to-date version of Evens while online. Until then they stay on the server. The trip's name, the name of the person being paid and the amount are not removed at that point, and the link can still be used to read them.</p>
+<p>The page is loaded from our web host, Netlify, and reads the payment from the trip server; both see your IP address. The page has no ads or analytics, sets no cookies and does not save the payment in your browser's storage. Save QR Code on the page opens your browser's share menu or downloads the picture. The picture's code contains the account number, the amount and the trip's name, and a euro code also the name of the person being paid.</p>
 <h2>Camera and photos</h2>
-<p>The camera is used to scan invite QR codes and to photograph receipts. If you attach a receipt from your photo library, Evens gets only the image you pick.</p>
+<p>The camera is used to scan invite QR codes and to photograph receipts. If you attach a receipt from your photo library, Evens gets only the image you pick. If you save a payment QR code in the app, Evens asks only for permission to add to your photo library, and puts the picture there.</p>
 <h2>Keeping and deleting</h2>
-<p>Trip data is kept until it is deleted. You can delete expenses, together with their receipt photos, change or remove your account numbers, and leave a trip once you are settled. When you leave, your name and past expenses stay so other people's balances still add up.</p>
+<p>Trip data is kept until it is deleted. You can delete expenses, together with their receipt photos, change or remove your account numbers, and leave a trip once you are settled. When you leave, your name and past expenses stay so other people's balances still add up. Changing your account number or leaving does not always remove the copy in a <a href="#payment-links">payment link</a> straight away.</p>
 <p>To have your data deleted, write to <a href="mailto:oddnomads@proton.me">oddnomads@proton.me</a> and give the trip's name and your name on it.</p>
 <h2>Your rights</h2>
 <p>You can ask for a copy of your data, or to have it corrected or deleted, at the same address. You can also complain to your data protection authority.</p>
