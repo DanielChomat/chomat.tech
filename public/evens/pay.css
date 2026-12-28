@@ -1,0 +1,133 @@
+/* Web pay page. Base colours and type come from styles.css; these add the app's other tokens. */
+.pay-page {
+  --card: #ffffff;
+  --fill: #e6e6e7;
+  --sep: #dcdcde;
+  --label-3: #676367;
+  --neg: #c4122f;
+  --card-shadow: 0 1px 2px rgba(29, 26, 28, .05), 0 10px 30px rgba(29, 26, 28, .08);
+  --seg-shadow: 0 2px 8px rgba(29, 26, 28, .12), 0 0 0 .5px rgba(29, 26, 28, .04);
+  /* The code stays dark on white in both schemes, so its card does too. */
+  --qr-tile: #ffffff;
+  --qr-caption: #565256;
+  --press: .97;
+  --press-time: .12s;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  line-height: 1.3;
+}
+
+@media (prefers-color-scheme: dark) {
+  .pay-page {
+    --card: #1b1a1b;
+    --fill: #2c2b2c;
+    --sep: #343234;
+    --label-3: #a19c9f;
+    --neg: #ff6b78;
+    --card-shadow: none;
+  }
+}
+
+.pay-page [hidden] { display: none; }
+.pay-page p { margin: 0; }
+.pay-page button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pay-page button:disabled { cursor: default; opacity: .5; }
+
+/* Press feedback starts on touch-down and can be reversed mid-way. */
+.pay-page .btn, .pay-page .seg button { transition: transform var(--press-time) ease-out, opacity var(--press-time) ease-out; }
+.pay-page .btn:active:enabled, .pay-page .seg button:active { transform: scale(var(--press)); }
+.pay-page .row.account:focus-visible { outline: 2px solid var(--tint); outline-offset: -4px; border-radius: 24px; }
+.pay-page .row.account:active { background: var(--fill); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pay-page .btn, .pay-page .seg button { transition-property: opacity; }
+  .pay-page .btn:active:enabled, .pay-page .seg button:active { transform: none; opacity: .7; }
+}
+
+.pay-top { display: flex; align-items: center; justify-content: space-between; padding: 6px 20px 12px; }
+.pay-brand { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.pay-brand img { display: block; }
+.pay-top .get-app { display: none; font-size: 14px; text-decoration: none; }
+
+#view { flex: 1; display: flex; flex-direction: column; width: 100%; max-width: 440px; margin: 0 auto; }
+
+/* Payable */
+.pay { display: flex; flex-direction: column; padding: 0 16px 30px; }
+.pay-head { text-align: center; margin-bottom: 14px; overflow-wrap: anywhere; }
+.pay h1 { font-size: 15px; font-weight: 400; line-height: 1.3; color: var(--label-2); margin: 0; max-width: none; }
+.amount { font-family: var(--round); font-size: 48px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.unit { font-size: 28px; }
+.amount[data-currency="CZK"] .unit { margin-left: 6px; }
+
+.qr-card { align-self: center; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 8px 14px; margin-bottom: 14px; border-radius: 26px; background: var(--qr-tile); box-shadow: var(--card-shadow); }
+.qr-card img { display: block; width: 168px; height: 168px; }
+.caption { padding: 0 10px; font-size: 13px; text-align: center; color: var(--qr-caption); }
+.caption.on-desktop { display: none; }
+
+.pay-body { display: flex; flex-direction: column; min-width: 0; }
+.seg { display: flex; height: 36px; padding: 3px; margin-bottom: 14px; border-radius: 20px; background: var(--fill); }
+.pay-page .seg button { flex: 1; padding: 0; border-radius: 17px; font-size: 14px; font-weight: 500; }
+.pay-page .seg button[aria-pressed="true"] { background: var(--card); box-shadow: var(--seg-shadow); font-weight: 600; }
+
+.rows { margin-bottom: 10px; border-radius: 24px; overflow: hidden; background: var(--card); }
+.pay-page .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 50px; padding: 10px 16px; text-align: left; position: relative; }
+.row + .row::before { content: ""; position: absolute; top: 0; right: 0; left: 16px; height: .5px; background: var(--sep); }
+.value { display: flex; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; color: var(--label-2); text-align: right; overflow-wrap: anywhere; }
+.number { font-size: 15px; font-variant-numeric: tabular-nums; min-width: 0; }
+.value svg { flex: none; color: var(--tint); }
+.icon-copied, .account[data-copied] .icon-copy { display: none; }
+.account[data-copied] .icon-copied { display: block; }
+/* Filled only when copying fails. Not inside the button, so it can be selected. Empty rather than
+   hidden, so screen readers announce it. */
+.pay .account-full:not(:empty) { padding: 0 16px 12px; font-size: 15px; font-variant-numeric: tabular-nums; text-align: right; overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }
+
+.pay .note { font-size: 13px; line-height: 1.38; color: var(--label-2); margin-bottom: 14px; padding: 0 16px; }
+.btn { display: flex; align-items: center; justify-content: center; width: 100%; height: 52px; border-radius: 26px; font-weight: 600; }
+.pay-page .btn { font-weight: 600; }
+.pay-page .btn-fill { background: var(--tint); color: var(--on-tint); }
+.pay-page .btn-gray { background: var(--fill); color: var(--label); }
+.pay-page .mark-paid { height: 44px; color: var(--tint); }
+.pay .pay-err { font-size: 13px; color: var(--neg); text-align: center; margin-top: 8px; }
+.pay .splitting { font-size: 13px; text-align: center; color: var(--label-3); margin-top: 12px; }
+.splitting a { text-decoration: none; }
+
+/* Messages */
+.pay-mid { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 0 32px 60px; text-align: center; overflow-wrap: anywhere; }
+.pay-mid h1 { font-size: 22px; line-height: 1.3; font-weight: 700; margin: 8px 0 0; max-width: none; }
+.pay-mid h1:focus { outline: none; }
+.pay-mid p { max-width: 30ch; font-size: 15px; line-height: 1.4; color: var(--label-2); }
+.pay-page .pay-mid .btn { margin-top: 16px; width: 220px; }
+
+/* Loading */
+.skeleton { display: flex; flex-direction: column; gap: 14px; padding: 0 16px; }
+.sk { flex: none; max-width: 100%; margin: 0 auto; border-radius: 10px; background: var(--fill); }
+.sk-title { width: 150px; height: 18px; }
+.sk-amount { width: 180px; height: 48px; }
+.sk-qr { width: 220px; height: 250px; border-radius: 26px; }
+.sk-seg { width: 100%; height: 36px; }
+.sk-list { width: 100%; height: 101px; border-radius: 24px; }
+
+/* Desktop: a card with the code beside the details, and nothing to save the code to. A wide touch
+   screen (tablet, phone on its side) keeps the phone layout and its Save button. */
+@media (min-width: 760px) and (hover: hover) and (pointer: fine) {
+  .pay-top { padding: 18px 32px; }
+  .pay-page[data-state="ready"] .get-app { display: inline; }
+  #view { max-width: 800px; justify-content: center; padding: 0 40px 40px; }
+  .pay-mid { flex: none; }
+  .pay { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: 36px; padding: 36px; border-radius: 32px; background: var(--card); }
+  .qr-card { grid-column: 1; grid-row: 1 / -1; margin: 0; }
+  .qr-card img { width: 230px; height: 230px; }
+  .caption.on-phone { display: none; }
+  .caption.on-desktop { display: block; }
+  .pay-head { grid-column: 2; grid-row: 2; text-align: left; }
+  .pay-body { grid-column: 2; grid-row: 3; }
+  .unit { font-size: 32px; }
+  .pay .note { padding: 0; }
+  .save, .pay .splitting { display: none; }
+  .pay-page .mark-paid { height: 52px; background: var(--tint); color: var(--on-tint); }
+  .pay .pay-err { margin: 0 0 8px; }
+  .skeleton { width: 100%; max-width: 440px; margin: 0 auto; }
+}

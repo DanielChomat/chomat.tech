@@ -10,7 +10,8 @@
         "includes": [
             "src/**/*.{js,ts,jsx,tsx,astro}",
             "*.{js,ts,mjs,cjs,cts,mts}",
-            "public/**/*.js"
+            "public/**/*.js",
+            "!public/evens/pay.js"
         ]
     },
     "formatter": {
