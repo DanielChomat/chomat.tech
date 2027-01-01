@@ -10,10 +10,10 @@
 
 # ─── Headers ────────────────────────────────────────────────────────
 # Security headers applied to every response. CSP is deliberately
-# omitted: the homepage carries nine inline <script> blocks (three
-# is:inline scripts for theme, page transitions and the hero, five
-# bundled component modules, and the JSON-LD Person schema), plus three
-# module files under /_astro/ for the app screens. A strict
+# omitted: the homepage carries eight inline <script> blocks (three
+# is:inline scripts for theme, page transitions and the hero, four
+# bundled component modules, and the JSON-LD Person schema), plus four
+# module files under /_astro/ for the app screens and work history. A strict
 # CSP would need a SHA-256 hash for each executable one and would
 # invalidate on every script edit — too brittle for the
 # value. A relaxed CSP with 'unsafe-inline' provides little

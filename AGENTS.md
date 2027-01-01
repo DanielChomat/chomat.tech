@@ -66,7 +66,8 @@ src/
 │   ├── patrin.ts          prose and the waitlist setting for /patrin
 │   ├── vatnow.ts          cs + en prose for /vatnow and /vatnow/en
 │   ├── qr.ts              decorative QR pattern (encodes nothing)
-│   └── format.ts          formatShortInterval, formatPlatformLine, formatList, TILE_TINTS, AppTint, fillClass
+│   ├── trail.ts           Patrin trail dots and leaf paths (homepage tile + app screen)
+│   └── format.ts          intervals, lists, months and money formatting, TILE_TINTS, AppTint, fillClass
 ├── layouts/
 │   └── BaseLayout.astro   <html>, <head>, theme-color metas, viewport, theme bootstrap
 ├── pages/
