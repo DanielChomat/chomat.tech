@@ -5,7 +5,7 @@
 //
 // Size-independent: the trail scales with the width, and ancestors may set
 // --trail-pad, --trail-radius, --trail-label-size, --trail-figure-size,
-// --trail-month-size and the --trail-* colours.
+// --trail-month-size and --trail-line.
 import type { HTMLAttributes } from "astro/types";
 
 type Props = HTMLAttributes<"span"> & {
@@ -58,17 +58,17 @@ const current = points[points.length - 1]!;
 <style>
     .patrin-trail {
         --line: var(--trail-line, #1f5a41);
-        --surface: var(--trail-surface, #b9ddc4);
+        --surface: #b9ddc4;
 
         display: flex;
         flex-direction: column;
         padding: var(--trail-pad, 1.5rem);
         border-radius: var(--trail-radius, 0 0 2.25rem 2.25rem);
         background: var(--surface);
-        color: var(--trail-ink, #10201a);
+        color: #10201a;
     }
     .trail-label {
-        color: var(--trail-muted, rgb(16 32 26 / 0.76));
+        color: rgb(16 32 26 / 0.76);
         font-size: var(--trail-label-size, 0.875rem);
     }
     .trail-figure {
@@ -79,7 +79,7 @@ const current = points[points.length - 1]!;
         white-space: nowrap;
     }
     .trail-change {
-        color: var(--trail-positive, #0f5233);
+        color: #0f5233;
         font-size: var(--trail-label-size, 0.875rem);
         font-weight: 600;
     }
@@ -111,10 +111,10 @@ const current = points[points.length - 1]!;
         fill: var(--line);
     }
     .leaf-now {
-        fill: var(--trail-leaf, #f4b400);
+        fill: #f4b400;
     }
     .leaf-before {
-        fill: var(--trail-leaf-second, #1f5a41);
+        fill: #1f5a41;
     }
     .leaf-veins {
         stroke: var(--surface);
@@ -128,12 +128,12 @@ const current = points[points.length - 1]!;
         display: grid;
         grid-template-columns: repeat(13, minmax(0, 1fr));
         margin-top: 0.25rem;
-        color: var(--trail-muted, rgb(16 32 26 / 0.76));
+        color: rgb(16 32 26 / 0.76);
         font-size: var(--trail-month-size, 0.625rem);
         text-align: center;
 
         & > :last-child {
-            color: var(--trail-ink, #10201a);
+            color: #10201a;
             font-weight: 700;
         }
     }

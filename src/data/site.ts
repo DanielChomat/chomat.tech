@@ -119,7 +119,7 @@ export const SITE = {
         ],
     },
     siteFooter: {
-        copyright: "© Daniel Chomat 2026",
+        copyright: "© Daniel Chomat 2027",
         notFoundLink: { label: "Lost? There’s a 404 with a surprise", href: "/404" },
         languagesLabel: "Languages I speak",
         languages: ["EN", "ES", "CZ"],

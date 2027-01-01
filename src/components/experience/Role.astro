@@ -1,6 +1,6 @@
 ---
 import { type CollectionEntry, render } from "astro:content";
-import { fillClass, formatList, formatShortInterval } from "../../data/format.ts";
+import { fillClass, formatCommaList, formatList, formatShortInterval } from "../../data/format.ts";
 import { SITE } from "../../data/site.ts";
 
 type Props = { entry: CollectionEntry<"experience"> };
@@ -14,7 +14,7 @@ const { Content } = await render(entry);
     <div class:list={["tile", fillClass(tile)]}>
         <h2 class="role-title">{heading ?? company}</h2>
         <p class="tile-text tile-end">
-            {intervals.map(formatShortInterval).join(", ")}, {roleLine}
+            {formatCommaList(intervals.map(formatShortInterval))}, {roleLine}
         </p>
     </div>
     <div class="role-text">
