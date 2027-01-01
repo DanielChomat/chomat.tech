@@ -1,0 +1,120 @@
+---
+import { COTA } from "../../data/cota.ts";
+
+const { form } = COTA;
+---
+
+<form name="cota-waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="cota-waitlist" />
+    <input type="hidden" name="source" value="unknown" />
+    <p hidden>
+        <label>{form.honeypotLabel} <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+    </p>
+    <div data-fields>
+        <label for="email">{form.label}</label>
+        <div class="row">
+            <input
+                id="email"
+                type="email"
+                name="email"
+                autocomplete="email"
+                placeholder={form.placeholder}
+                required
+            />
+            <button type="submit">{form.button}</button>
+        </div>
+    </div>
+    <p
+        class="status"
+        role="status"
+        tabindex="-1"
+        data-status
+        data-success={form.success}
+        data-error={form.error}
+    ></p>
+    <p class="consent">{form.consent} <a href="#privacy">{form.privacyLink}</a></p>
+</form>
+
+<script>
+    import "../../scripts/cota/signup.ts";
+</script>
+
+<style>
+    form {
+        max-width: 33.75rem;
+        margin-top: 1.75rem;
+
+        & label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        & .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.625rem;
+        }
+
+        & input[type="email"] {
+            flex: 1 1 14.375rem;
+            min-width: 0;
+            height: 3.625rem;
+            padding: 0 1.125rem;
+            border: 0.125rem solid #17181a;
+            border-radius: 0.75rem;
+            background: #ffffff;
+            color: #17181a;
+            font: inherit;
+            font-size: 1.125rem;
+        }
+
+        & button {
+            flex: 1 0 auto;
+            height: 3.625rem;
+            padding: 0 1.625rem;
+            border: 0;
+            border-radius: 0.75rem;
+            background: #17181a;
+            color: #ffffff;
+            font: inherit;
+            font-size: 1.125rem;
+            font-weight: 700;
+            cursor: pointer;
+
+            &:disabled {
+                cursor: progress;
+                opacity: 0.6;
+            }
+        }
+
+        /* Takes no room while empty, but stays rendered so the result is announced. */
+        & .status {
+            margin: 0;
+            font-weight: 700;
+
+            &[data-state="error"] {
+                margin-top: 0.75rem;
+                color: #17181a;
+            }
+
+            &[data-state="success"] {
+                padding: 1.5rem;
+                border-radius: 0.75rem;
+                background: #17181a;
+                color: #ffffff;
+                font-size: 1.375rem;
+            }
+        }
+
+        & .consent {
+            margin: 0.875rem 0 0;
+            font-size: 0.9375rem;
+
+            & a {
+                color: #17181a;
+                font-weight: 700;
+            }
+        }
+    }
+</style>

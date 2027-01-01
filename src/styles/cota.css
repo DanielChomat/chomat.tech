@@ -1,0 +1,43 @@
+/* Cota's colours and type for /cota only; not part of global.css. Unlayered, so
+   it beats the site's layered styles. The page has one look: it follows neither
+   the system light/dark setting nor the site's theme toggle (html[data-theme]).
+   Section colours live in the components. */
+
+html:has(main.cota) {
+    color-scheme: light;
+    scroll-behavior: auto;
+    --bg: #f7f7f6;
+    --text: #17181a;
+    --font-body: "Archivo Variable", system-ui, sans-serif;
+    --font-mono: "DM Mono", ui-monospace, monospace;
+
+    /* Read by the skip link in BaseLayout. */
+    --font-sans: var(--font-body);
+    --lead-text: var(--text);
+
+    & body {
+        font-family: var(--font-body);
+        line-height: 1.5;
+    }
+
+    & .wf {
+        font-family: var(--font-body);
+        font-size: 1rem;
+        font-feature-settings: normal;
+        -webkit-font-smoothing: auto;
+    }
+
+    & section[id] {
+        scroll-margin-top: 0;
+    }
+
+    & .cota {
+        /* Dark ring; the dark section sets a light one. */
+        --focus: var(--text);
+
+        & :focus-visible {
+            outline: 0.125rem solid var(--focus);
+            outline-offset: 0.125rem;
+        }
+    }
+}

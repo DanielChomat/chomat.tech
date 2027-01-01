@@ -1,0 +1,60 @@
+---
+import { COTA } from "../../data/cota.ts";
+
+const { privacy } = COTA;
+---
+
+<section id="privacy" aria-labelledby="privacy-heading">
+    <div class="inner">
+        <h2 id="privacy-heading">{privacy.heading}</h2>
+        <div class="grid">
+            {
+                privacy.sections.map(({ heading, body }) => (
+                    <div>
+                        <h3>{heading}</h3>
+                        <p>{body}</p>
+                    </div>
+                ))
+            }
+        </div>
+    </div>
+</section>
+
+<style>
+    section {
+        padding: clamp(3rem, 5vw, 4.5rem) clamp(1.5rem, 6vw, 5.5rem)
+            calc(clamp(3rem, 5vw, 4.5rem) + env(safe-area-inset-bottom, 0rem));
+        background: #f7f7f6;
+        color: #17181a;
+    }
+
+    .inner {
+        max-width: 79rem;
+        margin-inline: auto;
+    }
+
+    h2 {
+        margin: 0 0 1.5rem;
+        font-size: 1.625rem;
+        font-weight: 800;
+        font-stretch: 112%;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+        gap: 1.5rem 3rem;
+        color: #4b4f54;
+        font-size: 0.9375rem;
+    }
+
+    h3 {
+        margin: 0;
+        color: #17181a;
+        font-size: inherit;
+    }
+
+    p {
+        margin: 0;
+    }
+</style>

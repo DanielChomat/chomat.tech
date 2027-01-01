@@ -18,8 +18,8 @@
 # value. A relaxed CSP with 'unsafe-inline' provides little
 # protection over no CSP at all, so neither is set for now.
 #
-# Revisit if/when the site gains user input, forms, or any external
-# script source.
+# /cota has a signup form (Netlify Forms) and can load GoatCounter once
+# configured; revisit with those in mind.
 
 [[headers]]
     for = "/*"
