@@ -41,6 +41,9 @@ export const lowerFirst = (text: string): string => text.charAt(0).toLowerCase()
 
 const listFormat = /* @__PURE__ */ new Intl.ListFormat("en-GB");
 
+/** "A, B, C". */
+export const formatCommaList = (items: readonly string[]): string => items.join(", ");
+
 /** "A, B and C". */
 export const formatList = (items: readonly string[]): string => listFormat.format(items);
 

@@ -155,8 +155,15 @@ const initEvens = (root: HTMLElement): void => {
 
 const initPatrin = (root: HTMLElement): void => {
     const walk = root.querySelector<HTMLButtonElement>("[data-sx-walk]");
-    // Under reduced motion there are no animations, so this does nothing.
-    walk?.addEventListener("click", () => {
+    if (!walk) return;
+    // Under reduced motion there are no animations to replay.
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncWalk = (): void => {
+        walk.disabled = reducedMotion.matches;
+    };
+    reducedMotion.addEventListener("change", syncWalk);
+    syncWalk();
+    walk.addEventListener("click", () => {
         for (const animation of walk.getAnimations({ subtree: true })) {
             animation.cancel();
             animation.play();
@@ -172,7 +179,8 @@ const INITS: Record<string, (root: HTMLElement) => void> = {
 
 if (typeof document !== "undefined") {
     for (const root of all(document, "[data-sx]")) {
-        INITS[root.dataset.sx ?? ""]?.(root);
         for (const button of all<HTMLButtonElement>(root, "button")) button.disabled = false;
+        // After enabling, so a screen can keep one of its buttons disabled.
+        INITS[root.dataset.sx ?? ""]?.(root);
     }
 }

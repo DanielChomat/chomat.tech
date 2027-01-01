@@ -1,6 +1,8 @@
 // Behaviour for the career storage in WorkSection.astro: picking a job block
 // lights the keycaps ([data-tech]) of its tools; picking it again clears.
 
+import { formatCommaList } from "../data/format.ts";
+
 const initStorage = (storage: HTMLElement): void => {
     const blocks = Array.from(storage.querySelectorAll<HTMLButtonElement>("button[data-job-tech]"));
     const keys = Array.from(document.querySelectorAll<HTMLElement>("[data-tech]"));
@@ -23,7 +25,7 @@ const initStorage = (storage: HTMLElement): void => {
         hint.hidden = block !== null;
         detail.hidden = block === null;
         name.textContent = block?.dataset.jobName ?? "";
-        tools.textContent = tech.join(", ");
+        tools.textContent = formatCommaList(tech);
         note.hidden = lit === 0;
     };
 

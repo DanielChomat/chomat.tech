@@ -59,7 +59,10 @@ const initHero = (hero: Hero): void => {
     }
     // Click covers taps and keyboard presses of the buttons on the screen.
     phone?.addEventListener("click", stopRotation);
-    document.addEventListener("click", ({ target }) => {
+    document.addEventListener("click", (event) => {
+        const { target, defaultPrevented, metaKey, ctrlKey, shiftKey, altKey } = event;
+        // A modified click opens the link elsewhere, so this page stays as it is.
+        if (defaultPrevented || metaKey || ctrlKey || shiftKey || altKey) return;
         if (!(target instanceof Element)) return;
         const link = target.closest<HTMLElement>("[data-hero-pick]");
         if (link) pickApp(link.dataset.heroPick);
