@@ -2,6 +2,9 @@
 
 export const MAX_DIGITS = 4;
 export const MAX_NAME = 16;
+// Chinese, Japanese, Korean and full-width characters take two columns.
+const WIDE =
+    /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\u3000-\u303F\u30FC\uFF01-\uFF60]/u;
 const SCALE_STEP = 1000;
 const SCALE_HEADROOM = 300;
 // In the sticker's SVG user units.
@@ -24,6 +27,18 @@ export interface Sticker {
 export const cleanAltitude = (value: string): string =>
     value.replace(/\D/g, "").slice(0, MAX_DIGITS);
 
+/** Cuts a name to the columns a sticker has room for. */
+const fitName = (name: string): string => {
+    let fitted = "";
+    let columns = 0;
+    for (const char of Array.from(name)) {
+        columns += WIDE.test(char) ? 2 : 1;
+        if (columns > MAX_NAME) break;
+        fitted += char;
+    }
+    return fitted;
+};
+
 export const getSticker = (place: string, altitude: string, fallbackName: string): Sticker => {
     const metres = Number(cleanAltitude(altitude));
     const top = Math.max(
@@ -41,8 +56,8 @@ export const getSticker = (place: string, altitude: string, fallbackName: string
         labelX = AXIS_START;
     }
     return {
-        // Cut after upper-casing, which can lengthen a name (ß becomes SS).
-        name: (place.trim() || fallbackName).toUpperCase().slice(0, MAX_NAME),
+        // Fit after upper-casing, which can lengthen a name (ß becomes SS).
+        name: fitName((place.trim() || fallbackName).toUpperCase()),
         meters: `${metres} m`,
         digits: Array.from(String(metres)),
         top,

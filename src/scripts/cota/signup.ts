@@ -33,6 +33,7 @@ const enhance = (form: HTMLFormElement): void => {
     };
 
     const submit = async (): Promise<void> => {
+        const hadFocus = document.activeElement === button;
         button.disabled = true;
         clearResult();
         let ok = false;
@@ -49,7 +50,7 @@ const enhance = (form: HTMLFormElement): void => {
         button.disabled = false;
         if (ok) email.value = "";
         // Disabling the button dropped its focus.
-        else button.focus();
+        else if (hadFocus) button.focus();
         showResult(ok);
     };
 
