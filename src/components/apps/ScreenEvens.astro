@@ -13,52 +13,11 @@ type Props = HTMLAttributes<"div"> & {
 const { variant = "default", class: className, ...rest } = Astro.props;
 const lost = variant === "not-found";
 
-const screenLabel = lost ? EVENS.screen.notFoundLabel : EVENS.screen.label;
+const { screen } = EVENS;
+const screenLabel = lost ? screen.notFoundLabel : screen.label;
+const trip = lost ? screen.notFoundTrip : screen.trip;
 
-type Payment = { label: string; amount: string; mine?: boolean };
-type Expense = { title: string; by: string; amount: string };
-
-const trip = lost
-    ? {
-          title: "Dinner for four",
-          payee: "Petra",
-          payeeName: "Petra",
-          amount: "101\u00a0Kč",
-          payments: [
-              { label: "You pay Petra", amount: "101\u00a0Kč", mine: true },
-              { label: "Tomáš pays Petra", amount: "101\u00a0Kč" },
-              { label: "Jana pays Petra", amount: "101\u00a0Kč" },
-          ] satisfies Payment[],
-          expenses: [
-              { title: "Dinner for four", by: "Petra paid", amount: "404\u00a0Kč" },
-          ] satisfies Expense[],
-      }
-    : {
-          title: "Vienna",
-          payee: "Anna",
-          payeeName: "Anna Nováková",
-          amount: "1\u00a0750\u00a0Kč",
-          payments: [
-              { label: "You pay Anna", amount: "1\u00a0750\u00a0Kč", mine: true },
-              { label: "Tomáš pays Anna", amount: "620\u00a0Kč" },
-              { label: "Tomáš pays Marta", amount: "600\u00a0Kč" },
-          ] satisfies Payment[],
-          expenses: [
-              { title: "Hotel Wien Nord", by: "Anna paid", amount: "€186,00" },
-              { title: "Dinner at Schmidt Wirt", by: "Marta paid", amount: "€72,40" },
-              { title: "Belvedere tickets", by: "Tomáš paid", amount: "€36,00" },
-          ] satisfies Expense[],
-      };
-
-// `paid` is the figure after "Mark as Paid", where it changes.
-const bars = [
-    { name: "You", value: "−1\u00a0750", paid: "0", up: false, id: "you" },
-    { name: "Anna", value: "+2\u00a0370", paid: "+620", up: true, id: "anna" },
-    { name: "Marta", value: "+600", paid: undefined, up: true, id: "marta" },
-    { name: "Tomáš", value: "−1\u00a0220", paid: undefined, up: false, id: "tomas" },
-];
-
-const payTitle = `Pay ${trip.payee}`;
+const payTitle = `${screen.pay} ${trip.payee}`;
 ---
 
 <div
@@ -78,18 +37,18 @@ const payTitle = `Pay ${trip.payee}`;
         </div>
         <div class="sx-owe">
             <p class="sx-owe-text" tabindex="-1" data-sx-status>
-                <span data-sx-until-paid>You owe {trip.payee}</span>
-                <span data-sx-once-paid hidden>You’re even</span>
+                <span data-sx-until-paid>{`${screen.youOwe} ${trip.payee}`}</span>
+                <span data-sx-once-paid hidden>{screen.even}</span>
                 <strong data-sx-until-paid>{trip.amount}</strong>
-                <strong data-sx-once-paid hidden>0&nbsp;Kč</strong>
+                <strong data-sx-once-paid hidden>{screen.zero}</strong>
             </p>
-            <button type="button" class="sx-pay" aria-haspopup="dialog" data-sx-pay data-sx-until-paid disabled>Pay</button>
+            <button type="button" class="sx-pay" aria-haspopup="dialog" data-sx-pay data-sx-until-paid disabled>{screen.pay}</button>
         </div>
         {lost ? (
-            <p class="sx-bill">Bill 404&nbsp;Kč, split four ways</p>
+            <p class="sx-bill">{screen.notFoundBill}</p>
         ) : (
             <div class="sx-bars" aria-hidden="true">
-                {bars.map(({ name, value, paid, up, id }) => (
+                {screen.bars.map(({ name, value, paid, up, id }) => (
                     <div class:list={["sx-column", up ? "sx-up" : "sx-down", `sx-person-${id}`]}>
                         <i></i>
                         <span class="sx-who">
@@ -104,24 +63,24 @@ const payTitle = `Pay ${trip.payee}`;
             </div>
         )}
     </div>
-    <div class="sx-tabs" role="group" aria-label="View">
-        <button type="button" aria-pressed="false" data-sx-tab="activity" disabled>Activity</button>
-        <button type="button" aria-pressed="true" data-sx-tab="balances" disabled>Balances</button>
+    <div class="sx-tabs" role="group" aria-label={screen.tabsLabel}>
+        <button type="button" aria-pressed="false" data-sx-tab="activity" disabled>{screen.activityTab}</button>
+        <button type="button" aria-pressed="true" data-sx-tab="balances" disabled>{screen.balancesTab}</button>
     </div>
     <div data-sx-panel="balances">
-        <p class="sx-section">Payments to get even</p>
+        <p class="sx-section">{screen.paymentsHeading}</p>
         <ul class="sx-rows">
-            {trip.payments.map(({ label, amount, mine }: Payment) => (
+            {trip.payments.map(({ label, amount, mine }) => (
                 <li data-sx-until-paid={mine ? true : undefined}>
                     <span>{label}</span>
                     <b>{amount}</b>
                 </li>
             ))}
         </ul>
-        <p class="sx-note">Evens never moves money. Each payment is a QR code for your bank app.</p>
+        <p class="sx-note">{screen.note}</p>
     </div>
     <div data-sx-panel="activity" hidden>
-        <p class="sx-section">Today</p>
+        <p class="sx-section">{screen.activityHeading}</p>
         <ul class="sx-rows">
             {trip.expenses.map(({ title, by, amount }) => (
                 <li>
@@ -131,16 +90,16 @@ const payTitle = `Pay ${trip.payee}`;
             ))}
         </ul>
     </div>
-    <span class="sx-add" aria-hidden="true">+ Add Expense</span>
+    <span class="sx-add" aria-hidden="true">{screen.addExpense}</span>
     <div class="sx-sheet" role="dialog" aria-label={payTitle} tabindex="-1" data-sx-sheet hidden>
         <div class="sx-sheet-head">
-            <button type="button" aria-label="Close" data-sx-close disabled>×</button>
+            <button type="button" aria-label={screen.closeLabel} data-sx-close disabled>×</button>
             <span>{payTitle}</span>
         </div>
         <p class="sx-amount">{trip.amount}</p>
         <QrCode class="sx-qr" />
-        <p class="sx-to"><span>To</span><b>{trip.payeeName}</b></p>
-        <button type="button" class="sx-cta" data-sx-mark disabled>Mark as Paid</button>
+        <p class="sx-to"><span>{screen.to}</span><b>{trip.payeeName}</b></p>
+        <button type="button" class="sx-cta" data-sx-mark disabled>{screen.markPaid}</button>
     </div>
 </div>
 

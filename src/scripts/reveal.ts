@@ -19,8 +19,11 @@ const initReveal = (): void => {
         },
         { rootMargin: "0px 0px -40px 0px" }
     );
-    for (const element of Array.from(document.querySelectorAll("[data-reveal]"))) {
-        if (element.getBoundingClientRect().top <= window.innerHeight) continue;
+    // Every rect is read before any class is written, so layout runs once.
+    const below = Array.from(document.querySelectorAll("[data-reveal]")).filter(
+        (element) => element.getBoundingClientRect().top > window.innerHeight
+    );
+    for (const element of below) {
         element.classList.add("reveal", "is-waiting");
         observer.observe(element);
     }

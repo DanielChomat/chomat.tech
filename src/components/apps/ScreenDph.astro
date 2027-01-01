@@ -1,6 +1,7 @@
 ---
 // Working DPH Hned screen: a VAT calculator. Use inside <PhoneFrame>.
 import type { HTMLAttributes } from "astro/types";
+import { DPH_SCREEN } from "../../data/vatnow.ts";
 import { type DphLabels, dphView } from "../../scripts/app-screens.ts";
 
 type Props = HTMLAttributes<"div"> & {
@@ -11,19 +12,10 @@ type Props = HTMLAttributes<"div"> & {
 
 const { variant = "default", labels, class: className, ...rest } = Astro.props;
 
-const text: DphLabels = {
-    label: "DPH Hned, a working VAT calculator",
-    title: "DPH Hned",
-    netTag: "BEZ DPH",
-    grossTag: "S DPH",
-    rateLabel: "VAT rate",
-    commaLabel: "Decimal comma",
-    decimalMark: ",",
-    deleteLabel: "Delete",
-    ...labels,
-};
+const text: DphLabels = { ...DPH_SCREEN.labels, ...labels };
+const { country, currency } = DPH_SCREEN;
 
-const price = variant === "not-found" ? "404" : "1210";
+const price = variant === "not-found" ? DPH_SCREEN.notFoundPrice : DPH_SCREEN.price;
 const view = dphView(price, 21);
 const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", ",", "0", "del"].map((key) => ({
     key,
@@ -47,22 +39,22 @@ const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", ",", "0", "del"].map(
         <div class="sx-sbar" aria-hidden="true"><span>9:41</span></div>
         <div class="sx-bar">
             <b>{text.title}</b>
-            <span class="sx-glass"><span class="sx-flag" aria-hidden="true"></span>CZ</span>
+            <span class="sx-glass"><span class="sx-flag" aria-hidden="true"></span>{country}</span>
             <span class="sx-glass" aria-hidden="true">•••</span>
         </div>
         <div aria-live="polite" aria-atomic="true">
             <span class="sx-vat">{text.netTag}</span>
-            <p class="sx-result"><span data-sx-out="netWhole">{view.netWhole}</span><small>,<span data-sx-out="netCents">{view.netCents}</span> Kč</small></p>
+            <p class="sx-result"><span data-sx-out="netWhole">{view.netWhole}</span><small>,<span data-sx-out="netCents">{view.netCents}</span> {currency}</small></p>
         </div>
         <span class="sx-delta" data-sx-out="off">{view.off}</span>
         <p class="sx-input" aria-live="polite">
             <span data-sx-out="typed">{view.typed}</span>
             <span class="sx-caret" aria-hidden="true"></span>
-            <small>Kč</small>
+            <small>{currency}</small>
         </p>
         <span class="sx-delta sx-delta-added" data-sx-out="added">{view.added}</span>
         <div aria-live="polite" aria-atomic="true">
-            <p class="sx-result"><span data-sx-out="grossWhole">{view.grossWhole}</span><small>,<span data-sx-out="grossCents">{view.grossCents}</span> Kč</small></p>
+            <p class="sx-result"><span data-sx-out="grossWhole">{view.grossWhole}</span><small>,<span data-sx-out="grossCents">{view.grossCents}</span> {currency}</small></p>
             <span class="sx-vat sx-vat-filled">{text.grossTag}</span>
         </div>
     </div>

@@ -4,6 +4,8 @@
 // at import time outside the guard at the bottom. No copy lives here: both states
 // of every screen are rendered at build time and only shown or hidden.
 
+import { formatCents, groupThousands, splitCents } from "../data/format.ts";
+
 /** The keys of `VATNOW[lang].screen` fit, so a page can pass that object as it is. */
 export type DphLabels = {
     /** Accessible name of the whole screen. */
@@ -33,19 +35,6 @@ export type DphView = {
 
 const MAX_WHOLE_DIGITS = 7;
 const MAX_DECIMALS = 2;
-
-const groupThousands = (digits: string): string =>
-    digits.replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
-
-const splitCents = (cents: number): { whole: string; cents: string } => ({
-    whole: groupThousands(String(Math.floor(cents / 100))),
-    cents: String(cents % 100).padStart(2, "0"),
-});
-
-const formatCents = (value: number): string => {
-    const { whole, cents } = splitCents(value);
-    return `${whole},${cents}`;
-};
 
 /** The typed price after a key press. `fresh` means a digit replaces the sample price. */
 export const pressKey = (typed: string, key: string, fresh: boolean): string => {

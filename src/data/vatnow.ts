@@ -2,6 +2,7 @@
 // Claims follow the app repo's marketing/README.md. Rates shown here come from
 // the app's bundled rate files; don't add one from memory.
 
+import type { DphLabels } from "../scripts/app-screens.ts";
 import { SITE } from "./site.ts";
 
 export type VatNowLang = "cs" | "en";
@@ -285,3 +286,23 @@ export const VATNOW = {
         } satisfies ShellCopy,
     },
 } as const;
+
+// The DPH Hned app screen as the English pages show it: the Czech app with
+// English accessible names. A VAT Now page overrides it with its `screen`.
+export const DPH_SCREEN = {
+    labels: {
+        label: "DPH Hned, a working VAT calculator",
+        title: "DPH Hned",
+        netTag: "BEZ DPH",
+        grossTag: "S DPH",
+        rateLabel: "VAT rate",
+        commaLabel: "Decimal comma",
+        decimalMark: ",",
+        deleteLabel: "Delete",
+    } satisfies DphLabels,
+    country: "CZ",
+    currency: "Kč",
+    // Sample prices; the second is the 404 page's.
+    price: "1210",
+    notFoundPrice: "404",
+};

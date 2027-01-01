@@ -2,16 +2,10 @@
 // Experience as a storage bar, oldest first: picking a block lights the keys of
 // its tools in Tech (scripts/career-storage.ts). Companies follow as chips.
 import { getCollection } from "astro:content";
-import { formatShortInterval, type Interval } from "../../data/format.ts";
+import { formatShortInterval, months } from "../../data/format.ts";
 import { SITE } from "../../data/site.ts";
 
 const { heading, intro, storage, companiesLabel } = SITE.homeWork;
-
-const MS_PER_MONTH = 30.44 * 24 * 60 * 60 * 1000;
-
-// A block is as wide as the job was long.
-const months = ({ start, end }: Interval): number =>
-    Math.round(((end === "present" ? new Date() : end).getTime() - start.getTime()) / MS_PER_MONTH);
 
 // `order` is 0 for the current role.
 const roles = (await getCollection("experience")).sort((a, b) => b.data.order - a.data.order);

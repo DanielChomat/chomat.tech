@@ -1,10 +1,10 @@
 ---
 // One key of a keycap list; the parent owns the <ul>. `tech` adds the data-tech
 // hook, which lights the key (.is-lit) from the career blocks.
-interface Props {
+type Props = {
     label: string;
     tech?: boolean;
-}
+};
 
 const { label, tech = false } = Astro.props;
 ---

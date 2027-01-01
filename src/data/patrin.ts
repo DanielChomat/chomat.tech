@@ -4,12 +4,30 @@
 
 type Item = { title: string; body: string };
 type Chapter = { title: string; body: string[] };
+/** `swatch` is the app-screen class of the asset's dot. */
+type ScreenSection = {
+    title: string;
+    total: string;
+    asset: string;
+    value: string;
+    swatch: "sx-gold" | "sx-blue" | "sx-grey";
+};
+type ScreenFigures = { total: string; since: string; sections: ScreenSection[] };
 
 type Patrin = {
     meta: { title: string; description: string; ogAlt: string };
     name: string;
     tile: { allocation: readonly [number, number] };
-    screen: { label: string; replayLabel: string };
+    screen: {
+        label: string;
+        replayLabel: string;
+        netWorthLabel: string;
+        /** Initials under the trail, December to December. */
+        months: string[];
+        sample: ScreenFigures;
+        /** The 404 page's figures. */
+        notFound: ScreenFigures;
+    };
     hero: { headline: string; lede: string };
     cta: {
         emailLabel: string;
@@ -53,10 +71,47 @@ export const PATRIN: Patrin = {
     name: "Patrin",
     // Homepage tile bar, in percent: property and investments, from the sample figures.
     tile: { allocation: [75, 25] },
-    // Accessible names for the app screen.
+    // The app screen. Sample figures only.
     screen: {
         label: "Patrin, net worth with a monthly trail",
         replayLabel: "Walk the trail again",
+        netWorthLabel: "Net worth",
+        months: ["D", "J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
+        sample: {
+            total: "€602,000",
+            since: "+€4,200 since November",
+            sections: [
+                {
+                    title: "Property",
+                    total: "€560,000",
+                    asset: "Flat",
+                    value: "€560,000",
+                    swatch: "sx-gold",
+                },
+                {
+                    title: "Investments",
+                    total: "€182,000",
+                    asset: "ETFs",
+                    value: "€182,000",
+                    swatch: "sx-blue",
+                },
+                {
+                    title: "Debts",
+                    total: "−€140,000",
+                    asset: "Mortgage",
+                    value: "−€140,000",
+                    swatch: "sx-grey",
+                },
+            ],
+        },
+        notFound: {
+            total: "€404",
+            since: "Page not found",
+            sections: [
+                { title: "Cash", total: "€404", asset: "Cash", value: "€404", swatch: "sx-gold" },
+                { title: "Page", total: "€0", asset: "This page", value: "€0", swatch: "sx-grey" },
+            ],
+        },
     },
     hero: {
         headline: "Your entire net worth. On your device. Nowhere else.",
