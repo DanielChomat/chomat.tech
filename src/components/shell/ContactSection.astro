@@ -23,9 +23,9 @@ const {
         <p class="lede">{body}</p>
         <ul class="contact-links">
             {
-                links.map(({ label, href }) => (
+                links.map(({ label, href }, index) => (
                     <li>
-                        <a class="button button-soft" href={href}>{label}</a>
+                        <a class:list={["button", { "button-soft": index > 0 }]} href={href}>{label}</a>
                     </li>
                 ))
             }
