@@ -133,7 +133,8 @@ bottom of each `.astro` file. The design system lives in `src/styles/`.
   reads as one tree. Documented exceptions: the root-level view-transition and
   theme-reveal rules in `components/transitions.css`, the `:root` /
   `html[data-theme]` tokens in `tokens.css` (so `::view-transition-*` can read
-  them), and `reset.css`.
+  them), `reset.css`, and `cota.css` (unlayered on purpose, so `/cota` can
+  override the site's layered styles).
 - **Native CSS nesting only** (no preprocessor). Children use `& .child` or
   `& > .child`. States use `&.X`, `&[data-Y]`, `&:hover`.
 - **Responsive `@media` overrides are co-located** inside the rule they affect

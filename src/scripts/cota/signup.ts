@@ -35,19 +35,22 @@ const enhance = (form: HTMLFormElement): void => {
     const submit = async (): Promise<void> => {
         button.disabled = true;
         clearResult();
+        let ok = false;
         try {
             const response = await fetch("/", {
                 method: "POST",
                 headers: { "Content-Type": "application/x-www-form-urlencoded" },
                 body: encodeForm(form).toString(),
             });
-            if (response.ok) email.value = "";
-            showResult(response.ok);
+            ok = response.ok;
         } catch {
-            showResult(false);
-        } finally {
-            button.disabled = false;
+            // Offline or blocked: reported as a failed send below.
         }
+        button.disabled = false;
+        if (ok) email.value = "";
+        // Disabling the button dropped its focus.
+        else button.focus();
+        showResult(ok);
     };
 
     // A previous result no longer applies once the address is being edited.

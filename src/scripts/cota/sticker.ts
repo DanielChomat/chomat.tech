@@ -1,6 +1,7 @@
 // The maths behind the try-it stickers, shared by the server render and the browser.
 
-const MAX_DIGITS = 4;
+export const MAX_DIGITS = 4;
+export const MAX_NAME = 16;
 const SCALE_STEP = 1000;
 const SCALE_HEADROOM = 300;
 // In the sticker's SVG user units.
@@ -40,7 +41,8 @@ export const getSticker = (place: string, altitude: string, fallbackName: string
         labelX = AXIS_START;
     }
     return {
-        name: (place.trim() || fallbackName).toUpperCase(),
+        // Cut after upper-casing, which can lengthen a name (ß becomes SS).
+        name: (place.trim() || fallbackName).toUpperCase().slice(0, MAX_NAME),
         meters: `${metres} m`,
         digits: Array.from(String(metres)),
         top,

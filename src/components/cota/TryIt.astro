@@ -1,13 +1,13 @@
 ---
 import { COTA } from "../../data/cota.ts";
-import { getSticker } from "../../scripts/cota/sticker.ts";
+import { getSticker, MAX_DIGITS, MAX_NAME } from "../../scripts/cota/sticker.ts";
 
 const { tryIt } = COTA;
 const { defaults, date } = tryIt;
 const sticker = getSticker(defaults.place, defaults.altitude, tryIt.fallbackName);
 const [box, callout, digits, scale] = tryIt.kinds;
 // One cell per possible digit; the script shows as many as it needs.
-const CELLS = [0, 1, 2, 3];
+const CELLS = Array.from({ length: MAX_DIGITS }, (_, index) => index);
 ---
 
 <section class="try" aria-labelledby="try-heading" data-try-it>
@@ -22,7 +22,7 @@ const CELLS = [0, 1, 2, 3];
                     <input
                         id="place"
                         type="text"
-                        maxlength="16"
+                        maxlength={MAX_NAME}
                         autocomplete="off"
                         value={defaults.place}
                         data-place
@@ -63,7 +63,7 @@ const CELLS = [0, 1, 2, 3];
             <div class="layer" data-sticker={box.id} hidden={box.id !== defaults.kind}>
                 <svg role="img" aria-label={box.preview} viewBox="0 0 300 533">
                     <rect x="32" y="52" width="236" height="110" fill="none" stroke="#fff" stroke-width="2.5" />
-                    <g fill="#fff" font-family="DM Mono, monospace">
+                    <g fill="#fff" font-family="'DM Mono', monospace">
                         <text x="48" y="82" font-size="20" data-name>{sticker.name}</text>
                         <text x="48" y="120" font-size="32" data-meters>{sticker.meters}</text>
                         <text x="48" y="146" font-size="16">{date}</text>
@@ -75,7 +75,7 @@ const CELLS = [0, 1, 2, 3];
                 <svg role="img" aria-label={callout.preview} viewBox="0 0 300 533">
                     <path d="M182 182V134H40" fill="none" stroke="#fff" stroke-width="3" />
                     <circle cx="182" cy="189" r="7" fill="none" stroke="#fff" stroke-width="3" />
-                    <g fill="#fff" font-family="DM Mono, monospace">
+                    <g fill="#fff" font-family="'DM Mono', monospace">
                         <text x="40" y="60" font-size="20" data-name>{sticker.name}</text>
                         <text x="40" y="98" font-size="38" data-meters>{sticker.meters}</text>
                         <text x="40" y="122" font-size="17">{date}</text>
@@ -123,7 +123,7 @@ const CELLS = [0, 1, 2, 3];
                         stroke-width="3"
                         data-mark
                     />
-                    <g fill="#fff" font-family="DM Mono, monospace">
+                    <g fill="#fff" font-family="'DM Mono', monospace">
                         <text
                             x={sticker.labelX}
                             y="78"
