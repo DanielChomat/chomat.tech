@@ -23,9 +23,9 @@ export const COTA = {
     headline: "Put your summit's altitude on your story",
     subheadline: "Cota isn't out yet. Leave your email and you'll hear the day it is.",
     stories: {
-        kilimanjaro: "Story with the digits sticker: 5895 m, Kilimanjaro",
-        matterhorn: "Story with the scale sticker: 4478 m, Matterhorn",
-        fuji: "Story with the callout sticker pointing at a peak: Mount Fuji, 3776 m",
+        fuji: "Story with the digits sticker: 3776 m, Mount Fuji",
+        kilimanjaro: "Story with the scale sticker: 5895 m, Kilimanjaro",
+        matterhorn: "Story with the callout sticker pointing at the peak: Matterhorn, 4478 m",
     },
     tryIt: {
         heading: "Try it with your last summit",
@@ -39,7 +39,7 @@ export const COTA = {
             { id: "digits", label: "Digits", preview: "Digits sticker preview" },
             { id: "scale", label: "Scale", preview: "Scale sticker preview" },
         ],
-        defaults: { place: "Mount Everest", altitude: "8849", kind: "box" },
+        defaults: { place: "", altitude: "2500", kind: "box" },
         fallbackName: "Your summit",
         date: "21 MAY 2026",
         link: "Want this? Get the launch email",

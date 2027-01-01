@@ -41,7 +41,7 @@ This file is the *operational* layer (how, not what).
 
 ```
 src/
-├── assets/                fonts for the OG images; VAT Now images
+├── assets/                fonts for the OG images; VAT Now images; /cota photos
 ├── components/
 │   ├── home/              homepage sections (HeroStage, Now, Apps, Work, Tech)
 │   ├── shell/             SiteNav (with its mobile menu), ContactSection, Footer
