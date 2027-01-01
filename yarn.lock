@@ -486,6 +486,11 @@
   resolved "https://registry.yarnpkg.com/@fontsource-variable/geist/-/geist-6.0.0.tgz#d242defc4ca4b848d53fc3652a3cd3e786aaa7b1"
   integrity sha512-c4kbxQHB3wrKnYqGk1TiaSLDe6UifVRBAEGjAYRHBBqNdTQDjC2CMbC7YWqkvpXh04NjxXfNAV1/8SoQZ0gQQg==
 
+"@fontsource/dm-mono@^6.0.1":
+  version "6.0.1"
+  resolved "https://registry.yarnpkg.com/@fontsource/dm-mono/-/dm-mono-6.0.1.tgz#c85a0b7423b9e9779c0cdb8dcffe9614ca5c9759"
+  integrity sha512-/SwJg0LIV6BjGQEPbS5H3VZy7VLaPrJvr3JoKurLGuiWYP++oSvyAIX2/eJ9Luv19ymgrAygi5X2PFY1Xlq1Pw==
+
 "@img/colour@^1.1.0":
   version "1.1.0"
   resolved "https://registry.yarnpkg.com/@img/colour/-/colour-1.1.0.tgz#b0c2c2fa661adf75effd6b4964497cd80010bb9d"

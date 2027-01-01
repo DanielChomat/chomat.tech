@@ -1,0 +1,64 @@
+---
+import Mockups from "../components/cota/Mockups.astro";
+import Privacy from "../components/cota/Privacy.astro";
+import SignupForm from "../components/cota/SignupForm.astro";
+import { COTA } from "../data/cota.ts";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import "@fontsource/dm-mono/latin-400.css";
+import "../styles/cota.css";
+---
+
+<BaseLayout title={COTA.title} description={COTA.description} siteName="Cota">
+    <Fragment slot="head">
+        {/* Not ready to be found yet: keep the page out of search engines. */}
+        <meta name="robots" content="noindex" />
+        {/* BaseLayout's browser-bar colours are the site's and may be pinned to a
+            stored theme: give them back to the system setting, in Cota's colours. */}
+        <script is:inline>
+            document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
+                var scheme = meta.dataset.themeColor;
+                meta.content = scheme === "dark" ? "#121315" : "#f7f7f6";
+                meta.media = "(prefers-color-scheme: " + scheme + ")";
+            });
+        </script>
+    </Fragment>
+
+    <main id="main" class="cota">
+        <header>
+            <h1>{COTA.headline}</h1>
+            <p>{COTA.status}</p>
+        </header>
+        <Mockups />
+        <SignupForm />
+        <Privacy />
+    </main>
+</BaseLayout>
+
+<script>
+    import "../scripts/cota/counter.ts";
+</script>
+
+<style>
+    main {
+        display: grid;
+        gap: 2rem;
+        max-width: 64rem;
+        margin-inline: auto;
+        padding: 2rem 1rem 3rem;
+    }
+
+    header {
+        & h1 {
+            max-width: 20ch;
+            margin-block: 0 0.75rem;
+            font-size: clamp(2rem, 7vw, 3.25rem);
+            line-height: 1.1;
+            text-wrap: balance;
+        }
+
+        & p {
+            margin: 0;
+            color: var(--muted);
+        }
+    }
+</style>

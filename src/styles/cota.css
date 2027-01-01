@@ -1,0 +1,57 @@
+/* Cota's colours and type for /cota only; not part of global.css. Unlayered, so
+   it beats the site's layered styles, and it follows the system light/dark
+   setting, not the site's theme toggle (html[data-theme]). */
+
+html:has(main.cota) {
+    color-scheme: light dark;
+    scroll-behavior: auto;
+    --bg: #f7f7f6;
+    --text: #17181a;
+    --muted: #5f6368;
+    --accent: #b23a1e;
+    --button: #ff6a2b;
+    --button-text: #17181a;
+    --line: #d8d9d7;
+    --font-body: system-ui, -apple-system, "Segoe UI", "Roboto", sans-serif;
+    --font-mono: "DM Mono", ui-monospace, monospace;
+
+    /* Read by the skip link in BaseLayout. */
+    --font-sans: var(--font-body);
+    --lead-text: var(--accent);
+
+    @media (prefers-color-scheme: dark) {
+        --bg: #121315;
+        --text: #f1f2f3;
+        --muted: #a6abb0;
+        --accent: #ff8a65;
+        --button: #ff7a45;
+        --line: #2e3033;
+    }
+
+    & body {
+        font-family: var(--font-body);
+        line-height: 1.5;
+    }
+
+    & .wf {
+        font-family: var(--font-body);
+        font-size: 1rem;
+        font-feature-settings: normal;
+        -webkit-font-smoothing: auto;
+    }
+
+    & section[id] {
+        scroll-margin-top: 0;
+    }
+
+    & .cota {
+        & a {
+            color: var(--accent);
+        }
+
+        & :focus-visible {
+            outline: 0.125rem solid var(--accent);
+            outline-offset: 0.125rem;
+        }
+    }
+}

@@ -46,6 +46,7 @@ src/
 │   ├── home/              homepage sections (HeroStage, Now, Apps, Work, Tech)
 │   ├── shell/             SiteNav (with its mobile menu), ContactSection, Footer
 │   ├── apps/              AppIcon, AppScreen, PhoneFrame, QrCode
+│   ├── cota/              /cota waitlist: stickers, signup form, privacy text
 │   ├── case-study/        Cover, Chapter, Figure, NextApps
 │   ├── experience/        Role, EarlierWork, CompanyRow
 │   ├── patrin/            WaitlistCta, PatrinTrail (trail band on /patrin and the app screen)
@@ -60,6 +61,7 @@ src/
 │   ├── site.ts            site-level prose (hero, sections, contact, footer, page copy, 404)
 │   ├── apps.ts            the apps I build (name, status, tint, links, blurbs)
 │   ├── evens.ts           prose for /evens
+│   ├── cota.ts            prose and counter settings for /cota
 │   ├── patrin.ts          prose and the waitlist setting for /patrin
 │   ├── vatnow.ts          cs + en prose for /vatnow and /vatnow/en
 │   ├── qr.ts              decorative QR pattern (encodes nothing)
@@ -71,17 +73,20 @@ src/
 │   ├── apps.astro         /apps
 │   ├── experience.astro   long-form /experience subpage
 │   ├── evens.astro        /evens case study
+│   ├── cota.astro         /cota waitlist (unlisted, noindex)
 │   ├── patrin.astro       /patrin landing + case study (plus patrin/og.png.ts)
 │   ├── vatnow.astro       /vatnow (vatnow/en.astro is the English page)
 │   ├── 404.astro          not-found page (copy from SITE.lostPage)
 │   ├── og.png.ts          static /og.png (Satori + Resvg)
 │   └── robots.txt.ts      robots rules + sitemap reference
 ├── scripts/
-│   └── hero-stage.ts      homepage hero behaviour
+│   ├── hero-stage.ts      homepage hero behaviour
+│   └── cota/              /cota signup form, link source and visit counter
 └── styles/
     ├── global.css         manifest: @layer order + @import partials
     ├── reset.css
     ├── tokens.css         light/dark tokens on :root and html[data-theme]; .wf base
+    ├── cota.css           /cota colours and type, not part of global.css
     ├── type.css           .display / .heading-1 / .heading-2 / .lede / .num
     └── components/        tile / button / shell / phone / transitions
 ```
