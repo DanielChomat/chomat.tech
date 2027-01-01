@@ -63,7 +63,13 @@ const alternates = [
                 {t.other.label}
             </a>
         </p>
-        <Cover app="dph-hned" title={t.name} lede={t.lead} state={t.state}>
+        <Cover
+            app="dph-hned"
+            title={t.name}
+            lede={t.lead}
+            state={t.state}
+            screenLabels={t.screen}
+        >
             <a slot="actions" class="badge" href={VATNOW_STORE_URL}>
                 <img src={badge.src} alt={t.store} width="144" height="48" />
             </a>

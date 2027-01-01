@@ -1,5 +1,6 @@
-// Behaviour for HeroStage.astro: app rotation, picking an app, and the name's
-// tap toggle. The inline script there defines showApp and picks the first app.
+// Behaviour for HeroStage.astro: app rotation and its countdown bar, picking an
+// app, and the name's tap toggle. Any [data-hero-pick="<app id>"] on the page
+// picks too. The inline script there defines showApp and picks the first app.
 
 type Hero = HTMLElement & { showApp: (id: string) => void };
 
@@ -8,9 +9,13 @@ const ROTATE_MS = 6000;
 const initHero = (hero: Hero): void => {
     const picks = Array.from(hero.querySelectorAll<HTMLButtonElement>("button[data-app]"));
     const nameButton = hero.querySelector<HTMLButtonElement>("[data-hero-name]");
+    const phone = hero.querySelector<HTMLElement>("[data-hero-phone]");
+    const countdown = hero.querySelector<HTMLElement>("[data-hero-timer]");
+    countdown?.style.setProperty("--rotate-duration", `${ROTATE_MS}ms`);
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let timer: number | undefined;
-    let picked = false;
+    // Set for good once the visitor touches the phone or picks an app.
+    let stopped = false;
     // Rotation also holds while the pointer or keyboard focus is on the hero.
     // Focus left behind by a click or tap does not count.
     const hasKeyboardFocus = (): boolean => hero.querySelector(":focus-visible") !== null;
@@ -25,18 +30,40 @@ const initHero = (hero: Hero): void => {
 
     // Restarts from scratch, so a returning tab gets a full interval.
     const syncRotation = (): void => {
-        window.clearInterval(timer);
-        if (picked || hovered || focused || reducedMotion.matches || document.hidden) return;
-        timer = window.setInterval(showNext, ROTATE_MS);
+        window.clearTimeout(timer);
+        if (countdown) countdown.hidden = true;
+        if (stopped || hovered || focused || reducedMotion.matches || document.hidden) return;
+        if (countdown) {
+            // A reflow between hiding and showing restarts the bar's animation.
+            void countdown.offsetWidth;
+            countdown.hidden = false;
+        }
+        timer = window.setTimeout(() => {
+            showNext();
+            syncRotation();
+        }, ROTATE_MS);
+    };
+
+    const stopRotation = (): void => {
+        stopped = true;
+        syncRotation();
+    };
+    const pickApp = (id: string | undefined): void => {
+        if (!picks.some((pick) => pick.dataset.app === id)) return;
+        stopRotation();
+        if (id) hero.showApp(id);
     };
 
     for (const pick of picks) {
-        pick.addEventListener("click", () => {
-            picked = true;
-            syncRotation();
-            if (pick.dataset.app) hero.showApp(pick.dataset.app);
-        });
+        pick.addEventListener("click", () => pickApp(pick.dataset.app));
     }
+    // Click covers taps and keyboard presses of the buttons on the screen.
+    phone?.addEventListener("click", stopRotation);
+    document.addEventListener("click", ({ target }) => {
+        if (!(target instanceof Element)) return;
+        const link = target.closest<HTMLElement>("[data-hero-pick]");
+        if (link) pickApp(link.dataset.heroPick);
+    });
 
     nameButton?.addEventListener("click", () => {
         nameButton.setAttribute("aria-pressed", String(hero.classList.toggle("is-egg")));

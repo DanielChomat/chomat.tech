@@ -1,51 +1,73 @@
 ---
 // The app tiles plus the day job. Tile visuals are decoration only.
 import { APPS, type AppId } from "../../data/apps.ts";
+import { EVENS } from "../../data/evens.ts";
 import { fillClass, formatPlatformLine } from "../../data/format.ts";
+import { PATRIN } from "../../data/patrin.ts";
 import { SITE } from "../../data/site.ts";
-import AppScreen from "../apps/AppScreen.astro";
 import PhoneFrame from "../apps/PhoneFrame.astro";
 import QrCode from "../apps/QrCode.astro";
+import ScreenDph from "../apps/ScreenDph.astro";
 
-const { heading, caseStudyLabel, bank, allLink } = SITE.homeApps;
+const { heading, headingSticker, lede, caseStudyLabel, bank, allLink } = SITE.homeApps;
+const [headingStart, headingEnd] = heading.split(headingSticker);
 
 const SPANS: Record<AppId, string> = {
     "dph-hned": "span-7",
     evens: "span-5",
     patrin: "span-5",
 };
+
+// Patrin's trail: a large dot per month and two small ones on the way to the next.
+const MONTH_HEIGHTS = [128, 120, 104, 108, 90, 76, 80, 62, 50, 46, 30, 22];
+const dots = MONTH_HEIGHTS.slice(0, -1).flatMap((y, month) =>
+    [0, 1, 2].map((step) => ({
+        x: (8 + (month + step / 3) * 26).toFixed(1),
+        y: (y + ((MONTH_HEIGHTS[month + 1]! - y) * step) / 3).toFixed(1),
+        r: step === 0 ? 3 : 1.7,
+    }))
+);
 ---
 
 <section class="wrap section" id="apps">
     <div class="section-head">
-        <h2 class="heading-2">{heading}</h2>
+        <h2 class="heading-2">{headingStart}<span class="heading-sticker">{headingSticker}</span>{headingEnd}</h2>
+        <p class="lede">{lede}</p>
     </div>
     <ul class="tile-grid">
         {APPS.map(({ id, name, href, tint, blurb, platform, statusLabel, transitionName }) => (
             <li class={SPANS[id]}>
                 <article
-                    class:list={["tile", "app-tile", fillClass(tint), { split: id === "dph-hned" }]}
+                    class:list={["tile", "app-tile", fillClass(tint), { "split split-phone": id === "dph-hned" }]}
                     style={`--vt-name: ${transitionName}`}
+                    data-reveal
                 >
                     {id === "evens" && (
-                        <div class="visual" aria-hidden="true">
-                            <QrCode />
+                        <div class="visual visual-evens" aria-hidden="true">
+                            <div class="qr-card">
+                                <QrCode />
+                                <b class="qr-amount num">{EVENS.tile.amount}</b>
+                            </div>
+                            <span class="qr-tag">{EVENS.tile.tag}</span>
                         </div>
                     )}
                     {id === "patrin" && (
-                        <div class="visual" aria-hidden="true">
-                            <svg class="trail" viewBox="0 0 320 150" fill="none" aria-hidden="true" focusable="false">
-                                <path
-                                    class="trail-dots"
-                                    d="M6 140C48 136 66 118 108 118S160 96 198 94S250 62 286 52"
-                                />
-                                <g transform="translate(286 52) rotate(24) scale(1.8)">
-                                    <path class="leaf-month" d="M0 -4C-8.5 -8 -9 -17.5 0 -27Z" />
-                                    <path class="leaf-past" d="M0 -4C8.5 -8 9 -17.5 0 -27Z" />
-                                    <path class="leaf-veins" d="M0 -2V-21M0 -9.5L3.6 -13M0 -13.5L-3.4 -17" />
-                                    <path class="leaf-stem" d="M0 0V-5" />
+                        <div class="visual visual-patrin" aria-hidden="true">
+                            <p class="figure num">{PATRIN.preview.figure}</p>
+                            <svg class="trail" viewBox="0 0 320 140" aria-hidden="true" focusable="false">
+                                {dots.map(({ x, y, r }, index) => (
+                                    <circle class="trail-dot" cx={x} cy={y} r={r} style={`--i: ${index}`} />
+                                ))}
+                                <g transform="translate(286 -10) scale(.042)">
+                                    <path class="leaf-month" d="M498 239 406 356 392 375 324 480 314 501 273 605 269 627 281 730 293 747 488 861Q498 867 498 855Z" />
+                                    <path class="leaf-past" d="M526 785 731 665Q741 659 743 647L754 545Q755 534 751 523L710 419 700 398 632 293 618 274 533 167Q526 157 526 169Z" />
                                 </g>
                             </svg>
+                            <div class="alloc">
+                                {PATRIN.tile.allocation.map((share) => (
+                                    <span class="alloc-part" style={`--share: ${share}`} />
+                                ))}
+                            </div>
                         </div>
                     )}
                     <div class="copy">
@@ -57,24 +79,32 @@ const SPANS: Record<AppId, string> = {
                         </a>
                     </div>
                     {id === "dph-hned" && (
-                        <div class="peek" aria-hidden="true">
-                            <PhoneFrame size="tile">
-                                <AppScreen app={id} />
-                            </PhoneFrame>
+                        <div class="peek">
+                            <div class="peek-phone">
+                                <PhoneFrame interactive inert size="mini">
+                                    <ScreenDph />
+                                </PhoneFrame>
+                            </div>
                         </div>
                     )}
                 </article>
             </li>
         ))}
         <li class="span-7">
-            <article class="tile app-tile split fill-lilac">
+            <article class="tile app-tile split fill-lilac" data-reveal>
                 <div class="copy">
                     <h3 class="tile-title">{bank.title}</h3>
                     <p class="tile-text">{bank.body}</p>
                     <p class="tile-text">{bank.meta}</p>
                     <a class="text-link more tile-end" href={bank.link.href}>{bank.link.label}</a>
                 </div>
-                <div class="bank-card" aria-hidden="true">{bank.logoName}</div>
+                <div class="bank-cards" aria-hidden="true">
+                    <div class="bank-card bank-card-back"></div>
+                    <div class="bank-card">
+                        <span class="bank-chip"></span>
+                        <span>{bank.logoName}</span>
+                    </div>
+                </div>
             </article>
         </li>
     </ul>
@@ -84,6 +114,14 @@ const SPANS: Record<AppId, string> = {
 </section>
 
 <style>
+    .heading-sticker {
+        display: inline-block;
+        padding: 0 0.16em 0.04em;
+        border-radius: 0.16em;
+        background: var(--second);
+        color: var(--tile-ink);
+        rotate: -2deg;
+    }
     .tile-grid {
         margin: 0;
         padding: 0;
@@ -98,7 +136,14 @@ const SPANS: Record<AppId, string> = {
         padding: 2.125rem;
 
         @media (max-width: 45rem) {
-            padding: 1.375rem;
+            padding: 1.75rem;
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            transition: translate 350ms var(--ease-out);
+
+            &:hover {
+                translate: 0 -0.375rem;
+            }
         }
 
         & .tile-title {
@@ -119,116 +164,216 @@ const SPANS: Record<AppId, string> = {
         align-self: flex-start;
     }
 
-    /* Side by side only while the tile is wide: two-up tiles stack. */
     .split {
-        flex-direction: row;
+        display: grid;
+        /* min-content: "Partners Bank" can't wrap, so the cards take the squeeze. */
+        grid-template-columns: minmax(min-content, 1fr) minmax(0, 1fr);
         gap: 1.5rem;
 
-        @media (max-width: 66rem) {
-            flex-direction: column;
+        @media (max-width: 45rem) {
+            grid-template-columns: minmax(0, 1fr);
         }
     }
 
+    /* Capped: full-width tiles would blow up the trail and strand the QR tag. */
     .visual {
+        position: relative;
         display: grid;
         place-items: center;
+        align-self: center;
+        width: 100%;
+        max-width: 26.25rem;
         height: 16.875rem;
-
-        @media (max-width: 45rem) {
-            height: 13.75rem;
-        }
     }
-    /* Patrin's trail band colours; yellow marks this month only. */
-    .trail {
+    .qr-card {
+        --qr-size: 11rem;
+
+        padding: 0.875rem;
+        border-radius: 1rem;
+        background: oklch(1 0 0);
+        color: #2a1005;
+        text-align: center;
+        rotate: -5deg;
+    }
+    .qr-amount {
+        display: block;
+        padding-top: 0.5rem;
+        font-size: 1.25rem;
+    }
+    .qr-tag {
+        position: absolute;
+        top: 0.375rem;
+        right: -0.375rem;
+        padding: 0.625rem 0.875rem;
+        border-radius: 0.75rem;
+        background: #2a1522;
+        color: #fff;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        rotate: 4deg;
+    }
+
+    /* Patrin's trail colours; yellow marks this month only. */
+    .visual-patrin {
         --trail-line: #1f5a41;
         --trail-month: #f4b400;
-        --trail-past: #1f5a41;
-        --trail-stem: #1f5a41;
 
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-self: flex-start;
+    }
+    :global(html[data-theme="dark"]) .visual-patrin {
+        --trail-line: #b5dcc6;
+    }
+    .figure {
+        align-self: flex-start;
+        margin: 0;
+        font-size: 2.75rem;
+        font-weight: 600;
+        line-height: 1.1;
+    }
+    .trail {
         width: 100%;
         height: auto;
+        margin-top: 0.5rem;
         overflow: visible;
     }
-    :global(html[data-theme="dark"]) .trail {
-        --trail-line: #b5dcc6;
-        --trail-month: #f7c545;
-        --trail-past: #8fcfab;
-        --trail-stem: #f7c545;
-    }
-    .trail-dots {
-        stroke: var(--trail-line);
-        stroke-width: 4;
-        stroke-linecap: round;
-        stroke-dasharray: 0 10;
+    .trail-dot,
+    .leaf-past {
+        fill: var(--trail-line);
     }
     .leaf-month {
         fill: var(--trail-month);
     }
-    .leaf-past {
-        fill: var(--trail-past);
+    .alloc {
+        display: flex;
+        gap: 0.25rem;
+        width: 100%;
+        height: 0.75rem;
+        margin-top: 1.125rem;
     }
-    .leaf-veins {
-        stroke: var(--app-patrin);
-        stroke-width: 1.1;
-        stroke-linecap: round;
-    }
-    .leaf-stem {
-        stroke: var(--trail-stem);
-        stroke-width: 1.8;
-        stroke-linecap: round;
+    .alloc-part {
+        flex: var(--share);
+        border-radius: 0.25rem;
+        background: var(--trail-line);
+        transform-origin: left;
+
+        & + .alloc-part {
+            background: var(--trail-month);
+        }
     }
 
-    /* A window flush with the tile's bottom edge; phones get a shorter, cropping one. */
-    .split:has(.peek) {
+    /* The phone runs off the tile's bottom edge, which the tile crops. */
+    .split-phone {
+        grid-template-columns: minmax(0, 1fr) 15.625rem;
         padding-bottom: 0;
 
         & .copy {
             padding-bottom: 2.125rem;
+        }
 
-            @media (max-width: 66rem) {
-                flex: none;
+        @media (max-width: 45rem) {
+            grid-template-columns: minmax(0, 1fr);
+            padding-bottom: 0;
+
+            & .copy {
                 padding-bottom: 0;
             }
         }
     }
     .peek {
-        align-self: flex-end;
-        height: 27.5rem;
-        overflow: hidden;
+        align-self: end;
+        height: 28.25rem;
+        padding-top: 0.75rem;
 
-        @media (max-width: 66rem) {
-            align-self: center;
-            margin-top: auto;
-        }
         @media (max-width: 45rem) {
-            height: 17rem;
+            justify-self: center;
+            width: 100%;
+            max-width: 15.625rem;
+            height: 26.25rem;
+        }
+    }
+    .peek-phone {
+        width: fit-content;
+        margin-left: 0.375rem;
+        rotate: -3deg;
+
+        @media (prefers-reduced-motion: no-preference) {
+            transition:
+                rotate 500ms var(--spring),
+                translate 500ms var(--spring);
         }
     }
 
-    .bank-card {
-        display: flex;
-        flex: 0 1 15rem;
-        align-items: flex-end;
+    .bank-cards {
+        position: relative;
         align-self: center;
-        height: 11.875rem;
-        padding: 1.25rem;
-        border-radius: 0.75rem;
-        background: var(--tile-ink);
-        color: var(--screen);
-        font-weight: 600;
+        width: 100%;
+        height: 15.625rem;
 
-        @media (max-width: 66rem) {
-            flex: none;
-            width: 100%;
-            max-width: 15.625rem;
-            margin-block: auto;
-        }
-        /* On phones the card sits above the story, like the other visuals. */
         @media (max-width: 45rem) {
-            order: -1;
-            height: 9.375rem;
-            margin-block: 1.5rem 0.75rem;
-            padding: 1rem;
+            justify-self: center;
+            max-width: 20rem;
+        }
+    }
+    .bank-card {
+        position: absolute;
+        top: 3.125rem;
+        right: 4%;
+        left: 4%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 10.5rem;
+        padding: 1.25rem;
+        border-radius: 1rem;
+        background: var(--tile-ink);
+        color: #f3f0fa;
+        font-weight: 600;
+        rotate: -4deg;
+    }
+    .bank-card-back {
+        background: #fff;
+        rotate: 7deg;
+        translate: 0.375rem -1.625rem;
+    }
+    .bank-chip {
+        width: 2.5rem;
+        height: 1.875rem;
+        border-radius: 0.4375rem;
+        background: var(--p-lilac);
+    }
+
+    /* Hovering a tile straightens or fans out its visual. */
+    @media (prefers-reduced-motion: no-preference) {
+        .qr-card,
+        .qr-tag {
+            transition: rotate 500ms var(--spring);
+        }
+        .bank-card {
+            transition:
+                rotate 500ms var(--spring),
+                translate 500ms var(--spring);
+        }
+        .app-tile:hover {
+            & .peek-phone {
+                rotate: 0deg;
+                translate: 0 -0.5rem;
+            }
+            & .qr-card {
+                rotate: -1deg;
+            }
+            & .qr-tag {
+                rotate: -3deg;
+            }
+            & .bank-card {
+                rotate: -7deg;
+            }
+            & .bank-card-back {
+                rotate: 11deg;
+                translate: 0.875rem -2.75rem;
+            }
         }
     }
 

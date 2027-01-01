@@ -1,9 +1,12 @@
 ---
-// Case-study cover: title and state beside a phone in a bottom-aligned window.
+// Case-study cover: title and state beside the app's working phone.
 import { APPS, type AppId } from "../../data/apps.ts";
 import { fillClass } from "../../data/format.ts";
-import AppScreen from "../apps/AppScreen.astro";
+import type { DphLabels } from "../../scripts/app-screens.ts";
 import PhoneFrame from "../apps/PhoneFrame.astro";
+import ScreenDph from "../apps/ScreenDph.astro";
+import ScreenEvens from "../apps/ScreenEvens.astro";
+import ScreenPatrin from "../apps/ScreenPatrin.astro";
 
 type Props = {
     app: AppId;
@@ -11,9 +14,11 @@ type Props = {
     lede: string;
     /** Platform and status line. */
     state: string;
+    /** Localised labels of the DPH Hned screen. */
+    screenLabels?: Partial<DphLabels>;
 };
 
-const { app, title, lede, state } = Astro.props;
+const { app, title, lede, state, screenLabels } = Astro.props;
 
 const entry = APPS.find(({ id }) => id === app)!;
 ---
@@ -33,8 +38,10 @@ const entry = APPS.find(({ id }) => id === app)!;
         )}
     </div>
     <div class="cover-phone">
-        <PhoneFrame size="cover">
-            <AppScreen app={app} />
+        <PhoneFrame size="full" interactive>
+            {app === "dph-hned" && <ScreenDph labels={screenLabels} />}
+            {app === "evens" && <ScreenEvens />}
+            {app === "patrin" && <ScreenPatrin />}
         </PhoneFrame>
     </div>
 </header>
@@ -77,24 +84,17 @@ const entry = APPS.find(({ id }) => id === app)!;
 
     .cover-state {
         margin: 0;
-        color: var(--muted);
     }
 
     .cover-actions {
         margin-top: 0.5rem;
     }
 
-    /* The phone is as tall as its screen; what outgrows this box is cut off. */
     .cover-phone {
         /* Centred at phone width, so on narrow screens it spills into the
            cover's padding instead of losing its sides. */
         justify-self: center;
-        align-self: end;
-        height: 31.25rem;
-        overflow: hidden;
-
-        @media (max-width: 66rem) {
-            height: 26.5625rem;
-        }
+        align-self: center;
+        padding-block: 0.5rem;
     }
 </style>

@@ -1,0 +1,53 @@
+---
+// One key of a keycap list; the parent owns the <ul>. `tech` adds the data-tech
+// hook, which lights the key (.is-lit) from the career blocks.
+interface Props {
+    label: string;
+    tech?: boolean;
+}
+
+const { label, tech = false } = Astro.props;
+---
+
+<li class="keycap" data-tech={tech ? label : undefined}>{label}</li>
+
+<style>
+    .keycap {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+        padding: 0 1rem;
+        border-radius: 0.75rem;
+        background: var(--key-bg);
+        box-shadow: 0 3px 0 var(--key-edge);
+        color: var(--text);
+        font-size: 1rem;
+        font-weight: 600;
+        transition:
+            translate 0.12s,
+            box-shadow 0.12s,
+            background-color 0.25s,
+            color 0.25s;
+
+        &:hover {
+            translate: 0 -0.125rem;
+            box-shadow: 0 5px 0 var(--key-edge);
+        }
+        &:active {
+            translate: 0 0.1875rem;
+            box-shadow: 0 0 0 var(--key-edge);
+        }
+        &[data-tech].is-lit {
+            background: var(--lead);
+            color: var(--tile-ink);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+
+            &:hover,
+            &:active {
+                translate: none;
+            }
+        }
+    }
+</style>

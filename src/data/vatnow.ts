@@ -99,10 +99,11 @@ export const VATNOW = {
                 alt: "Akce DPH Hned v\u00a0aplikaci Zkratky",
             },
         ],
-        // Accessible names for the working app screen.
+        // Labels of the working app screen.
         screen: {
             label: "DPH Hned, funkční kalkulačka DPH",
             rateLabel: "Sazba DPH",
+            commaLabel: "Desetinná čárka",
             deleteLabel: "Smazat",
         },
         countriesHeading: "Dvanáct zemí",
@@ -227,8 +228,12 @@ export const VATNOW = {
             },
         ],
         screen: {
-            label: "DPH Hned, a working VAT calculator",
+            label: "VAT Now, a working VAT calculator",
+            title: "VAT Now",
+            netTag: "EXCL. VAT",
+            grossTag: "INCL. VAT",
             rateLabel: "VAT rate",
+            commaLabel: "Decimal comma",
             deleteLabel: "Delete",
         },
         countriesHeading: "Twelve countries",

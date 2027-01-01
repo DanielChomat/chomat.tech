@@ -1,13 +1,21 @@
 ---
-import AppScreen from "../components/apps/AppScreen.astro";
 import PhoneFrame from "../components/apps/PhoneFrame.astro";
+import ScreenDph from "../components/apps/ScreenDph.astro";
+import ScreenEvens from "../components/apps/ScreenEvens.astro";
+import ScreenPatrin from "../components/apps/ScreenPatrin.astro";
 import Footer from "../components/shell/Footer.astro";
 import SiteNav from "../components/shell/SiteNav.astro";
-import { APPS } from "../data/apps.ts";
+import { APPS, type AppId } from "../data/apps.ts";
 import { SITE } from "../data/site.ts";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const { lostPage, shell } = SITE;
+
+const SCREENS = {
+    "dph-hned": ScreenDph,
+    evens: ScreenEvens,
+    patrin: ScreenPatrin,
+} satisfies Record<AppId, unknown>;
 ---
 
 <BaseLayout title={lostPage.meta.title} description={lostPage.meta.description}>
@@ -16,26 +24,32 @@ const { lostPage, shell } = SITE;
     <main id="main" class="wrap lost">
         <div class="lost-number">
             <span aria-hidden="true">4</span>
-            {/* Disabled until the script runs, so it's no dead control without JS. */}
-            <button
-                type="button"
-                class="lost-phone"
-                aria-label={lostPage.phoneButtonLabel}
-                data-announce={lostPage.screenAnnouncement}
-                disabled
-            >
-                <PhoneFrame size="not-found" animated>
+            <div class="lost-phone">
+                <PhoneFrame size="lost" interactive inert animated>
                     {
-                        APPS.map(({ id }, index) => (
-                            <AppScreen app={id} variant="not-found" hidden={index > 0} />
-                        ))
+                        APPS.map(({ id, name }, index) => {
+                            const Screen = SCREENS[id];
+                            return (
+                                <Screen variant="not-found" hidden={index > 0} data-name={name} />
+                            );
+                        })
                     }
                 </PhoneFrame>
-            </button>
+                {/* A sibling, since the screens hold buttons of their own. Disabled until
+                    the script runs, so it's no dead control without JS. */}
+                <button
+                    type="button"
+                    class="lost-next"
+                    aria-label={lostPage.phoneButtonLabel}
+                    data-announce={lostPage.screenAnnouncement}
+                    disabled
+                >
+                </button>
+            </div>
             <span aria-hidden="true">4</span>
         </div>
 
-        {/* Filled on tap: the phone's screens sit inside a labelled button. */}
+        {/* Filled on tap: the phone itself is inert. */}
         <p class="lost-status" aria-live="polite"></p>
 
         <h1 class="lost-heading">{lostPage.heading}</h1>
@@ -58,22 +72,21 @@ const { lostPage, shell } = SITE;
 </BaseLayout>
 
 <script>
-    const phone = document.querySelector<HTMLButtonElement>(".lost-phone");
+    const button = document.querySelector<HTMLButtonElement>(".lost-next");
 
     const status = document.querySelector<HTMLElement>(".lost-status");
 
-    if (phone && status) {
-        const screens = Array.from(phone.querySelectorAll<HTMLElement>(".app-screen"));
+    if (button && status) {
+        const screens = Array.from(document.querySelectorAll<HTMLElement>(".lost-phone [data-sx]"));
 
-        phone.addEventListener("click", () => {
+        button.addEventListener("click", () => {
             const next = (screens.findIndex((screen) => !screen.hidden) + 1) % screens.length;
             screens.forEach((screen, index) => {
                 screen.hidden = index !== next;
             });
-            const name = screens[next]?.querySelector(".screen-title")?.textContent;
-            status.textContent = `${phone.dataset.announce} ${name}`;
+            status.textContent = `${button.dataset.announce} ${screens[next]?.dataset.name}`;
         });
-        phone.disabled = false;
+        button.disabled = false;
     }
 </script>
 
@@ -95,21 +108,23 @@ const { lostPage, shell } = SITE;
         line-height: 1;
     }
     .lost-phone {
+        position: relative;
         flex: none;
+    }
+    .lost-next {
+        position: absolute;
+        inset: 0;
+        width: 100%;
         padding: 0;
         border: 0;
-        border-radius: 2.875rem;
+        border-radius: 3.125rem;
         background: none;
         cursor: pointer;
-        transition: scale 160ms var(--ease-out);
     }
-    .lost-phone:disabled {
+    .lost-next:disabled {
         cursor: default;
     }
-    .lost-phone:active:enabled {
-        scale: 0.97;
-    }
-    .lost-phone:focus-visible {
+    .lost-next:focus-visible {
         outline: 0.1875rem solid var(--text);
         outline-offset: 0.375rem;
     }
@@ -146,11 +161,12 @@ const { lostPage, shell } = SITE;
     @media (max-width: 45rem) {
         .lost-number {
             gap: 0.25rem;
-            /* 9.25rem as designed; shrinks under 390px so both digits stay on screen. */
-            font-size: min(9.25rem, calc(83vw - 11rem));
+            /* 9.25rem as designed; shrinks under 400px so both digits stay on screen. */
+            font-size: min(9.25rem, calc(83vw - 11.5rem));
         }
-        .lost-phone {
-            border-radius: 2.25rem;
+        /* The phone's 3.125rem radius at its 0.62 zoom. */
+        .lost-next {
+            border-radius: 1.9375rem;
         }
         .lost-links {
             flex-direction: column;
@@ -158,11 +174,6 @@ const { lostPage, shell } = SITE;
         }
         .lost-links .button {
             width: 100%;
-        }
-    }
-    @media (prefers-reduced-motion: reduce) {
-        .lost-phone {
-            transition: none;
         }
     }
 </style>
