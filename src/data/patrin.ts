@@ -8,6 +8,8 @@ type Chapter = { title: string; body: string[] };
 type Patrin = {
     meta: { title: string; description: string; ogAlt: string };
     name: string;
+    tile: { allocation: readonly [number, number] };
+    screen: { label: string; replayLabel: string };
     hero: { headline: string; lede: string };
     cta: {
         emailLabel: string;
@@ -49,6 +51,13 @@ export const PATRIN: Patrin = {
         ogAlt: "Patrin. Your entire net worth. On your device. Nowhere else.",
     },
     name: "Patrin",
+    // Homepage tile bar, in percent: property and investments, from the sample figures.
+    tile: { allocation: [75, 25] },
+    // Accessible names for the app screen.
+    screen: {
+        label: "Patrin, net worth with a monthly trail",
+        replayLabel: "Walk the trail again",
+    },
     hero: {
         headline: "Your entire net worth. On your device. Nowhere else.",
         lede: "Type in what you own and owe, and see one number.",

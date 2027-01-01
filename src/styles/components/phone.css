@@ -135,6 +135,28 @@
             }
         }
 
+        /* ---------- sizes for the working screens (app-screens.css) ----------
+           One 290px phone, scaled whole with `zoom` for the smaller ones. */
+        & :is(.phone-full, .phone-mini, .phone-lost) {
+            --phone-width: 18.125rem;
+            --phone-radius: 3.125rem;
+            --phone-bezel: 0.6875rem;
+            --island-width: 5.375rem;
+            --island-height: 1.6875rem;
+        }
+        /* The screens are rounded a hair more than the glass: no light slivers. */
+        & :is(.phone-full, .phone-mini, .phone-lost) .phone-glass {
+            background: var(--frame);
+        }
+        & .phone-mini {
+            zoom: 0.791;
+        }
+        & .phone-lost {
+            @media (max-width: 45rem) {
+                zoom: 0.62;
+            }
+        }
+
         /* ---------- screen ----------
            Always the app's light look, whatever the site theme, so the colours
            are literals. Each screen fills the glass and pads itself, which lets a
@@ -171,7 +193,7 @@
                 --trail-figure-size: var(--screen-value-size, 2.25rem);
             }
         }
-        & .phone-animated .app-screen {
+        & .phone-animated :is(.app-screen, .sx) {
             @media (prefers-reduced-motion: no-preference) {
                 animation: app-screen-in 500ms var(--ease-out) both;
             }

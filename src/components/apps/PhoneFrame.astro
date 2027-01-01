@@ -1,24 +1,38 @@
 ---
-// Decorative phone. Put one or more <AppScreen> in the slot. Only spans, so the
-// whole phone may sit inside a button.
+// Phone frame. By default decorative: put one or more <AppScreen> in the slot.
+// Only spans, so the whole phone may sit inside a button.
+//
+// `interactive` is for the working screens (ScreenDph, ScreenEvens, ScreenPatrin):
+// no aria-hidden, divs instead of spans, never inside a button or link. Use it
+// with the sizes full, mini or lost. For a phone that only illustrates a working
+// screen, add `inert` as well, or its buttons stay focusable.
 import type { HTMLAttributes } from "astro/types";
 
 type Props = HTMLAttributes<"span"> & {
-    size?: "stage" | "tile" | "cover" | "not-found";
+    /** full: 290x596. mini: the same at 79.1%. lost: full, 62% on small screens. */
+    size?: "stage" | "tile" | "cover" | "not-found" | "full" | "mini" | "lost";
+    interactive?: boolean;
     /** Screens slide up when they appear (still off under reduced motion). */
     animated?: boolean;
 };
 
-const { size = "stage", animated = false, class: className, ...rest } = Astro.props;
+const {
+    size = "stage",
+    animated = false,
+    interactive = false,
+    class: className,
+    ...rest
+} = Astro.props;
+const Tag = interactive ? "div" : "span";
 ---
 
-<span
+<Tag
     {...rest}
     class:list={["phone-frame", `phone-${size}`, { "phone-animated": animated }, className]}
-    aria-hidden="true"
+    aria-hidden={interactive ? undefined : "true"}
 >
-    <span class="phone-glass">
-        <span class="phone-island"></span>
+    <Tag class="phone-glass">
+        <span class="phone-island" aria-hidden="true"></span>
         <slot />
-    </span>
-</span>
+    </Tag>
+</Tag>

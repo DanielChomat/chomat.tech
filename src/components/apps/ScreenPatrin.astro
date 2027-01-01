@@ -1,0 +1,117 @@
+---
+// Working Patrin screen: net worth over a trail that can be walked again. Use
+// inside <PhoneFrame interactive>. Sample figures only.
+import type { HTMLAttributes } from "astro/types";
+import type { PatrinLabels } from "../../scripts/app-screens.ts";
+
+type Props = HTMLAttributes<"div"> & {
+    /** "not-found" shows €404 of cash and a page worth nothing (the 404 page). */
+    variant?: "default" | "not-found";
+    labels?: Partial<PatrinLabels>;
+};
+
+const { variant = "default", labels, class: className, ...rest } = Astro.props;
+const lost = variant === "not-found";
+
+const text: PatrinLabels = {
+    label: "Patrin, net worth with a monthly trail",
+    replayLabel: "Walk the trail again",
+    ...labels,
+};
+
+const total = lost ? "€404" : "€602,000";
+const since = lost ? "Page not found" : "+€4,200 since November";
+const sections = lost
+    ? [
+          { title: "Cash", total: "€404", asset: "Cash", value: "€404", swatch: "sx-gold" },
+          { title: "Page", total: "€0", asset: "This page", value: "€0", swatch: "sx-grey" },
+      ]
+    : [
+          {
+              title: "Property",
+              total: "€560,000",
+              asset: "Flat",
+              value: "€560,000",
+              swatch: "sx-gold",
+          },
+          {
+              title: "Investments",
+              total: "€182,000",
+              asset: "ETFs",
+              value: "€182,000",
+              swatch: "sx-blue",
+          },
+          {
+              title: "Debts",
+              total: "−€140,000",
+              asset: "Mortgage",
+              value: "−€140,000",
+              swatch: "sx-grey",
+          },
+      ];
+
+// December to December, as heights on the trail; the leaf marks the last one.
+const MONTHS = ["D", "J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
+const HEIGHTS = [96, 92, 84, 80, 80, 70, 64, 62, 52, 44, 40, 30, 22];
+const FIRST_X = 14;
+const MONTH_STEP = 20;
+// One marker per month and two small steps to the next one.
+const PER_MONTH = 3;
+const STEP_MS = 28;
+const dots = HEIGHTS.slice(0, -1).flatMap((y, month) =>
+    Array.from({ length: PER_MONTH }, (_, step) => {
+        const index = month * PER_MONTH + step;
+        return {
+            x: (FIRST_X + (index * MONTH_STEP) / PER_MONTH).toFixed(1),
+            y: (y + ((HEIGHTS[month + 1]! - y) * step) / PER_MONTH).toFixed(1),
+            radius: step === 0 ? 2.6 : 1.5,
+            delay: `${index * STEP_MS}ms`,
+        };
+    })
+);
+---
+
+<div
+    {...rest}
+    class:list={["sx", "sx-pa", className]}
+    role="group"
+    aria-label={text.label}
+    data-app="patrin"
+    data-sx="patrin"
+>
+    <div class="sx-band">
+        <div class="sx-sbar" aria-hidden="true"><span>9:41</span></div>
+        <div class="sx-sum">
+            <p>Net worth</p>
+            <strong>{total}</strong>
+            <p>{since}</p>
+        </div>
+        <button type="button" class="sx-walk" aria-label={text.replayLabel} data-sx-walk disabled>
+            <svg viewBox="0 0 268 120" aria-hidden="true" focusable="false">
+                {dots.map(({ x, y, radius, delay }) => (
+                    <circle class="sx-dot" cx={x} cy={y} r={radius} style={`--sx-delay: ${delay};`} />
+                ))}
+                <g transform="translate(236 -4) scale(.036)">
+                    <g class="sx-leaf">
+                        <path class="sx-leaf-now" d="M498 239 406 356 392 375 324 480 314 501 273 605 269 627 281 730 293 747 488 861Q498 867 498 855Z" />
+                        <path class="sx-leaf-before" d="M526 785 731 665Q741 659 743 647L754 545Q755 534 751 523L710 419 700 398 632 293 618 274 533 167Q526 157 526 169Z" />
+                    </g>
+                </g>
+            </svg>
+        </button>
+        <div class="sx-months" aria-hidden="true">
+            {MONTHS.map((month) => <span>{month}</span>)}
+        </div>
+    </div>
+    {sections.map(({ title, total: sum, asset, value, swatch }) => (
+        <>
+            <p class="sx-section sx-split"><span>{title}</span><span>{sum}</span></p>
+            <p class="sx-asset"><i class={swatch} aria-hidden="true"></i><span>{asset}</span><b>{value}</b></p>
+        </>
+    ))}
+    <span class="sx-plus" aria-hidden="true">+</span>
+</div>
+
+<script>
+    import "../../scripts/app-screens.ts";
+</script>

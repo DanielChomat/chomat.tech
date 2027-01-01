@@ -40,7 +40,7 @@ export const APPS: readonly App[] = [
     {
         id: "evens",
         name: "Evens",
-        href: "/evens",
+        href: "/evens/case-study",
         tint: "evens",
         status: "in-progress",
         statusLabel: "In progress",

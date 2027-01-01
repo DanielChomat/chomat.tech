@@ -99,6 +99,12 @@ export const VATNOW = {
                 alt: "Akce DPH Hned v\u00a0aplikaci Zkratky",
             },
         ],
+        // Accessible names for the working app screen.
+        screen: {
+            label: "DPH Hned, funkční kalkulačka DPH",
+            rateLabel: "Sazba DPH",
+            deleteLabel: "Smazat",
+        },
         countriesHeading: "Dvanáct zemí",
         countries: [
             "Česko",
@@ -126,7 +132,7 @@ export const VATNOW = {
         next: {
             label: "Další aplikace",
             links: [
-                { label: "Další: Evens", href: "/evens", hreflang: "en" },
+                { label: "Další: Evens", href: "/evens/case-study", hreflang: "en" },
                 { label: "Všechny aplikace", href: "/apps", hreflang: "en" },
             ],
         },
@@ -220,6 +226,11 @@ export const VATNOW = {
                 alt: "VAT Now actions in the Shortcuts app",
             },
         ],
+        screen: {
+            label: "DPH Hned, a working VAT calculator",
+            rateLabel: "VAT rate",
+            deleteLabel: "Delete",
+        },
         countriesHeading: "Twelve countries",
         countries: [
             "Czechia",
@@ -247,7 +258,7 @@ export const VATNOW = {
         next: {
             label: "More apps",
             links: [
-                { label: "Next, Evens", href: "/evens" },
+                { label: "Next, Evens", href: "/evens/case-study" },
                 { label: "All apps", href: "/apps" },
             ],
         },

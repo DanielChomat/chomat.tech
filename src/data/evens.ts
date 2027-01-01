@@ -1,4 +1,4 @@
-// Prose for the /evens case study, from the Evens artboard. Name, one-liner,
+// Prose for the /evens/case-study page, from the Evens artboard. Name, one-liner,
 // platform and status come from apps.ts.
 
 import { APPS } from "./apps.ts";
@@ -74,6 +74,14 @@ export const EVENS = {
         description: "Split trip expenses, then settle up with a bank QR payment.",
     },
     chapters: CHAPTERS,
+    // Sample figure on the homepage tile's QR card.
+    tile: { amount: "1\u00a0750\u00a0Kč", tag: "Pay by bank QR" },
+    // Accessible names for the working app screen.
+    screen: {
+        label: "Evens, splitting a trip to Vienna",
+        payLabel: "Pay Anna",
+        closeLabel: "Close",
+    },
     links: { label: "Evens pages", support: "Support", privacy: "Privacy policy" },
     next: {
         label: "More apps",
