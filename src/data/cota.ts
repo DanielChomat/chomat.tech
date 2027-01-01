@@ -13,7 +13,7 @@ export const COTA_SETTINGS: Settings = {
 const PRIVACY_OWNER = {
     name: "Daniel Chomat",
     email: "oddnomads@proton.me",
-    deleteBy: "[DATE]",
+    deleteBy: "1 January 2028",
 };
 
 export const COTA = {
