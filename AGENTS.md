@@ -46,7 +46,7 @@ src/
 │   ├── home/              homepage sections (HeroStage, Now, Apps, Work, Tech)
 │   ├── shell/             SiteNav (with its mobile menu), ContactSection, Footer
 │   ├── apps/              AppIcon, AppScreen, PhoneFrame, QrCode
-│   ├── cota/              /cota waitlist: stickers, signup form, privacy text
+│   ├── cota/              /cota waitlist: story art, try-it preview, signup form, privacy text
 │   ├── case-study/        Cover, Chapter, Figure, NextApps
 │   ├── experience/        Role, EarlierWork, CompanyRow
 │   ├── patrin/            WaitlistCta, PatrinTrail (trail band on /patrin and the app screen)
@@ -81,7 +81,7 @@ src/
 │   └── robots.txt.ts      robots rules + sitemap reference
 ├── scripts/
 │   ├── hero-stage.ts      homepage hero behaviour
-│   └── cota/              /cota signup form, link source and visit counter
+│   └── cota/              /cota signup form, try-it preview, link source and visit counter
 └── styles/
     ├── global.css         manifest: @layer order + @import partials
     ├── reset.css

@@ -1,9 +1,13 @@
 ---
-import Mockups from "../components/cota/Mockups.astro";
+import Peaks from "../components/cota/Peaks.astro";
 import Privacy from "../components/cota/Privacy.astro";
 import SignupForm from "../components/cota/SignupForm.astro";
+import Stories from "../components/cota/Stories.astro";
+import TryIt from "../components/cota/TryIt.astro";
 import { COTA } from "../data/cota.ts";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource/dm-mono/latin-ext-400.css";
 import "@fontsource/dm-mono/latin-400.css";
 import "../styles/cota.css";
 ---
@@ -12,24 +16,52 @@ import "../styles/cota.css";
     <Fragment slot="head">
         {/* Not ready to be found yet: keep the page out of search engines. */}
         <meta name="robots" content="noindex" />
-        {/* BaseLayout's browser-bar colours are the site's and may be pinned to a
-            stored theme: give them back to the system setting, in Cota's colours. */}
+        {/* Cota has one look: both of BaseLayout's browser-bar colours become its
+            orange, so it does not matter which one the scheme or theme selects. */}
         <script is:inline>
             document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
-                var scheme = meta.dataset.themeColor;
-                meta.content = scheme === "dark" ? "#121315" : "#f7f7f6";
-                meta.media = "(prefers-color-scheme: " + scheme + ")";
+                meta.content = "#ff6a2b";
             });
         </script>
     </Fragment>
 
     <main id="main" class="cota">
-        <header>
-            <h1>{COTA.headline}</h1>
-            <p>{COTA.status}</p>
+        <Peaks />
+        <header id="join">
+            <svg
+                class="ridges"
+                viewBox="0 0 1440 260"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+                focusable="false"
+            >
+                <path
+                    d="M0 150L110 92L170 116L300 40L372 92L450 70L590 150L720 96L810 128L960 30L1040 84L1100 66L1240 140L1330 92L1440 130V260H0Z"
+                    fill="#e4551a"
+                />
+                <path
+                    d="M0 196L140 140L240 182L380 116L500 178L640 150L790 204L930 130L1060 190L1190 152L1310 198L1440 160V260H0Z"
+                    fill="#a93a12"
+                />
+                <path
+                    d="M0 232L160 200L330 236L520 196L700 238L900 204L1080 240L1260 206L1440 234V260H0Z"
+                    fill="#17181a"
+                />
+            </svg>
+
+            <div class="inner">
+                <p class="wordmark">{COTA.brand}</p>
+                <div class="columns">
+                    <div class="pitch">
+                        <h1>{COTA.headline}</h1>
+                        <p class="subheadline">{COTA.subheadline}</p>
+                        <SignupForm />
+                    </div>
+                    <Stories />
+                </div>
+            </div>
         </header>
-        <Mockups />
-        <SignupForm />
+        <TryIt />
         <Privacy />
     </main>
 </BaseLayout>
@@ -40,25 +72,67 @@ import "../styles/cota.css";
 
 <style>
     main {
-        display: grid;
-        gap: 2rem;
-        max-width: 64rem;
-        margin-inline: auto;
-        padding: 2rem 1rem 3rem;
+        /* Clips the tilted story cards. */
+        overflow-x: clip;
+        background: #17181a;
+        color: #17181a;
     }
 
     header {
-        & h1 {
-            max-width: 20ch;
-            margin-block: 0 0.75rem;
-            font-size: clamp(2rem, 7vw, 3.25rem);
-            line-height: 1.1;
-            text-wrap: balance;
-        }
+        position: relative;
+        padding: calc(1.75rem + env(safe-area-inset-top, 0rem)) clamp(1.5rem, 6vw, 5.5rem)
+            clamp(6rem, 11vw, 10.5rem);
+        background: #ff6a2b;
+    }
 
-        & p {
-            margin: 0;
-            color: var(--muted);
-        }
+    .ridges {
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        width: 100%;
+        height: clamp(9.375rem, 14vw, 12.5rem);
+    }
+
+    .inner {
+        position: relative;
+        max-width: 79rem;
+        margin-inline: auto;
+    }
+
+    .wordmark {
+        margin: 0;
+        font-size: 1.75rem;
+        font-weight: 800;
+        font-stretch: 125%;
+    }
+
+    .columns {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 3.5rem 4rem;
+        margin-top: clamp(1.75rem, 4vw, 3rem);
+    }
+
+    .pitch {
+        flex: 1 1 28.75rem;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    h1 {
+        margin: 0;
+        font-size: clamp(2.5rem, 5.3vw, 4.75rem);
+        font-weight: 800;
+        font-stretch: 112%;
+        line-height: 1;
+        text-wrap: balance;
+    }
+
+    .subheadline {
+        max-width: 30em;
+        margin: 1.25rem 0 0;
+        font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
+        text-wrap: balance;
     }
 </style>

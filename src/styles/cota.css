@@ -1,32 +1,19 @@
 /* Cota's colours and type for /cota only; not part of global.css. Unlayered, so
-   it beats the site's layered styles, and it follows the system light/dark
-   setting, not the site's theme toggle (html[data-theme]). */
+   it beats the site's layered styles. The page has one look: it follows neither
+   the system light/dark setting nor the site's theme toggle (html[data-theme]).
+   Section colours live in the components. */
 
 html:has(main.cota) {
-    color-scheme: light dark;
+    color-scheme: light;
     scroll-behavior: auto;
     --bg: #f7f7f6;
     --text: #17181a;
-    --muted: #5f6368;
-    --accent: #b23a1e;
-    --button: #ff6a2b;
-    --button-text: #17181a;
-    --line: #d8d9d7;
-    --font-body: system-ui, -apple-system, "Segoe UI", "Roboto", sans-serif;
+    --font-body: "Archivo Variable", system-ui, sans-serif;
     --font-mono: "DM Mono", ui-monospace, monospace;
 
     /* Read by the skip link in BaseLayout. */
     --font-sans: var(--font-body);
-    --lead-text: var(--accent);
-
-    @media (prefers-color-scheme: dark) {
-        --bg: #121315;
-        --text: #f1f2f3;
-        --muted: #a6abb0;
-        --accent: #ff8a65;
-        --button: #ff7a45;
-        --line: #2e3033;
-    }
+    --lead-text: var(--text);
 
     & body {
         font-family: var(--font-body);
@@ -45,12 +32,11 @@ html:has(main.cota) {
     }
 
     & .cota {
-        & a {
-            color: var(--accent);
-        }
+        /* Dark ring; the dark section sets a light one. */
+        --focus: var(--text);
 
         & :focus-visible {
-            outline: 0.125rem solid var(--accent);
+            outline: 0.125rem solid var(--focus);
             outline-offset: 0.125rem;
         }
     }

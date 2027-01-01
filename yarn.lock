@@ -481,6 +481,11 @@
   dependencies:
     tslib "^2.4.0"
 
+"@fontsource-variable/archivo@^6.0.2":
+  version "6.0.2"
+  resolved "https://registry.yarnpkg.com/@fontsource-variable/archivo/-/archivo-6.0.2.tgz#d6adc10d4ea427dce9ffda2b2c19dfa15b77f111"
+  integrity sha512-9ymd9HLT2cNlayqv0/VfrdcAm943BlGDPW+q3HAcTBGJBHjN0GckrPo26cmkagYN80E7ltbel0FI0KQsQaoUpA==
+
 "@fontsource-variable/geist@^6.0.0":
   version "6.0.0"
   resolved "https://registry.yarnpkg.com/@fontsource-variable/geist/-/geist-6.0.0.tgz#d242defc4ca4b848d53fc3652a3cd3e786aaa7b1"

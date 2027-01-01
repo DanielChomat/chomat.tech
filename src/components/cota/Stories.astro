@@ -1,0 +1,136 @@
+---
+import { COTA } from "../../data/cota.ts";
+
+const { stories } = COTA;
+---
+
+<div class="stories">
+    <div class="fan">
+        <div class="story left">
+            <svg class="kilimanjaro" role="img" aria-label={stories.kilimanjaro} viewBox="0 0 300 533">
+                <use href="#cota-kili" />
+                <g fill="none" stroke="#fff" stroke-width="2.5">
+                    <path d="M24 84h168v62h-168zM66 84v62M108 84v62M150 84v62" />
+                </g>
+                <g fill="#fff" font-family="DM Mono, monospace" text-anchor="middle">
+                    <g font-size="42">
+                        <text x="45" y="130">5</text>
+                        <text x="87" y="130">8</text>
+                        <text x="129" y="130">9</text>
+                        <text x="171" y="130">5</text>
+                    </g>
+                    <text x="206" y="146" font-size="22">m</text>
+                    <text x="108" y="172" font-size="19">KILIMANJARO</text>
+                    <text x="108" y="193" font-size="15">14 FEB 2026</text>
+                </g>
+            </svg>
+        </div>
+        <div class="story right">
+            <svg class="matterhorn" role="img" aria-label={stories.matterhorn} viewBox="0 0 300 533">
+                <use href="#cota-matterhorn" />
+                <path d="M92 130h190M92 120v20M282 120v20M111 130v6M130 130v6M149 130v6M168 130v6M187 130v6M206 130v6M225 130v6M244 130v6M263 130v6M262 116v20" fill="none" stroke="#fff" stroke-width="2.5" />
+                <g fill="#fff" font-family="DM Mono, monospace">
+                    <text x="282" y="106" font-size="34" text-anchor="end">4478 m</text>
+                    <text x="92" y="157" font-size="14">0</text>
+                    <text x="282" y="157" font-size="14" text-anchor="end">5000</text>
+                    <text x="187" y="180" font-size="19" text-anchor="middle">MATTERHORN</text>
+                    <text x="187" y="201" font-size="15" text-anchor="middle">21 JUL 2026</text>
+                </g>
+            </svg>
+        </div>
+        <div class="story front">
+            <svg class="fuji" role="img" aria-label={stories.fuji} viewBox="0 0 300 533">
+                <use href="#cota-fuji" />
+                <path d="M150 221V134H84" fill="none" stroke="#fff" stroke-width="3" />
+                <circle cx="150" cy="228" r="7" fill="none" stroke="#fff" stroke-width="3" />
+                <g fill="#fff" font-family="DM Mono, monospace">
+                    <text x="84" y="60" font-size="20">MOUNT FUJI</text>
+                    <text x="84" y="98" font-size="38">3776 m</text>
+                    <text x="84" y="122" font-size="17">2 AUG 2026</text>
+                </g>
+            </svg>
+        </div>
+    </div>
+</div>
+
+<style>
+    .stories {
+        display: flex;
+        flex: 1 1 32.5rem;
+        justify-content: center;
+        min-width: 0;
+    }
+
+    .fan {
+        position: relative;
+        width: clamp(15.625rem, 21vw, 18.75rem);
+        aspect-ratio: 300 / 533;
+    }
+
+    .story {
+        position: absolute;
+        overflow: hidden;
+        border-radius: 1.25rem;
+
+        & svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    .left,
+    .right {
+        top: 11%;
+        width: 82%;
+        aspect-ratio: 300 / 533;
+    }
+
+    .left {
+        left: -62%;
+        rotate: -7deg;
+    }
+
+    .right {
+        left: 80%;
+        rotate: 7deg;
+    }
+
+    .front {
+        inset: 0;
+        box-shadow: 0 18px 3.125rem rgb(60 16 0 / 0.45);
+    }
+
+    .kilimanjaro {
+        --sky: #14233f;
+        --sun: #f3e9cf;
+        --far: #24406b;
+        --lit: #476d9e;
+        --shade: #2f4f7d;
+        --mid: #1a3054;
+        --front: #0b1526;
+    }
+
+    .matterhorn {
+        --sky: #7b2d50;
+        --sun: #ffb07a;
+        --far: #a8476a;
+        --lit: #e2825f;
+        --shade: #6a2748;
+        --rock: #8f3a50;
+        --mid: #34122b;
+        --front: #1d0a19;
+    }
+
+    .fuji {
+        --sky: #2a68bd;
+        --far: #7fa6d8;
+        --lit: #3e5f96;
+        --shade: #2f4b7c;
+        --snow: #ffffff;
+        --snowshade: #c9d8ec;
+        --mid: #27466f;
+        --water: #8fb6e2;
+        --front: #14233b;
+    }
+</style>

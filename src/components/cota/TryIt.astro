@@ -1,0 +1,340 @@
+---
+import { COTA } from "../../data/cota.ts";
+import { getSticker } from "../../scripts/cota/sticker.ts";
+
+const { tryIt } = COTA;
+const { defaults, date } = tryIt;
+const sticker = getSticker(defaults.place, defaults.altitude, tryIt.fallbackName);
+const [box, callout, digits, scale] = tryIt.kinds;
+// One cell per possible digit; the script shows as many as it needs.
+const CELLS = [0, 1, 2, 3];
+---
+
+<section class="try" aria-labelledby="try-heading" data-try-it>
+    <div class="inner">
+        <div class="controls">
+            <h2 id="try-heading">{tryIt.heading}</h2>
+            <p class="intro">{tryIt.intro}</p>
+
+            <div class="fields">
+                <div class="place">
+                    <label for="place">{tryIt.placeLabel}</label>
+                    <input
+                        id="place"
+                        type="text"
+                        maxlength="16"
+                        autocomplete="off"
+                        value={defaults.place}
+                        data-place
+                    />
+                </div>
+                <div class="altitude">
+                    <label for="altitude">{tryIt.altitudeLabel}</label>
+                    {/* No maxlength: it would cut a pasted "8,849" before the script strips it. */}
+                    <input
+                        id="altitude"
+                        type="text"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        value={defaults.altitude}
+                        data-altitude
+                    />
+                </div>
+            </div>
+
+            <div class="kinds" role="group" aria-label={tryIt.groupLabel}>
+                {
+                    tryIt.kinds.map(({ id, label }) => (
+                        <button type="button" aria-pressed={id === defaults.kind} data-kind={id}>
+                            {label}
+                        </button>
+                    ))
+                }
+            </div>
+
+            <a href="#join">{tryIt.link}</a>
+        </div>
+
+        <div class="preview">
+            <svg class="peak" viewBox="0 0 300 533" aria-hidden="true" focusable="false">
+                <use href="#cota-peak" />
+            </svg>
+
+            <div class="layer" data-sticker={box.id} hidden={box.id !== defaults.kind}>
+                <svg role="img" aria-label={box.preview} viewBox="0 0 300 533">
+                    <rect x="32" y="52" width="236" height="110" fill="none" stroke="#fff" stroke-width="2.5" />
+                    <g fill="#fff" font-family="DM Mono, monospace">
+                        <text x="48" y="82" font-size="20" data-name>{sticker.name}</text>
+                        <text x="48" y="120" font-size="32" data-meters>{sticker.meters}</text>
+                        <text x="48" y="146" font-size="16">{date}</text>
+                    </g>
+                </svg>
+            </div>
+
+            <div class="layer" data-sticker={callout.id} hidden={callout.id !== defaults.kind}>
+                <svg role="img" aria-label={callout.preview} viewBox="0 0 300 533">
+                    <path d="M182 182V134H40" fill="none" stroke="#fff" stroke-width="3" />
+                    <circle cx="182" cy="189" r="7" fill="none" stroke="#fff" stroke-width="3" />
+                    <g fill="#fff" font-family="DM Mono, monospace">
+                        <text x="40" y="60" font-size="20" data-name>{sticker.name}</text>
+                        <text x="40" y="98" font-size="38" data-meters>{sticker.meters}</text>
+                        <text x="40" y="122" font-size="17">{date}</text>
+                    </g>
+                </svg>
+            </div>
+
+            <div class="layer" data-sticker={digits.id} hidden={digits.id !== defaults.kind}>
+                <div class="digits" role="img" aria-label={digits.preview}>
+                    <div class="reading">
+                        <div class="cells">
+                            {
+                                CELLS.map((index) => (
+                                    <div
+                                        class="cell"
+                                        data-digit
+                                        hidden={index >= sticker.digits.length}
+                                    >
+                                        {sticker.digits[index]}
+                                    </div>
+                                ))
+                            }
+                        </div>
+                        <div class="unit">m</div>
+                    </div>
+                    <div class="digits-name" data-name>{sticker.name}</div>
+                    <div class="digits-date">{date}</div>
+                </div>
+            </div>
+
+            <div class="layer" data-sticker={scale.id} hidden={scale.id !== defaults.kind}>
+                <svg role="img" aria-label={scale.preview} viewBox="0 0 300 533">
+                    <path
+                        d="M30 104h240M30 94v20M270 94v20M54 104v6M78 104v6M102 104v6M126 104v6M150 104v6M174 104v6M198 104v6M222 104v6M246 104v6"
+                        fill="none"
+                        stroke="#fff"
+                        stroke-width="2.5"
+                    />
+                    <line
+                        x1={sticker.mark}
+                        x2={sticker.mark}
+                        y1="88"
+                        y2="112"
+                        stroke="#fff"
+                        stroke-width="3"
+                        data-mark
+                    />
+                    <g fill="#fff" font-family="DM Mono, monospace">
+                        <text
+                            x={sticker.labelX}
+                            y="78"
+                            font-size="36"
+                            text-anchor={sticker.anchor}
+                            data-meters
+                            data-scale-label>{sticker.meters}</text
+                        >
+                        <text x="30" y="131" font-size="14">0</text>
+                        <text x="270" y="131" font-size="14" text-anchor="end" data-top>{sticker.top}</text>
+                        <text x="150" y="152" font-size="19" text-anchor="middle" data-name>{sticker.name}</text>
+                        <text x="150" y="173" font-size="15" text-anchor="middle">{date}</text>
+                    </g>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    import "../../scripts/cota/try-it.ts";
+</script>
+
+<style>
+    .try {
+        /* Read by the focus ring in cota.css. */
+        --focus: #ffffff;
+
+        padding: clamp(3.5rem, 7vw, 6.5rem) clamp(1.5rem, 6vw, 5.5rem) clamp(4.5rem, 8vw, 7.5rem);
+        color: #f1f2f3;
+    }
+
+    .inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 3rem 4.5rem;
+        max-width: 70rem;
+        margin-inline: auto;
+    }
+
+    .controls {
+        flex: 1 1 26.25rem;
+        min-width: 0;
+        max-width: 35rem;
+
+        & h2 {
+            margin: 0;
+            font-size: clamp(2rem, 3.9vw, 3.375rem);
+            font-weight: 800;
+            font-stretch: 112%;
+            line-height: 1.04;
+            text-wrap: balance;
+        }
+
+        & a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 2.75rem;
+            margin-top: 2.25rem;
+            color: #ff8a5c;
+            font-size: 1.25rem;
+            font-weight: 700;
+            text-underline-offset: 0.3125rem;
+        }
+    }
+
+    .intro {
+        margin: 1rem 0 0;
+        color: #b9bec4;
+        font-size: 1.125rem;
+    }
+
+    .fields {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 2rem;
+
+        & label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        & input {
+            width: 100%;
+            height: 3.5rem;
+            padding: 0 1rem;
+            border: 0.125rem solid #868c93;
+            border-radius: 0.75rem;
+            background: #24262a;
+            color: #ffffff;
+            font: inherit;
+            font-size: 1.125rem;
+        }
+    }
+
+    .place {
+        flex: 2 1 12.5rem;
+        min-width: 0;
+    }
+
+    .altitude {
+        flex: 1 1 7.5rem;
+        min-width: 0;
+    }
+
+    .kinds {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.5rem;
+        margin-top: 1.25rem;
+
+        & button {
+            height: 3.25rem;
+            padding: 0;
+            border: 0;
+            border-radius: 0.75rem;
+            background: #33363b;
+            color: #ffffff;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+
+            &[aria-pressed="true"] {
+                background: #ff6a2b;
+                color: #17181a;
+            }
+        }
+    }
+
+    .preview {
+        position: relative;
+        flex: 0 1 21.25rem;
+        min-width: min(100%, 18.75rem);
+        margin: 0 auto;
+        overflow: hidden;
+        aspect-ratio: 300 / 533;
+        border-radius: 1.25rem;
+
+        & svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    /* No display rule here or on .cell: it would beat the hidden attribute. */
+    .layer {
+        position: absolute;
+        inset: 0;
+    }
+
+    .peak {
+        --sky: #c4441a;
+        --far: #e98a5a;
+        --lit: #ffe3cf;
+        --shade: #b06a63;
+        --rock: #6a2f35;
+        --mid: #7c3540;
+        --midlit: #d98a72;
+        --front: #2a1220;
+    }
+
+    .digits {
+        position: absolute;
+        top: 11%;
+        right: 0;
+        left: 0;
+        color: #ffffff;
+        font-family: var(--font-mono);
+        line-height: 1.35;
+        text-align: center;
+    }
+
+    .reading {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .cells {
+        display: flex;
+        border: 0.15625rem solid #ffffff;
+    }
+
+    .cell {
+        width: 3.125rem;
+        height: 4.25rem;
+        font-size: 2.875rem;
+        line-height: 4.125rem;
+
+        & + .cell {
+            border-left: 0.15625rem solid #ffffff;
+        }
+    }
+
+    .unit {
+        font-size: 1.5rem;
+    }
+
+    .digits-name {
+        margin-top: 0.625rem;
+        font-size: 1.3125rem;
+    }
+
+    .digits-date {
+        font-size: 1.0625rem;
+    }
+</style>

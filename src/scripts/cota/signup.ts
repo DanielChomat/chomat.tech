@@ -13,18 +13,28 @@ const enhance = (form: HTMLFormElement): void => {
     const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
     const email = form.querySelector<HTMLInputElement>('input[type="email"]');
     const status = form.querySelector<HTMLElement>("[data-status]");
-    if (!source || !button || !email || !status) return;
+    const fields = form.querySelector<HTMLElement>("[data-fields]");
+    if (!source || !button || !email || !status || !fields) return;
 
     source.value = getSource(location.search);
+
+    const clearResult = (): void => {
+        delete status.dataset.state;
+        status.textContent = "";
+    };
 
     const showResult = (ok: boolean): void => {
         status.dataset.state = ok ? "success" : "error";
         status.textContent = (ok ? status.dataset.success : status.dataset.error) ?? "";
+        if (!ok) return;
+        // Focus first, so it never falls back to <body> when the fields go.
+        status.focus();
+        fields.hidden = true;
     };
 
     const submit = async (): Promise<void> => {
         button.disabled = true;
-        status.textContent = "";
+        clearResult();
         try {
             const response = await fetch("/", {
                 method: "POST",
@@ -41,10 +51,7 @@ const enhance = (form: HTMLFormElement): void => {
     };
 
     // A previous result no longer applies once the address is being edited.
-    email.addEventListener("input", () => {
-        delete status.dataset.state;
-        status.textContent = "";
-    });
+    email.addEventListener("input", clearResult);
 
     form.addEventListener("submit", (event) => {
         event.preventDefault();
