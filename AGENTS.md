@@ -12,7 +12,8 @@ This file is the *operational* layer (how, not what).
 
 - **Astro 7.x** (static generation, Content Collections). There is **no
   `<ClientRouter />`**: page transitions are native cross-document
-  `@view-transition` (`src/styles/components/transitions.css`). Collection
+  `@view-transition` (opt-in is an inline `<style>` in `BaseLayout.astro` so it
+  applies before the body; animations in `src/styles/components/transitions.css`). Collection
   config lives at `src/content.config.ts` (the legacy `src/content/config.ts`
   location was removed in v6).
 - **TypeScript** everywhere, strict mode.

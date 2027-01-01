@@ -2,7 +2,7 @@
 // Experience as a storage bar, oldest first: picking a block lights the keys of
 // its tools in Tech (scripts/career-storage.ts). Companies follow as chips.
 import { getCollection } from "astro:content";
-import { formatShortInterval, months } from "../../data/format.ts";
+import { fillClass, formatShortInterval, months } from "../../data/format.ts";
 import { SITE } from "../../data/site.ts";
 
 const { heading, intro, storage, companiesLabel } = SITE.homeWork;
@@ -39,7 +39,7 @@ const companies = (await getCollection("companies")).sort(
             {roles.map(({ data }) => (
                 <button
                     type="button"
-                    class:list={["career-block", `fill-${data.tile}`]}
+                    class:list={["career-block", fillClass(data.tile)]}
                     style={`--months: ${months(data.intervals[0]!)};`}
                     aria-pressed="false"
                     aria-label={`${data.heading ?? data.company}, ${formatShortInterval(data.intervals[0]!)}`}
