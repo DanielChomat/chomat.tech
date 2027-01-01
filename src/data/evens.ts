@@ -21,7 +21,7 @@ const CHAPTERS: readonly Chapter[] = [
     {
         title: "Paying back is the point",
         paragraphs: [
-            "Evens works out the fewest payments that settle the group. For each one it shows a QR code your banking app can scan.",
+            "Evens works out who pays whom to get everyone even. For each payment it shows a QR code your banking app can scan.",
             "Czech accounts get the SPAYD format and euro accounts get EPC.",
         ],
         figure: { tint, qr: true },
