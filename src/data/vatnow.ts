@@ -233,7 +233,9 @@ export const VATNOW = {
             netTag: "EXCL. VAT",
             grossTag: "INCL. VAT",
             rateLabel: "VAT rate",
-            commaLabel: "Decimal comma",
+            commaLabel: "Decimal point",
+            // As on the English app's keypad; its amounts still use a comma.
+            decimalMark: ".",
             deleteLabel: "Delete",
         },
         countriesHeading: "Twelve countries",

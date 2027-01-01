@@ -92,7 +92,6 @@ export const SITE = {
     homeWork: {
         heading: "Where my time went",
         intro: "From agency web work to a bank’s mobile app.",
-        also: "I’ve also worked with Walletory and SocialSharks.",
         storage: {
             title: "Career storage",
             range: "2019 → now",

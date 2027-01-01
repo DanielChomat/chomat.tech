@@ -38,7 +38,7 @@ const entry = APPS.find(({ id }) => id === app)!;
         )}
     </div>
     <div class="cover-phone">
-        <PhoneFrame size="full" interactive>
+        <PhoneFrame size="full">
             {app === "dph-hned" && <ScreenDph labels={screenLabels} />}
             {app === "evens" && <ScreenEvens />}
             {app === "patrin" && <ScreenPatrin />}

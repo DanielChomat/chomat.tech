@@ -49,14 +49,14 @@ const lines = name
         <p class="lede hero-lead">{lead}</p>
         <div class="actions">
             <a class="button" href={primaryCta.href}>{primaryCta.label}</a>
-            <a class="button button-soft secondary" href={secondaryCta.href}>{secondaryCta.label}</a>
+            <a class="button button-soft" href={secondaryCta.href}>{secondaryCta.label}</a>
         </div>
     </div>
 
     <div class="stage">
         <span class:list={["disc", fillClass(defaultTint)]} aria-hidden="true" data-hero-disc></span>
         <div class="phone" data-hero-phone>
-            <PhoneFrame size="full" interactive animated>
+            <PhoneFrame size="full" animated>
                 {APPS.map(({ id }) => {
                     const Screen = screens[id];
                     return <Screen hidden={id !== defaultId} />;

@@ -18,7 +18,7 @@ const {
 ---
 
 <section class="wrap section" id="contact">
-    <div class:list={["tile", "contact-panel", { "contact-sub": !home }]}>
+    <div class:list={["tile", "contact-panel", { "contact-sub": !home }]} data-reveal={home ? "" : undefined}>
         <h2 class="display">{heading.lead}{" "}<span class="fill-second">{heading.accent}</span></h2>
         <p class="lede">{body}</p>
         <ul class="contact-links">

@@ -43,7 +43,7 @@ const dots = MONTH_HEIGHTS.slice(0, -1).flatMap((y, month) =>
                     data-reveal
                 >
                     {id === "evens" && (
-                        <div class="visual visual-evens" aria-hidden="true">
+                        <div class="visual" aria-hidden="true">
                             <div class="qr-card">
                                 <QrCode />
                                 <b class="qr-amount num">{EVENS.tile.amount}</b>
@@ -81,7 +81,7 @@ const dots = MONTH_HEIGHTS.slice(0, -1).flatMap((y, month) =>
                     {id === "dph-hned" && (
                         <div class="peek">
                             <div class="peek-phone">
-                                <PhoneFrame interactive inert size="mini">
+                                <PhoneFrame inert size="mini">
                                     <ScreenDph />
                                 </PhoneFrame>
                             </div>

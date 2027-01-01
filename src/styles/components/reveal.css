@@ -1,0 +1,77 @@
+/* Scroll entrances, switched on by scripts/reveal.ts. Loaded into
+   @layer components. Animations fill backwards only, so nothing keeps holding
+   translate, rotate or scale once it has played: hover lifts still work. */
+
+@layer components {
+    /* screen: a tile that is still waiting must not print blank. */
+    @media screen and (prefers-reduced-motion: no-preference) {
+        .wf {
+            /* Paused animations hold their first frame until it scrolls in. */
+            & .reveal.is-waiting {
+                --reveal-play: paused;
+            }
+            & .tile.reveal {
+                animation: reveal-rise 0.7s var(--ease-out) backwards var(--reveal-play, running);
+            }
+
+            /* Stagger position within a list. */
+            & .reveal :is(.career-block, .keycap),
+            & .chips.reveal > li {
+                --reveal-index: 0;
+
+                &:nth-child(2) { --reveal-index: 1; }
+                &:nth-child(3) { --reveal-index: 2; }
+                &:nth-child(4) { --reveal-index: 3; }
+                &:nth-child(5) { --reveal-index: 4; }
+                &:nth-child(6) { --reveal-index: 5; }
+                &:nth-child(7) { --reveal-index: 6; }
+                &:nth-child(8) { --reveal-index: 7; }
+            }
+            & .reveal .career-block {
+                transform-origin: left;
+                animation: reveal-grow 0.7s var(--ease-out) calc(var(--reveal-index) * 180ms) backwards var(--reveal-play, running);
+            }
+            & .reveal .alloc-part {
+                animation: reveal-grow 0.9s var(--ease-out) 0.3s backwards var(--reveal-play, running);
+            }
+            /* --i is the dot's place on the trail (AppsSection). */
+            & .reveal .trail-dot {
+                animation: reveal-fade 0.4s var(--ease-out) calc(var(--i) * 30ms) backwards var(--reveal-play, running);
+            }
+            & .reveal .keycap {
+                animation: reveal-drop 0.5s var(--ease-out) calc(var(--reveal-index) * 45ms) backwards var(--reveal-play, running);
+            }
+            & .chips.reveal > li {
+                animation: reveal-pop 0.7s var(--spring) calc(var(--reveal-index) * 50ms) backwards var(--reveal-play, running);
+            }
+        }
+    }
+
+    @keyframes reveal-rise {
+        from {
+            opacity: 0;
+            translate: 0 1rem;
+        }
+    }
+    @keyframes reveal-grow {
+        from {
+            transform: scaleX(0);
+        }
+    }
+    @keyframes reveal-fade {
+        from {
+            opacity: 0;
+        }
+    }
+    @keyframes reveal-drop {
+        from {
+            opacity: 0;
+            translate: 0 -1.125rem;
+        }
+    }
+    @keyframes reveal-pop {
+        from {
+            scale: 0.6;
+        }
+    }
+}

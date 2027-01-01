@@ -201,6 +201,22 @@
                 border-radius: 0.12em;
             }
 
+            /* Homepage: the second word is a sticker that flips on hover. */
+            &:not(.contact-sub) {
+                & .display span {
+                    rotate: 3deg;
+
+                    @media (prefers-reduced-motion: no-preference) {
+                        transition: rotate 500ms var(--spring);
+                    }
+                }
+                @media (prefers-reduced-motion: no-preference) {
+                    &:hover .display span {
+                        rotate: -3deg;
+                    }
+                }
+            }
+
             /* Subpages: page-title sized heading, tighter padding. */
             &.contact-sub {
                 --display-size: clamp(3rem, 7.4vw, 6.5rem);

@@ -43,13 +43,14 @@ This file is the *operational* layer (how, not what).
 src/
 ├── assets/                fonts for the OG images; VAT Now images; /cota photos
 ├── components/
-│   ├── home/              homepage sections (HeroStage, Now, Apps, Work, Tech)
+│   ├── home/              homepage sections (HeroStage, Now, Apps, Work, Tech), Keycap
 │   ├── shell/             SiteNav (with its mobile menu), ContactSection, Footer
-│   ├── apps/              AppIcon, AppScreen, PhoneFrame, QrCode
+│   ├── apps/              AppIcon, PhoneFrame, QrCode, and the working screens
+│   │                      ScreenDph, ScreenEvens, ScreenPatrin
 │   ├── cota/              /cota waitlist: story art, try-it preview, signup form, privacy text
 │   ├── case-study/        Cover, Chapter, Figure, NextApps
 │   ├── experience/        Role, EarlierWork, CompanyRow
-│   ├── patrin/            WaitlistCta, PatrinTrail (trail band on /patrin and the app screen)
+│   ├── patrin/            WaitlistCta, PatrinTrail (trail band on /patrin)
 │   ├── vatnow/            VatNowPage, the VAT Now case study (both languages)
 │   └── nav/               ThemeToggle
 ├── content/
@@ -60,7 +61,7 @@ src/
 ├── data/
 │   ├── site.ts            site-level prose (hero, sections, contact, footer, page copy, 404)
 │   ├── apps.ts            the apps I build (name, status, tint, links, blurbs)
-│   ├── evens.ts           prose for /evens
+│   ├── evens.ts           prose for /evens/case-study
 │   ├── cota.ts            prose and counter settings for /cota
 │   ├── patrin.ts          prose and the waitlist setting for /patrin
 │   ├── vatnow.ts          cs + en prose for /vatnow and /vatnow/en
@@ -72,7 +73,7 @@ src/
 │   ├── index.astro        composes the homepage sections
 │   ├── apps.astro         /apps
 │   ├── experience.astro   long-form /experience subpage
-│   ├── evens.astro        /evens case study
+│   ├── evens/case-study.astro  /evens/case-study (/evens is public/evens/)
 │   ├── cota.astro         /cota waitlist (unlisted, noindex)
 │   ├── patrin.astro       /patrin landing + case study (plus patrin/og.png.ts)
 │   ├── vatnow.astro       /vatnow (vatnow/en.astro is the English page)
@@ -81,6 +82,9 @@ src/
 │   └── robots.txt.ts      robots rules + sitemap reference
 ├── scripts/
 │   ├── hero-stage.ts      homepage hero behaviour
+│   ├── app-screens.ts     the working app screens
+│   ├── career-storage.ts  career blocks light the matching keycaps
+│   ├── reveal.ts          homepage scroll entrances
 │   └── cota/              /cota signup form, try-it preview, link source and visit counter
 └── styles/
     ├── global.css         manifest: @layer order + @import partials
@@ -88,7 +92,8 @@ src/
     ├── tokens.css         light/dark tokens on :root and html[data-theme]; .wf base
     ├── cota.css           /cota colours and type, not part of global.css
     ├── type.css           .display / .heading-1 / .heading-2 / .lede / .num
-    └── components/        tile / button / shell / phone / transitions
+    └── components/        tile / button / shell / phone / app-screens /
+                           transitions / reveal
 ```
 
 Component-local layout/visual tweaks go in scoped `<style>` blocks at the
@@ -118,7 +123,7 @@ bottom of each `.astro` file. The design system lives in `src/styles/`.
   the cap.
 - **Single mobile breakpoint:** `@media (max-width: 45rem)`. **One documented
   exception**, `@media (max-width: 66rem)`: the hero stacks, nav links move
-  into the menu and the tile grid goes two-up. Don't add other breakpoints
+  into the menu and tiles go full width. Don't add other breakpoints
   without strong reason.
 - **CSS custom properties cannot be used in `@media` query conditions.** Don't
   attempt `@media (max-width: var(--bp))`. No browser supports it; the

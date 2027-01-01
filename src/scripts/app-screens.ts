@@ -14,12 +14,10 @@ export type DphLabels = {
     /** Accessible name of the rate buttons. */
     rateLabel: string;
     commaLabel: string;
+    /** Face of the decimal key, echoed in the typed price. Amounts keep ",". */
+    decimalMark: string;
     deleteLabel: string;
 };
-
-export type EvensLabels = { label: string };
-
-export type PatrinLabels = { label: string; replayLabel: string };
 
 export type DphRate = 21 | 12;
 
@@ -61,7 +59,7 @@ export const pressKey = (typed: string, key: string, fresh: boolean): string => 
 };
 
 /** Every figure on the DPH screen. Works in haléře, so the rows always add up. */
-export const dphView = (typed: string, rate: DphRate): DphView => {
+export const dphView = (typed: string, rate: DphRate, decimalMark = ","): DphView => {
     const [whole = "", decimals] = (typed || "0").split(",");
     const price = Number(whole) * 100 + Number((decimals ?? "").padEnd(MAX_DECIMALS, "0"));
     const net = Math.round((price * 100) / (100 + rate));
@@ -69,7 +67,7 @@ export const dphView = (typed: string, rate: DphRate): DphView => {
     const netParts = splitCents(net);
     const grossParts = splitCents(gross);
     return {
-        typed: groupThousands(whole) + (decimals === undefined ? "" : `,${decimals}`),
+        typed: groupThousands(whole) + (decimals === undefined ? "" : `${decimalMark}${decimals}`),
         netWhole: netParts.whole,
         netCents: netParts.cents,
         off: `−${formatCents(price - net)}`,
@@ -89,7 +87,7 @@ const initDph = (root: HTMLElement): void => {
     const rateButtons = all<HTMLButtonElement>(root, "[data-sx-rate]");
 
     const render = (): void => {
-        const view = dphView(typed, rate);
+        const view = dphView(typed, rate, root.dataset.sxDecimal);
         for (const out of all(root, "[data-sx-out]")) {
             const next = view[out.dataset.sxOut as keyof DphView];
             if (out.textContent !== next) out.textContent = next;

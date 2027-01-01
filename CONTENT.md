@@ -47,7 +47,7 @@ file to an LLM** (or use it yourself) and you won't need to re-analyze the codeb
 2. **`src/content/` MDX + JSON** — per-item content with YAML frontmatter:
    - `projects/*.mdx` — "Earlier work" on `/experience`
    - `experience/*.mdx` — roles (body + frontmatter)
-   - `companies/*.json` — company logo row on `/experience`
+   - `companies/*.json` — company logo row on `/experience`, company chips on the homepage
 
 The facts in the MDX were migrated from the original Sanity CMS (a one-time export, not kept
 in the repo) plus **LinkedIn** (`cz.linkedin.com/in/danielchomat`) and the old live site —
@@ -70,8 +70,9 @@ Sanity if a fact needs re-checking.)
 | App names, statuses, blurbs | `apps.ts → APPS[]` |
 | "Right now" tiles | `site.ts → homeNow.*` |
 | Apps section heading, day-job tile, link | `site.ts → homeApps.*` |
-| Experience heading, intro, closing line | `site.ts → homeWork.*` |
-| Experience timeline entries | each `experience/*.mdx`: `heading` or `company`, years, `homeRole`, `summary` |
+| Experience heading, intro, career storage text | `site.ts → homeWork.*` |
+| Career blocks and the jobs under them | each `experience/*.mdx`: `company`, `heading`, `intervals`, `homeRole`, `summary`, `tech`, `tile` |
+| Company chips | `companies/*.json` (`name`) |
 | Tech section | `site.ts → homeTech.*` (lists are the `TECH_*` constants) |
 | Contact panel | `site.ts → contactSection.*` |
 | Footer | `site.ts → siteFooter.*` |
@@ -91,7 +92,8 @@ Sanity if a fact needs re-checking.)
 | Page | Source |
 |---|---|
 | `/apps` | `site.ts → appsPage.*`, `apps.ts` (`APPS`, `EARLY_APPS`) |
-| `/evens`, `/patrin`, `/vatnow` | `evens.ts`, `patrin.ts`, `vatnow.ts` (plus `apps.ts`) |
+| `/evens/case-study`, `/patrin`, `/vatnow` | `evens.ts`, `patrin.ts`, `vatnow.ts` (plus `apps.ts`) |
+| `/evens` (product page) | static HTML in `public/evens/` |
 | `/404` | `site.ts → lostPage.*` |
 
 ---

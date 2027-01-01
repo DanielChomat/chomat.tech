@@ -1,23 +1,19 @@
 ---
 // Working Evens screen: balances, activity and the Pay sheet. Use inside
-// <PhoneFrame interactive>. Sample trip; the QR code encodes nothing.
+// <PhoneFrame>. Sample trip; the QR code encodes nothing.
 import type { HTMLAttributes } from "astro/types";
-import type { EvensLabels } from "../../scripts/app-screens.ts";
+import { EVENS } from "../../data/evens.ts";
 import QrCode from "./QrCode.astro";
 
 type Props = HTMLAttributes<"div"> & {
     /** "not-found" is a 404 Kč dinner split four ways (the 404 page). */
     variant?: "default" | "not-found";
-    labels?: Partial<EvensLabels>;
 };
 
-const { variant = "default", labels, class: className, ...rest } = Astro.props;
+const { variant = "default", class: className, ...rest } = Astro.props;
 const lost = variant === "not-found";
 
-const text: EvensLabels = {
-    label: lost ? "Evens, splitting a dinner for four" : "Evens, splitting a trip to Vienna",
-    ...labels,
-};
+const screenLabel = lost ? EVENS.screen.notFoundLabel : EVENS.screen.label;
 
 type Payment = { label: string; amount: string; mine?: boolean };
 type Expense = { title: string; by: string; amount: string };
@@ -69,7 +65,7 @@ const payTitle = `Pay ${trip.payee}`;
     {...rest}
     class:list={["sx", "sx-ev", className]}
     role="group"
-    aria-label={text.label}
+    aria-label={screenLabel}
     data-app="evens"
     data-sx="evens"
 >

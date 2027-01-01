@@ -76,11 +76,10 @@ export const EVENS = {
     chapters: CHAPTERS,
     // Sample figure on the homepage tile's QR card.
     tile: { amount: "1\u00a0750\u00a0Kč", tag: "Pay by bank QR" },
-    // Accessible names for the working app screen.
+    // Accessible names of the working app screen; `notFoundLabel` is the 404 page's.
     screen: {
         label: "Evens, splitting a trip to Vienna",
-        payLabel: "Pay Anna",
-        closeLabel: "Close",
+        notFoundLabel: "Evens, splitting a dinner for four",
     },
     links: { label: "Evens pages", support: "Support", privacy: "Privacy policy" },
     next: {

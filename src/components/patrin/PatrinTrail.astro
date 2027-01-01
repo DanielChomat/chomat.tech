@@ -1,11 +1,11 @@
 ---
 // Patrin's trail band: net worth, this month's change and one marker per month,
 // with a two-tone leaf on the current one (yellow half = this month). Sample
-// figures only. Only spans and SVG, so it may sit inside a button (the 404 phone).
+// figures only.
 //
 // Size-independent: the trail scales with the width, and ancestors may set
 // --trail-pad, --trail-radius, --trail-label-size, --trail-figure-size,
-// --trail-month-size, --trail-months-display and the --trail-* colours.
+// --trail-month-size and the --trail-* colours.
 import type { HTMLAttributes } from "astro/types";
 
 type Props = HTMLAttributes<"span"> & {
@@ -28,7 +28,6 @@ const current = points[points.length - 1]!;
 ---
 
 <span {...rest} class:list={["patrin-trail", className]}>
-    <slot />
     <span class="trail-label">{label}</span>
     <span class="trail-figure num">{figure}</span>
     <span class="trail-change num">{change}</span>
@@ -126,7 +125,7 @@ const current = points[points.length - 1]!;
         stroke-width: 1.8;
     }
     .trail-months {
-        display: var(--trail-months-display, grid);
+        display: grid;
         grid-template-columns: repeat(13, minmax(0, 1fr));
         margin-top: 0.25rem;
         color: var(--trail-muted, rgb(16 32 26 / 0.76));

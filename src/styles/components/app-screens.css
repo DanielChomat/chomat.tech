@@ -1,6 +1,6 @@
 /* The working app screens (ScreenDph, ScreenEvens, ScreenPatrin). Loaded into
    @layer components. Each is 268x574 design px, sits in the glass of
-   <PhoneFrame interactive> and follows the site theme. Smaller phones scale it
+   <PhoneFrame> and follows the site theme. Smaller phones scale it
    with `zoom`. Everything is prefixed sx- to stay clear of site class names. */
 
 @layer components {
@@ -84,7 +84,6 @@
             --sx-bg: #fff;
             --sx-ink: #101018;
             --sx-brand: #6155f5;
-            --sx-brand-text: #4d40e0;
             --sx-field: #fff;
             --sx-track: #eceafd;
             --sx-keyboard: #dfe0e6;

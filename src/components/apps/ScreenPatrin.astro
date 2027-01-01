@@ -1,23 +1,16 @@
 ---
 // Working Patrin screen: net worth over a trail that can be walked again. Use
-// inside <PhoneFrame interactive>. Sample figures only.
+// inside <PhoneFrame>. Sample figures only.
 import type { HTMLAttributes } from "astro/types";
-import type { PatrinLabels } from "../../scripts/app-screens.ts";
+import { PATRIN } from "../../data/patrin.ts";
 
 type Props = HTMLAttributes<"div"> & {
     /** "not-found" shows €404 of cash and a page worth nothing (the 404 page). */
     variant?: "default" | "not-found";
-    labels?: Partial<PatrinLabels>;
 };
 
-const { variant = "default", labels, class: className, ...rest } = Astro.props;
+const { variant = "default", class: className, ...rest } = Astro.props;
 const lost = variant === "not-found";
-
-const text: PatrinLabels = {
-    label: "Patrin, net worth with a monthly trail",
-    replayLabel: "Walk the trail again",
-    ...labels,
-};
 
 const total = lost ? "€404" : "€602,000";
 const since = lost ? "Page not found" : "+€4,200 since November";
@@ -75,7 +68,7 @@ const dots = HEIGHTS.slice(0, -1).flatMap((y, month) =>
     {...rest}
     class:list={["sx", "sx-pa", className]}
     role="group"
-    aria-label={text.label}
+    aria-label={PATRIN.screen.label}
     data-app="patrin"
     data-sx="patrin"
 >
@@ -86,7 +79,7 @@ const dots = HEIGHTS.slice(0, -1).flatMap((y, month) =>
             <strong>{total}</strong>
             <p>{since}</p>
         </div>
-        <button type="button" class="sx-walk" aria-label={text.replayLabel} data-sx-walk disabled>
+        <button type="button" class="sx-walk" aria-label={PATRIN.screen.replayLabel} data-sx-walk disabled>
             <svg viewBox="0 0 268 120" aria-hidden="true" focusable="false">
                 {dots.map(({ x, y, radius, delay }) => (
                     <circle class="sx-dot" cx={x} cy={y} r={radius} style={`--sx-delay: ${delay};`} />
