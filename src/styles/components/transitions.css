@@ -2,10 +2,8 @@
    exception to .wf nesting. */
 
 /* Page navigation: the two documents crossfade, and between / or /apps and a
-   case study an app tile grows into its cover. */
-@view-transition {
-    navigation: auto;
-}
+   case study an app tile grows into its cover. The @view-transition opt-in is
+   inline in BaseLayout.astro. */
 
 @layer components {
     ::view-transition-group(*),

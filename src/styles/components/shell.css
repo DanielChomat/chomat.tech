@@ -72,6 +72,10 @@
                 order: 1;
                 margin-left: 0;
             }
+            /* The CTA sits to its right, so the dropdown anchors to the header. */
+            @media (max-width: 45rem) {
+                position: static;
+            }
         }
         & .site-links {
             display: flex;
@@ -111,6 +115,10 @@
                 border-radius: 0.75rem;
                 background: var(--surface);
                 box-shadow: var(--shadow);
+            }
+            @media (max-width: 45rem) {
+                top: 100%;
+                right: max(var(--gutter), env(safe-area-inset-right, 0px));
             }
         }
         & :is(.theme-button, .site-menu-button) {
@@ -162,8 +170,17 @@
             }
         }
         & .site-nav-cta {
+            @media (max-width: 66rem) {
+                order: 1;
+            }
+            /* Shrinks to fit 320px; a longer label wraps to two lines. */
             @media (max-width: 45rem) {
-                display: none;
+                &.button {
+                    padding-inline: 0.75rem;
+                    font-size: clamp(0.9375rem, 4.36vw, 1.0625rem);
+                    line-height: 1.1;
+                    text-align: center;
+                }
             }
         }
         /* Without JS the menu can't open, so the links stay in view. */
@@ -173,6 +190,10 @@
             }
             & .site-menu-button {
                 display: none;
+            }
+            /* Keeps the CTA on the first row, above the full-width links. */
+            & .site-nav-cta {
+                order: 0;
             }
             & .site-links {
                 position: static;
@@ -201,6 +222,22 @@
                 border-radius: 0.12em;
             }
 
+            /* Homepage: the second word is a sticker that flips on hover. */
+            &:not(.contact-sub) {
+                & .display span {
+                    rotate: 3deg;
+
+                    @media (prefers-reduced-motion: no-preference) {
+                        transition: rotate 500ms var(--spring);
+                    }
+                }
+                @media (prefers-reduced-motion: no-preference) {
+                    &:hover .display span {
+                        rotate: -3deg;
+                    }
+                }
+            }
+
             /* Subpages: page-title sized heading, tighter padding. */
             &.contact-sub {
                 --display-size: clamp(3rem, 7.4vw, 6.5rem);
@@ -220,14 +257,6 @@
             margin: 0.5rem 0 0;
             padding: 0;
             list-style: none;
-
-            @media (max-width: 45rem) {
-                flex-direction: column;
-
-                & .button {
-                    width: 100%;
-                }
-            }
         }
 
         & .site-foot {

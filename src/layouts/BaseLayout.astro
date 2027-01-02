@@ -143,6 +143,14 @@ const personSchema = {
                 }
             })();
         </script>
+        <!-- The cross-document opt-in has to be parsed before <body>. In the
+             external stylesheet it can arrive too late (revalidated or slow
+             CSS), and the browser then drops the transition. -->
+        <style is:inline>
+            @view-transition {
+                navigation: auto;
+            }
+        </style>
         <script is:inline define:vars={{ tilePages, coverPages }}>
             // Tiles and covers share names only between a tile page and a case
             // study (transitions.css); every other navigation is a plain fade.

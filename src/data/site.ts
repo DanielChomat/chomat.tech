@@ -13,14 +13,7 @@ const TECH_PRODUCTION = [
     "CI/CD",
     "EAS",
 ] as const;
-const TECH_CURIOUS = [
-    "SwiftUI",
-    "View Transitions",
-    "Effect",
-    "Rust",
-    "WebGPU",
-    "Three.js",
-] as const;
+const TECH_CURIOUS = ["Claude Code", "MCP", "Agent SDK", "Agent workflows", "Evals"] as const;
 
 const PAGE_LINKS = [
     { label: "Home", href: "/" },
@@ -83,6 +76,9 @@ export const SITE = {
     },
     homeApps: {
         heading: "Small apps, built in the evenings",
+        // Set apart as a sticker; must be an exact substring of `heading`.
+        headingSticker: "evenings",
+        lede: "Built slowly and intentionally, one at a time.",
         caseStudyLabel: "Case study",
         bank: {
             title: "Partners\u00a0Bank app",
@@ -96,7 +92,14 @@ export const SITE = {
     homeWork: {
         heading: "Where my time went",
         intro: "From agency web work to a bank’s mobile app.",
-        also: "I’ve also worked with Walletory and SocialSharks.",
+        storage: {
+            title: "Career storage",
+            range: "2019 → now",
+            hint: "Tap a block to see what I built it with.",
+            // Only true when at least one of the job's tools has a key in Tech.
+            litNote: "The matching keys are lit below.",
+        },
+        companiesLabel: "Companies I’ve worked with",
     },
     homeTech: {
         heading: "Tools I reach for",
@@ -116,7 +119,7 @@ export const SITE = {
         ],
     },
     siteFooter: {
-        copyright: "© Daniel Chomat 2026",
+        copyright: "© Daniel Chomat 2027",
         notFoundLink: { label: "Lost? There’s a 404 with a surprise", href: "/404" },
         languagesLabel: "Languages I speak",
         languages: ["EN", "ES", "CZ"],

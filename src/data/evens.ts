@@ -1,4 +1,4 @@
-// Prose for the /evens case study, from the Evens artboard. Name, one-liner,
+// Prose for the /evens/case-study page, from the Evens artboard. Name, one-liner,
 // platform and status come from apps.ts.
 
 import { APPS } from "./apps.ts";
@@ -14,6 +14,57 @@ type Chapter = {
         qr?: boolean;
     };
 };
+
+type Trip = {
+    title: string;
+    payee: string;
+    /** Full name on the Pay sheet. */
+    payeeName: string;
+    amount: string;
+    /** `mine` marks the payment that "Mark as Paid" removes. */
+    payments: readonly { label: string; amount: string; mine?: boolean }[];
+    expenses: readonly { title: string; by: string; amount: string }[];
+};
+
+// `paid` is the figure after "Mark as Paid", where it changes.
+type Bar = { id: string; name: string; value: string; paid?: string; up: boolean };
+
+const TRIP: Trip = {
+    title: "Vienna",
+    payee: "Anna",
+    payeeName: "Anna Nováková",
+    amount: "1\u00a0750\u00a0Kč",
+    payments: [
+        { label: "You pay Anna", amount: "1\u00a0750\u00a0Kč", mine: true },
+        { label: "Tomáš pays Anna", amount: "620\u00a0Kč" },
+        { label: "Tomáš pays Marta", amount: "600\u00a0Kč" },
+    ],
+    expenses: [
+        { title: "Hotel Wien Nord", by: "Anna paid", amount: "€186,00" },
+        { title: "Dinner at Schmidt Wirt", by: "Marta paid", amount: "€72,40" },
+        { title: "Belvedere tickets", by: "Tomáš paid", amount: "€36,00" },
+    ],
+};
+
+const NOT_FOUND_TRIP: Trip = {
+    title: "Dinner for four",
+    payee: "Petra",
+    payeeName: "Petra",
+    amount: "101\u00a0Kč",
+    payments: [
+        { label: "You pay Petra", amount: "101\u00a0Kč", mine: true },
+        { label: "Tomáš pays Petra", amount: "101\u00a0Kč" },
+        { label: "Jana pays Petra", amount: "101\u00a0Kč" },
+    ],
+    expenses: [{ title: "Dinner for four", by: "Petra paid", amount: "404\u00a0Kč" }],
+};
+
+const BARS: readonly Bar[] = [
+    { id: "you", name: "You", value: "−1\u00a0750", paid: "0", up: false },
+    { id: "anna", name: "Anna", value: "+2\u00a0370", paid: "+620", up: true },
+    { id: "marta", name: "Marta", value: "+600", up: true },
+    { id: "tomas", name: "Tomáš", value: "−1\u00a0220", up: false },
+];
 
 const tint = APPS.find(({ id }) => id === "evens")?.tint;
 
@@ -74,6 +125,32 @@ export const EVENS = {
         description: "Split trip expenses, then settle up with a bank QR payment.",
     },
     chapters: CHAPTERS,
+    // Sample figure on the homepage tile's QR card.
+    tile: { amount: "1\u00a0750\u00a0Kč", tag: "Pay by bank QR" },
+    // The working app screen, with a sample trip. The `notFound` entries are the
+    // 404 page's.
+    screen: {
+        label: "Evens, splitting a trip to Vienna",
+        notFoundLabel: "Evens, splitting a dinner for four",
+        trip: TRIP,
+        notFoundTrip: NOT_FOUND_TRIP,
+        bars: BARS,
+        notFoundBill: "Bill 404\u00a0Kč, split four ways",
+        youOwe: "You owe",
+        even: "You’re even",
+        zero: "0\u00a0Kč",
+        pay: "Pay",
+        tabsLabel: "View",
+        activityTab: "Activity",
+        balancesTab: "Balances",
+        paymentsHeading: "Payments to get even",
+        note: "Evens never moves money. Each payment is a QR code for your bank app.",
+        activityHeading: "Today",
+        addExpense: "+ Add Expense",
+        closeLabel: "Close",
+        to: "To",
+        markPaid: "Mark as Paid",
+    },
     links: { label: "Evens pages", support: "Support", privacy: "Privacy policy" },
     next: {
         label: "More apps",

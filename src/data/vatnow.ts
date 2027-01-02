@@ -2,6 +2,7 @@
 // Claims follow the app repo's marketing/README.md. Rates shown here come from
 // the app's bundled rate files; don't add one from memory.
 
+import type { DphLabels } from "../scripts/app-screens.ts";
 import { SITE } from "./site.ts";
 
 export type VatNowLang = "cs" | "en";
@@ -99,6 +100,13 @@ export const VATNOW = {
                 alt: "Akce DPH Hned v\u00a0aplikaci Zkratky",
             },
         ],
+        // Labels of the working app screen.
+        screen: {
+            label: "DPH Hned, funkční kalkulačka DPH",
+            rateLabel: "Sazba DPH",
+            commaLabel: "Desetinná čárka",
+            deleteLabel: "Smazat",
+        },
         countriesHeading: "Dvanáct zemí",
         countries: [
             "Česko",
@@ -126,7 +134,7 @@ export const VATNOW = {
         next: {
             label: "Další aplikace",
             links: [
-                { label: "Další: Evens", href: "/evens", hreflang: "en" },
+                { label: "Další: Evens", href: "/evens/case-study", hreflang: "en" },
                 { label: "Všechny aplikace", href: "/apps", hreflang: "en" },
             ],
         },
@@ -220,6 +228,17 @@ export const VATNOW = {
                 alt: "VAT Now actions in the Shortcuts app",
             },
         ],
+        screen: {
+            label: "VAT Now, a working VAT calculator",
+            title: "VAT Now",
+            netTag: "EXCL. VAT",
+            grossTag: "INCL. VAT",
+            rateLabel: "VAT rate",
+            commaLabel: "Decimal point",
+            // As on the English app's keypad; its amounts still use a comma.
+            decimalMark: ".",
+            deleteLabel: "Delete",
+        },
         countriesHeading: "Twelve countries",
         countries: [
             "Czechia",
@@ -247,7 +266,7 @@ export const VATNOW = {
         next: {
             label: "More apps",
             links: [
-                { label: "Next, Evens", href: "/evens" },
+                { label: "Next, Evens", href: "/evens/case-study" },
                 { label: "All apps", href: "/apps" },
             ],
         },
@@ -267,3 +286,23 @@ export const VATNOW = {
         } satisfies ShellCopy,
     },
 } as const;
+
+// The DPH Hned app screen as the English pages show it: the Czech app with
+// English accessible names. A VAT Now page overrides it with its `screen`.
+export const DPH_SCREEN = {
+    labels: {
+        label: "DPH Hned, a working VAT calculator",
+        title: "DPH Hned",
+        netTag: "BEZ DPH",
+        grossTag: "S DPH",
+        rateLabel: "VAT rate",
+        commaLabel: "Decimal comma",
+        decimalMark: ",",
+        deleteLabel: "Delete",
+    } satisfies DphLabels,
+    country: "CZ",
+    currency: "Kč",
+    // Sample prices; the second is the 404 page's.
+    price: "1210",
+    notFoundPrice: "404",
+};

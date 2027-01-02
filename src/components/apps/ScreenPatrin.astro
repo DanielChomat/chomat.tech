@@ -1,0 +1,67 @@
+---
+// Working Patrin screen: net worth over a trail that can be walked again. Use
+// inside <PhoneFrame>. Sample figures only.
+import type { HTMLAttributes } from "astro/types";
+import { PATRIN } from "../../data/patrin.ts";
+import { LEAF_PATHS, SCREEN_TRAIL, trailDots } from "../../data/trail.ts";
+
+type Props = HTMLAttributes<"div"> & {
+    /** "not-found" shows €404 of cash and a page worth nothing (the 404 page). */
+    variant?: "default" | "not-found";
+};
+
+const { variant = "default", class: className, ...rest } = Astro.props;
+const { total, since, sections } =
+    variant === "not-found" ? PATRIN.screen.notFound : PATRIN.screen.sample;
+
+const STEP_MS = 28;
+const dots = trailDots(SCREEN_TRAIL).map((dot, index) => ({
+    ...dot,
+    delay: `${index * STEP_MS}ms`,
+}));
+---
+
+<div
+    {...rest}
+    class:list={["sx", "sx-pa", className]}
+    role="group"
+    aria-label={PATRIN.screen.label}
+    data-app="patrin"
+    data-sx="patrin"
+>
+    <div class="sx-band">
+        <div class="sx-sbar" aria-hidden="true"><span>9:41</span></div>
+        <div class="sx-sum">
+            <p>{PATRIN.screen.netWorthLabel}</p>
+            <strong>{total}</strong>
+            <p>{since}</p>
+        </div>
+        <button type="button" class="sx-walk" aria-label={PATRIN.screen.replayLabel} data-sx-walk disabled>
+            <svg viewBox="0 0 268 120" aria-hidden="true" focusable="false">
+                {dots.map(({ x, y, r, delay }) => (
+                    <circle class="sx-dot" cx={x} cy={y} r={r} style={`--sx-delay: ${delay};`} />
+                ))}
+                <g transform="translate(236 -4) scale(.036)">
+                    <g class="sx-leaf">
+                        <path class="sx-leaf-now" d={LEAF_PATHS.now} />
+                        <path class="sx-leaf-before" d={LEAF_PATHS.before} />
+                    </g>
+                </g>
+            </svg>
+        </button>
+        <div class="sx-months" aria-hidden="true">
+            {PATRIN.screen.months.map((month) => <span>{month}</span>)}
+        </div>
+    </div>
+    {sections.map(({ title, total: sum, asset, value, swatch }) => (
+        <>
+            <p class="sx-section sx-split"><span>{title}</span><span>{sum}</span></p>
+            <p class="sx-asset"><i class={swatch} aria-hidden="true"></i><span>{asset}</span><b>{value}</b></p>
+        </>
+    ))}
+    <span class="sx-plus" aria-hidden="true">+</span>
+</div>
+
+<script>
+    import "../../scripts/app-screens.ts";
+</script>

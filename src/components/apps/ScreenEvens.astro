@@ -1,0 +1,108 @@
+---
+// Working Evens screen: balances, activity and the Pay sheet. Use inside
+// <PhoneFrame>. Sample trip; the QR code encodes nothing.
+import type { HTMLAttributes } from "astro/types";
+import { EVENS } from "../../data/evens.ts";
+import QrCode from "./QrCode.astro";
+
+type Props = HTMLAttributes<"div"> & {
+    /** "not-found" is a 404 Kč dinner split four ways (the 404 page). */
+    variant?: "default" | "not-found";
+};
+
+const { variant = "default", class: className, ...rest } = Astro.props;
+const lost = variant === "not-found";
+
+const { screen } = EVENS;
+const screenLabel = lost ? screen.notFoundLabel : screen.label;
+const trip = lost ? screen.notFoundTrip : screen.trip;
+
+const payTitle = `${screen.pay} ${trip.payee}`;
+---
+
+<div
+    {...rest}
+    class:list={["sx", "sx-ev", className]}
+    role="group"
+    aria-label={screenLabel}
+    data-app="evens"
+    data-sx="evens"
+>
+    <div class="sx-top">
+        <div class="sx-sbar" aria-hidden="true"><span>9:41</span></div>
+        <div class="sx-ebar">
+            <span class="sx-round" aria-hidden="true">‹</span>
+            <span>{trip.title}</span>
+            <span class="sx-round" aria-hidden="true">•••</span>
+        </div>
+        <div class="sx-owe">
+            <p class="sx-owe-text" tabindex="-1" data-sx-status>
+                <span data-sx-until-paid>{`${screen.youOwe} ${trip.payee}`}</span>
+                <span data-sx-once-paid hidden>{screen.even}</span>
+                <strong data-sx-until-paid>{trip.amount}</strong>
+                <strong data-sx-once-paid hidden>{screen.zero}</strong>
+            </p>
+            <button type="button" class="sx-pay" aria-haspopup="dialog" data-sx-pay data-sx-until-paid disabled>{screen.pay}</button>
+        </div>
+        {lost ? (
+            <p class="sx-bill">{screen.notFoundBill}</p>
+        ) : (
+            <div class="sx-bars" aria-hidden="true">
+                {screen.bars.map(({ name, value, paid, up, id }) => (
+                    <div class:list={["sx-column", up ? "sx-up" : "sx-down", `sx-person-${id}`]}>
+                        <i></i>
+                        <span class="sx-who">
+                            {name}<br />
+                            {paid === undefined ? value : (
+                                <span data-sx-until-paid>{value}</span>
+                                <span data-sx-once-paid hidden>{paid}</span>
+                            )}
+                        </span>
+                    </div>
+                ))}
+            </div>
+        )}
+    </div>
+    <div class="sx-tabs" role="group" aria-label={screen.tabsLabel}>
+        <button type="button" aria-pressed="false" data-sx-tab="activity" disabled>{screen.activityTab}</button>
+        <button type="button" aria-pressed="true" data-sx-tab="balances" disabled>{screen.balancesTab}</button>
+    </div>
+    <div data-sx-panel="balances">
+        <p class="sx-section">{screen.paymentsHeading}</p>
+        <ul class="sx-rows">
+            {trip.payments.map(({ label, amount, mine }) => (
+                <li data-sx-until-paid={mine ? true : undefined}>
+                    <span>{label}</span>
+                    <b>{amount}</b>
+                </li>
+            ))}
+        </ul>
+        <p class="sx-note">{screen.note}</p>
+    </div>
+    <div data-sx-panel="activity" hidden>
+        <p class="sx-section">{screen.activityHeading}</p>
+        <ul class="sx-rows">
+            {trip.expenses.map(({ title, by, amount }) => (
+                <li>
+                    <span>{title}<small>{by}</small></span>
+                    <b>{amount}</b>
+                </li>
+            ))}
+        </ul>
+    </div>
+    <span class="sx-add" aria-hidden="true">{screen.addExpense}</span>
+    <div class="sx-sheet" role="dialog" aria-label={payTitle} tabindex="-1" data-sx-sheet hidden>
+        <div class="sx-sheet-head">
+            <button type="button" aria-label={screen.closeLabel} data-sx-close disabled>×</button>
+            <span>{payTitle}</span>
+        </div>
+        <p class="sx-amount">{trip.amount}</p>
+        <QrCode class="sx-qr" />
+        <p class="sx-to"><span>{screen.to}</span><b>{trip.payeeName}</b></p>
+        <button type="button" class="sx-cta" data-sx-mark disabled>{screen.markPaid}</button>
+    </div>
+</div>
+
+<script>
+    import "../../scripts/app-screens.ts";
+</script>

@@ -23,4 +23,6 @@
 @import "./components/button.css";      /* @layer components */
 @import "./components/shell.css";       /* @layer components */
 @import "./components/phone.css";       /* @layer components */
+@import "./components/app-screens.css"; /* @layer components */
 @import "./components/transitions.css"; /* @layer components */
+@import "./components/reveal.css";      /* @layer components */
